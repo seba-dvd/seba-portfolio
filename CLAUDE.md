@@ -35,7 +35,7 @@ Site personal și aplicație web pentru disciplina Programarea Aplicațiilor Int
 - `.claude/` — kitul de agenți: `settings.json`, hook-urile `guard-bash` și `guard-secrets`, agenții `architect`, `security-reviewer`, `test-runner`, skill-ul `livrare`
 
 ## Cifre de referință
-- 08.12.2026, ramura `fix/limita-nume`: 257 / 257 în `teste/verificare.sh` și 27 / 27 în `verificare-bd.php` (măsurat). Fluxul de administrare (275) nu a mai fost rulat după v0.13.0 (de confirmat).
+- v0.14.0 (08.12.2026): 257 / 257 în `teste/verificare.sh` și 27 / 27 în `verificare-bd.php` (măsurat). Fluxul de administrare (275) nu a mai fost rulat după v0.13.0 (de confirmat).
 - Lighthouse, simulare de telefon: 100 la accesibilitate, bune practici și SEO pe paginile publice (măsurat la v0.13.0, fără raport salvat în repo).
 - Raportul Word (13.11.2026): 12 figuri, 6 tabele, 49 de titluri; validare structurală trecută.
 
@@ -54,4 +54,4 @@ Site personal și aplicație web pentru disciplina Programarea Aplicațiilor Int
 - Înainte de prezentare: `config.php` fără `'harta_publica' => true`, altfel harta nu mai e protejată.
 
 ## Unde am rămas
-M0–M9 sunt încheiate (v0.13.0). Deschise: #10 (prezentarea M10, 10–17 decembrie) și extinderile opționale ale hărții #1–#4 (M7, după acordul profesorului). **Următorul pas:** pregătirea prezentării, adică demonstrația live și explicarea `login.php`, `includes/limitare.php` și `includes/auth.php`. Înainte de ea: exportul locurilor în `date-initiale.sql`, răspunsul profesorului despre Leaflet / Google Maps. Sesiunile sunt în `docs/jurnal-sesiuni.md`.
+M0–M9 sunt încheiate; v0.14.0 (08.12.2026) a reparat limita de autentificare, sesiunea după ID și cheile HMAC. Deschise: #10 (prezentarea M10, 10–17 decembrie) și extinderile opționale ale hărții #1–#4 (M7, după acordul profesorului). **Următorul pas:** pregătirea prezentării, adică demonstrația live și explicarea `login.php`, `includes/limitare.php` și `includes/auth.php`. Înainte de ea: exportul locurilor în `date-initiale.sql`, răspunsul profesorului despre Leaflet / Google Maps. Sesiunile sunt în `docs/jurnal-sesiuni.md`.

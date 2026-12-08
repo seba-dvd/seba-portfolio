@@ -6,6 +6,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-08
+Security fixes to the login before the final presentation: the per-name limit can no longer be bypassed, sessions are tied to the account ID, and the failed-login log uses keyed hashes.
+
 ### Security
 - The login limit of 5 failures per name could be bypassed with look-alike spellings: the database compares names loosely ("seba", "sebá" and "seba" + a non-breaking space find the same account), while the limit counted each spelling apart. `login.php` now looks up only names that follow the account rules (letters, digits, `.` `_` `-`), so one account has one counter; any other name gets the same answer as an unknown one
 - A session now belongs to one account ID, not to a name: `includes/auth.php` compares the account's ID with the one saved at login, so if an account is deleted and the same name is registered again, the old session is logged out instead of opening the new account
