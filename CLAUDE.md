@@ -16,12 +16,14 @@ Site personal și aplicație web pentru disciplina Programarea Aplicațiilor Int
 - 2026-11-13 — Texte profesionale: „Hobby-uri” → „Interese”, obiective de carieră și călătorii, sportul într-o frază (David)
 - 2026-11-13 — Repo redenumit `pai-proiect` → `seba-dvd/seba-portfolio`; proiectul „CV web” scos de pe site (David)
 - 2026-11-13 — Găzduire: nu Vercel (nu suportă PHP + MySQL + sesiuni în fișiere + `.htaccess`); de ales între Oracle Cloud Always Free și InfinityFree. Ideea de platformă pentru alți oameni: abandonată (David)
+- 2026-12-08 — Autoratul: paragraful din raport (`continut.py`, „o parte din cod, scrisă la cererea mea”) rămâne cum e; jurnalul nu se modifică (David)
+- 2026-12-08 — Limita de autentificare: nume și IP ca HMAC-SHA-256 cu `cheie_limitare` din `config.php` (SHA-256 simplu se putea inversa pentru IPv4); sesiunea legată de ID în `auth.php`; la login se caută doar numele care respectă regula de format (Claude, cerut de David)
 - Permanent — commit și push doar la „git them”, cu trailer `Co-Authored-By: Claude`; parolele site-ului le alege David (David)
 
 ## Mediu de lucru
 - XAMPP 8.2.12: Apache 2.4.58, PHP 8.2 (`/c/xampp/php/php.exe`), MariaDB 10.4 (`/c/xampp/mysql/bin/mysql.exe -u root`); site-ul la `http://localhost/pai/`.
 - `www/includes/config.php` se face din `config.example.php` și nu intră în git. Conține parolele bazei de date și cheia Google: nu se afișează, se editează doar linia necesară.
-- Teste: cu Apache și MySQL pornite, `bash teste/verificare.sh` (251 de verificări; cu `ADMIN_USER=seba ADMIN_PASS='…'`, 269) și `php teste/verificare-bd.php`.
+- Teste: cu Apache și MySQL pornite, `bash teste/verificare.sh` (257 de verificări; cu `ADMIN_USER=seba ADMIN_PASS='…'`, 275) și `php teste/verificare-bd.php`.
 - Raport Word: `cd docs/raport-generator && py -3.12 genereaza.py` (indicatorii `*_GATA` din `continut.py`); validare cu `validate.py` din skill-ul docx și un shim `defusedxml`.
 - GitHub: `gh` CLI, tag-uri `vX.Y.Z`, Conventional Commits; CHANGELOG în engleză, documentația în română; `main` primește schimbări prin PR.
 
@@ -33,22 +35,23 @@ Site personal și aplicație web pentru disciplina Programarea Aplicațiilor Int
 - `.claude/` — kitul de agenți: `settings.json`, hook-urile `guard-bash` și `guard-secrets`, agenții `architect`, `security-reviewer`, `test-runner`, skill-ul `livrare`
 
 ## Cifre de referință
-- v0.13.0 (13.11.2026): 251 / 251 verificări trecute în `teste/verificare.sh` (măsurat). Fluxul de administrare (269) nu a mai fost rulat după v0.13.0 (de confirmat).
+- 08.12.2026, ramura `fix/limita-nume`: 257 / 257 în `teste/verificare.sh` și 27 / 27 în `verificare-bd.php` (măsurat). Fluxul de administrare (275) nu a mai fost rulat după v0.13.0 (de confirmat).
 - Lighthouse, simulare de telefon: 100 la accesibilitate, bune practici și SEO pe paginile publice (măsurat la v0.13.0, fără raport salvat în repo).
 - Raportul Word (13.11.2026): 12 figuri, 6 tabele, 49 de titluri; validare structurală trecută.
 
 ## Capcane cunoscute
 - `teste/verificare.sh` rulează ca `root` pe baza reală `pai_proiect`: golește `incercari_login` și inserează date de test care rămân dacă scriptul se oprește la jumătate. Locul de test cu ID 999999 a făcut AUTO_INCREMENT să sară (locurile noi au ID 1000001+).
 - `verificare.sh` se oprește dacă `config.php` are setările de site public (`harta_publica` / `inregistrare_deschisa`).
-- Rolul de admin e doar un nume din `config.php` (`'admini' => ['seba']`): pe o instalare nouă cu înregistrarea deschisă, primul care își face contul „seba” devine admin. `auth.php` verifică existența contului după nume, nu după ID.
+- Rolul de admin e doar un nume din `config.php` (`'admini' => ['seba']`): pe o instalare nouă cu înregistrarea deschisă, primul care își face contul „seba” devine admin. Sesiunea e legată de ID (`auth.php`, din 08.12), deci un cont recreat cu același nume nu primește sesiunea veche.
 - Modul Google al hărții folosește `mapId: 'DEMO_MAP_ID'` (`www/js/harta.js`).
 - `sql/date-initiale.sql` are doar 2 locuri; locurile reale (Milano, Istanbul, Bologna, Veneția…) sunt doar în baza locală.
 - Bara Google Places cere „Places API (New)” pe cheie (confirmat funcțional 13.11.2026); dacă Google refuză, bara rămâne ascunsă.
 - README-ul spune „depozit privat”, dar repo-ul e public.
-- `docs/jurnal.md` spune „Am scris…” la cod scris în mare parte de Claude, iar raportul (`continut.py`) spune doar „o parte din cod”: de aliniat înainte de predare.
 - Unelte: `python` 3.15 n-are lxml / Pillow → `py -3.12` (nici el n-are Pillow: imaginile se compun cu `System.Drawing`). Edge headless nu citește consola → Chrome DevTools MCP. Capturile DevTools pe `despre.php` dau timeout → `msedge --headless=new --screenshot`. Cardurile apar la derulare: adaugă `vizibil` înainte de o captură full-page.
+- În `verificare.sh`, Git Bash îi dă lui `curl.exe` literele non-ASCII în cp1252, nu în UTF-8: trimite-le deja codate (`-d "user=%C5%BE…"`), nu cu `--data-urlencode`.
+- `config.php` trebuie să aibă `cheie_limitare` (64 hex): fără ea, `login.php` se oprește cu 503. Schimbarea cheii uită doar greșelile din ultimele 15 minute.
 - Hook-ul ECC GateGuard cere „fapte” înainte de primul Bash, prima editare a fiecărui fișier și comenzile distructive; clasificatorul auto refuză `git reset --hard`.
 - Înainte de prezentare: `config.php` fără `'harta_publica' => true`, altfel harta nu mai e protejată.
 
 ## Unde am rămas
-M0–M9 sunt încheiate (v0.13.0). Deschise: #10 (prezentarea M10, 10–17 decembrie) și extinderile opționale ale hărții #1–#4 (M7, după acordul profesorului). **Următorul pas:** pregătirea prezentării, adică demonstrația live și explicarea `login.php`, `includes/limitare.php` și `includes/auth.php`. Înainte de ea: alinierea textelor despre autorat (jurnal și raport), exportul locurilor în `date-initiale.sql`, răspunsul profesorului despre Leaflet / Google Maps. Sesiunile sunt în `docs/jurnal-sesiuni.md`.
+M0–M9 sunt încheiate (v0.13.0). Deschise: #10 (prezentarea M10, 10–17 decembrie) și extinderile opționale ale hărții #1–#4 (M7, după acordul profesorului). **Următorul pas:** pregătirea prezentării, adică demonstrația live și explicarea `login.php`, `includes/limitare.php` și `includes/auth.php`. Înainte de ea: exportul locurilor în `date-initiale.sql`, răspunsul profesorului despre Leaflet / Google Maps. Sesiunile sunt în `docs/jurnal-sesiuni.md`.
