@@ -6,6 +6,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+- The login limit of 5 failures per name could be bypassed with look-alike spellings: the database compares names loosely ("seba", "sebá" and "seba" + a non-breaking space find the same account), while the limit counted each spelling apart. `login.php` now looks up only names that follow the account rules (letters, digits, `.` `_` `-`), so one account has one counter; any other name gets the same answer as an unknown one
+- A session now belongs to one account ID, not to a name: `includes/auth.php` compares the account's ID with the one saved at login, so if an account is deleted and the same name is registered again, the old session is logged out instead of opening the new account
+- The login limit stores names and IP addresses as HMAC-SHA-256 with a secret key (`cheie_limitare` in `config.php`) instead of a plain SHA-256: there are only about 4 billion IPv4 addresses, so a plain hash could be reversed by trying them all. Without the key the page stops with a clear message instead of logging in without the limit. **Upgrading:** add `cheie_limitare` to `config.php` (see `config.example.php`)
+- 6 checks: the stored key is not a plain SHA-256 of the name; a name in capitals shares the counter (429); a look-alike spelling with the right password does not log in once the account is blocked; a logged-in session opens the map; the same name can be registered again after deletion; the old session is then logged out (257 checks in total)
+
 ## [0.13.0] - 2026-11-13
 Place search in the admin panel, professional content, a public-site switch and accessibility fixes.
 

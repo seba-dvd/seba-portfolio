@@ -17,6 +17,12 @@ return [
     'db_admin_pass' => 'SCHIMBA_PAROLA_ADMIN',
     'admini'        => ['seba'],        // usernames with access to the admin panel
 
+    // Secret key for the login limit (includes/limitare.php): names and IP addresses
+    // are stored as HMAC-SHA-256 with it. Make one with:
+    //   php -r "echo bin2hex(random_bytes(32));"
+    // Changing it later only forgets the failures of the last 15 minutes.
+    'cheie_limitare' => 'SCHIMBA_CHEIA_LIMITARII',
+
     // Map on harta.php:
     //   'demo'   → Leaflet + OpenStreetMap: no key, no billing (default)
     //   'google' → Google Maps JavaScript API: needs a key from a Google Cloud

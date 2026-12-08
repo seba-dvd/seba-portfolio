@@ -9,9 +9,15 @@ require_once __DIR__ . '/sesiune.php';
 require_once __DIR__ . '/db.php';
 
 $utilizator = utilizatorConectat();
-if ($utilizator !== null && gasesteUtilizator($utilizator) === null) {
-    deconecteaza();                                // the account was deleted by an admin
-    $utilizator = null;
+if ($utilizator !== null) {
+    // The account must still exist AND be the same one: compared by ID, not by name.
+    // If an admin deletes an account and someone registers the same name again,
+    // the old session must not open the new account.
+    $cont = gasesteUtilizator($utilizator);
+    if ($cont === null || (int) $cont['ID'] !== (int) ($_SESSION['id_utilizator'] ?? 0)) {
+        deconecteaza();
+        $utilizator = null;
+    }
 }
 if ($utilizator === null && empty($accesFaraCont)) {
     header('Location: login.php', true, 303);

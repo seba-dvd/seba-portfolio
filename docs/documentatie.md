@@ -166,7 +166,7 @@ site-ul funcționează identic, fără animații între pagini.
 | `points` | `long` | `DECIMAL(9,6)` | `CHECK` între -180 și 180; cuvânt rezervat, scris mereu `` `long` `` |
 | `points` | `description` | `VARCHAR(255)` | textul de lângă marcaj |
 | `incercari_login` | `ID` | `INT UNSIGNED` | cheie primară, `AUTO_INCREMENT` |
-| `incercari_login` | `cheie` | `CHAR(64)` | hash SHA-256 al numelui sau al adresei IP (niciodată valorile în clar) |
+| `incercari_login` | `cheie` | `CHAR(64)` | HMAC-SHA-256 al numelui sau al adresei IP, cu cheia secretă din `config.php` (niciodată valorile în clar) |
 | `incercari_login` | `moment` | `DATETIME` | ora greșelii (`DEFAULT CURRENT_TIMESTAMP`); index `(cheie, moment)` |
 
 `users` și `points` sunt tabelele cerute de enunț. `incercari_login` este un jurnal tehnic pentru
@@ -216,7 +216,7 @@ adresă, răspunsul este HTTP 429, cu `Retry-After: 900` și mesajul „Prea mul
 se mai verifice parola, la fel pentru nume existente și inexistente. O greșeală adaugă două rânduri
 (`noteazaEsec()`); o autentificare reușită șterge rândurile numelui și pe cele mai vechi de o zi
 (`stergeEsecuri()`), dar nu și pe ale adresei, ca intrarea în propriul cont să nu reseteze limita pentru
-alte nume. Cheile sunt `hash('sha256', 'nume:' . strtolower($nume))` și `hash('sha256', 'ip:' . $ip)`.
+alte nume. Cheile sunt `hash_hmac('sha256', 'nume:' . strtolower($nume), $cheie)` și `hash_hmac('sha256', 'ip:' . $ip, $cheie)`, cu `$cheie` = `cheie_limitare` din `config.php`. Un SHA-256 fără cheie nu ar ajunge: cele circa 4 miliarde de adrese IPv4 pot fi încercate toate în câteva minute, deci adresa s-ar putea afla din hash.
 
 **Sesiunea** (`includes/sesiune.php`): numele cookie-ului `pai_sesiune`, calea `/pai/`,
 `HttpOnly`, `SameSite=Lax`, `Secure` pe HTTPS, `session.use_strict_mode`. `conecteaza()` apelează
@@ -382,7 +382,7 @@ la autentificare. Fără cele două rânduri în `config.php`, comportamentul es
 | Date invalide în tabele | `NOT NULL`, `UNIQUE`, `CHECK` pe coordonate | `sql/schema.sql` |
 | **Parole furate din baza de date** | `password_hash` (bcrypt, sare aleatorie), `password_verify` | `login.php` |
 | Ghicirea numelor de utilizator | Același mesaj și același timp de răspuns pentru nume sau parolă greșită | `login.php` |
-| **Ghicirea parolei (brute force)** | 5 greșeli pe nume / 20 pe adresă în 15 minute → HTTP 429; nume și adrese doar ca hash SHA-256 | `includes/limitare.php` |
+| **Ghicirea parolei (brute force)** | 5 greșeli pe nume / 20 pe adresă în 15 minute → HTTP 429; nume și adrese doar ca HMAC-SHA-256 cu cheie secretă | `includes/limitare.php` |
 | **Session fixation** | `session_regenerate_id(true)` după autentificare; `use_strict_mode` | `includes/sesiune.php` |
 | Furtul cookie-ului de sesiune | `HttpOnly`, `SameSite=Lax`, `Secure` pe HTTPS, expirare la 30 de minute | `includes/sesiune.php` |
 | **CSRF** | Token aleatoriu în sesiune, `hash_equals`, în formulare și în linkul de ieșire | `login.php`, `logout.php` |

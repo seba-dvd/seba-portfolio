@@ -204,7 +204,7 @@ Măsurile deja implementate (detalii în [docs/documentatie.md](docs/documentati
 - **Parole:** salvate doar ca hash bcrypt (`password_hash`), verificate cu `password_verify`;
   același mesaj pentru nume sau parolă greșită.
 - **Limita de autentificare:** după 5 parole greșite pentru același nume sau 20 de pe aceeași adresă,
-  în 15 minute, formularul răspunde cu HTTP 429. Numele și adresele sunt păstrate doar ca hash SHA-256
+  în 15 minute, formularul răspunde cu HTTP 429. Numele și adresele sunt păstrate doar ca HMAC-SHA-256 cu o cheie secretă (`cheie_limitare` din `config.php`)
   (tabelul `incercari_login`); o autentificare reușită șterge greșelile acelui nume.
 - **Sesiuni:** cookie `HttpOnly` și `SameSite=Lax`, identificator nou după autentificare
   (`session_regenerate_id`), expirare după 30 de minute de inactivitate.
