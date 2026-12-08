@@ -17,6 +17,13 @@ require_once __DIR__ . '/includes/limitare.php';
 // which names exist.
 const HASH_FALS = '$2y$10$WDtRCIQ3jt498bSs56F5c.0tM0Q6ySUPRGBrSx.yftGFIeUjnADV.';
 
+// Letters, digits, . _ - only: the name appears on pages and in the autocomplete list.
+// Checked at login too: the database compares names loosely ("seba", "sebá" and
+// "seba" + a non-breaking space find the same account), while the login limit
+// counts each spelling apart. Only names in this form reach the database, so the
+// one account has one counter.
+const MODEL_NUME = '/^[A-Za-z0-9._-]{3,30}$/';
+
 if (utilizatorConectat() !== null) {
     header('Location: harta.php', true, 303);
     exit;
@@ -49,7 +56,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Retry-After: ' . FEREASTRA_MINUTE * 60);
             $eroareLogin = sprintf($t['eroare_prea_multe'], FEREASTRA_MINUTE);
         } else {
-            $cont = $numeLogin === '' ? null : gasesteUtilizator($numeLogin);
+            // A name outside the account rules can't be an account: no lookup,
+            // but the same slow check and the same answer as an unknown name
+            $cont = preg_match(MODEL_NUME, $numeLogin) ? gasesteUtilizator($numeLogin) : null;
             $parolaCorecta = password_verify($parola, $cont['password'] ?? HASH_FALS);
 
             if ($cont !== null && $parolaCorecta) {
@@ -71,8 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $parola = (string) ($_POST['password'] ?? '');
         $confirmare = (string) ($_POST['password2'] ?? '');
 
-        // Letters, digits, . _ - only: the name appears on pages and in the autocomplete list
-        if (!preg_match('/^[A-Za-z0-9._-]{3,30}$/', $numeCont)) {
+        if (!preg_match(MODEL_NUME, $numeCont)) {
             $eroriCont[] = $t['eroare_utilizator'];
         }
         if (strlen($parola) < 8) {

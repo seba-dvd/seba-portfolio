@@ -334,8 +334,9 @@ echo "15. Limit on repeated logins (includes/limitare.php)"
 "$MYSQL" -u root -e "DELETE FROM pai_proiect.incercari_login" 2>/dev/null
 J3="$(mktemp)"; J4="$(mktemp)"; J5="$(mktemp)"
 U2="zz_test_lim_$RANDOM"                    # removed again at the end of this section
-cheie() { printf '%s' "$1" | sha256sum | cut -d' ' -f1; }     # like cheiIncercare() in PHP
-esecuri() { "$MYSQL" -u root -N -e "SELECT COUNT(*) FROM pai_proiect.incercari_login WHERE cheie = '$(cheie "nume:$1")'" 2>/dev/null; }
+# The name key, made by cheiIncercare() itself (HMAC with the key from config.php)
+cheie() { "$PHP" -r 'require $argv[1]; echo cheiIncercare($argv[2], "")[0];' "$DIR/www/includes/limitare.php" "$1"; }
+esecuri() { "$MYSQL" -u root -N -e "SELECT COUNT(*) FROM pai_proiect.incercari_login WHERE cheie = '$(cheie "$1")'" 2>/dev/null; }
 greseste() { trimite "$1" -o /dev/null -w '%{http_code}' -d actiune=login -d "csrf=$2" --data-urlencode "user=$3" -d 'password=gresita'; }
 
 T=$(token "$J3")
@@ -345,6 +346,9 @@ verifica "a user for these checks" "303 harta.php" "$(trimite "$J3" -o /dev/null
 T=$(token "$J4")
 greseste "$J4" "$T" "$U2" >/dev/null; greseste "$J4" "$T" "$U2" >/dev/null
 verifica "2 wrong passwords are counted for the name" 2 "$(esecuri "$U2")"
+SIMPLU=$(printf '%s' "nume:$U2" | sha256sum | cut -d' ' -f1)
+verifica "… stored with the secret key: a plain SHA-256 of the name finds nothing" 0 \
+    "$("$MYSQL" -u root -N -e "SELECT COUNT(*) FROM pai_proiect.incercari_login WHERE cheie = '$SIMPLU'" 2>/dev/null)"
 verifica "a correct login still works → harta.php" "303 harta.php" "$(trimite "$J4" -o /dev/null -w '%{http_code} %{redirect_url}' \
     -d actiune=login -d "csrf=$T" --data-urlencode "user=$U2" -d "password=$P" | sed 's#http[^ ]*/##')"
 verifica "… and clears the name's failures" 0 "$(esecuri "$U2")"
@@ -358,18 +362,33 @@ verifica "the 6th attempt, even with the right password: 429" 1 "$(printf '%s\n'
 verifica "… says 'Prea multe încercări greșite'" 1 "$(are "$R" 'Prea multe încercări greșite')"
 verifica "… sends Retry-After: 900 (15 minutes)" 1 "$(printf '%s\n' "$R" | grep -c -i '^retry-after: 900')"
 verifica "… and does not log in (harta.php → login.php)" 303 "$(cod -c "$J5" -b "$J5" "$SITE/harta.php")"
+verifica "the same name in capitals shares the counter: 429" 429 "$(trimite "$J5" -o /dev/null -w '%{http_code}' \
+    -d actiune=login -d "csrf=$T" --data-urlencode "user=${U2^^}" -d "password=$P")"
+# "ž" + the rest of the name: the database finds the same account under this spelling.
+# Sent already encoded as UTF-8 (%C5%BE): on Windows, curl would get "ž" in the ANSI code page.
+V="%C5%BE${U2:1}"
+verifica "a look-alike spelling with the right password doesn't get around the limit" 200 \
+    "$(trimite "$J5" -o /dev/null -w '%{http_code}' -d actiune=login -d "csrf=$T" -d "user=$V" -d "password=$P")"
 N="zz_test_nimeni_$RANDOM"
 for i in 1 2 3 4 5; do greseste "$J5" "$T" "$N" >/dev/null; done
 verifica "an unknown name is blocked the same way (nothing revealed)" 429 "$(greseste "$J5" "$T" "$N")"
 verifica "another name from the same address still gets the normal answer" 200 "$(greseste "$J5" "$T" zz_test_altul)"
-for i in 1 2 3 4 5 6 7; do greseste "$J5" "$T" "zz_test_ip_$i" >/dev/null; done      # 20 failures from this address
+for i in 1 2 3 4 5 6; do greseste "$J5" "$T" "zz_test_ip_$i" >/dev/null; done      # 20 failures from this address
 verifica "after 20 failures from one address, every name is blocked" 429 "$(greseste "$J5" "$T" zz_test_ip_nou)"
 verifica "the log holds hashes, not names" 0 \
     "$("$MYSQL" -u root -N -e "SELECT COUNT(*) FROM pai_proiect.incercari_login WHERE cheie LIKE '%zz%'" 2>/dev/null)"
 verifica "… 64 hex characters each" 0 \
     "$("$MYSQL" -u root -N -e "SELECT COUNT(*) FROM pai_proiect.incercari_login WHERE cheie NOT REGEXP '^[0-9a-f]{64}\$'" 2>/dev/null)"
+# A session belongs to one account (ID), not to a name: delete the account, register the
+# same name again, and the old session ($J4, logged in above) must not open the new account
+verifica "a logged-in session opens the map" 200 "$(cod -c "$J4" -b "$J4" "$SITE/harta.php")"
+"$MYSQL" -u root -e "DELETE FROM pai_proiect.users WHERE user = '$U2'" 2>/dev/null
+J6="$(mktemp)"; T=$(token "$J6")
+verifica "the same name registered again (new account)" 303 "$(trimite "$J6" -o /dev/null -w '%{http_code}' \
+    -d actiune=inregistrare -d "csrf=$T" --data-urlencode "user=$U2" -d "password=$P" -d "password2=$P")"
+verifica "… the old session is logged out, not let into the new account" 303 "$(cod -c "$J4" -b "$J4" "$SITE/harta.php")"
 "$MYSQL" -u root -e "DELETE FROM pai_proiect.incercari_login; DELETE FROM pai_proiect.users WHERE user = '$U2'" 2>/dev/null
-rm -f "$J3" "$J4" "$J5"
+rm -f "$J3" "$J4" "$J5" "$J6"
 
 echo "16. Security headers (www/.htaccess)"
 antet() { curl -s -D - -o /dev/null "$1" | tr -d '\r' | grep -i "^$2:" | cut -d' ' -f2-; }

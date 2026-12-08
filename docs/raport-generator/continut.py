@@ -369,7 +369,7 @@ def construieste(a):
             ['Furtul parolelor din baza de date', 'password_hash (bcrypt, cu sare aleatorie) la înregistrare, password_verify la autentificare [14]', 'login.php'],
             ['Ghicirea numelor de utilizator', 'Un singur mesaj pentru nume sau parolă greșită; password_verify rulează și pentru nume inexistente (timp de răspuns egal)', 'login.php'],
         ] + ([
-            ['Ghicirea parolei prin încercări repetate', '5 greșeli pe nume sau 20 pe adresă în 15 minute → HTTP 429; numele și adresele memorate doar ca hash SHA-256', 'includes/limitare.php'],
+            ['Ghicirea parolei prin încercări repetate', '5 greșeli pe nume sau 20 pe adresă în 15 minute → HTTP 429; numele și adresele memorate doar ca HMAC-SHA-256 cu cheie secretă', 'includes/limitare.php'],
         ] if LIMITA_GATA else []) + [
             ['Session fixation', 'session_regenerate_id(true) după autentificare și înregistrare; session.use_strict_mode', 'includes/sesiune.php'],
             ['Furtul cookie-ului de sesiune', 'Cookie HttpOnly, SameSite=Lax, Secure pe HTTPS; sesiunea expiră după 30 de minute de inactivitate', 'includes/sesiune.php'],
@@ -815,7 +815,7 @@ def implementare_m4_m5(a):
     if LIMITA_GATA:
         x.append(p('Încercările repetate de autentificare sunt limitate (`includes/limitare.php`). Fiecare parolă greșită '
                    'adaugă două rânduri în tabelul `incercari_login`: unul pentru numele de utilizator și unul pentru adresa '
-                   'IP a vizitatorului, ambele memorate doar ca hash SHA-256, deci tabelul nu conține nici nume, nici adrese. '
+                   'IP a vizitatorului, ambele memorate doar ca HMAC-SHA-256 cu o cheie secretă din `config.php`, deci tabelul nu conține nici nume, nici adrese, iar fără cheie ele nu pot fi aflate nici prin încercarea tuturor adreselor posibile. '
                    'După 5 greșeli pentru același nume sau 20 de pe aceeași adresă, în ultimele 15 minute, formularul răspunde '
                    'cu codul HTTP 429 și mesajul „Prea multe încercări greșite”, fără să mai verifice parola, la fel pentru '
                    'nume existente și inexistente. O autentificare reușită șterge greșelile acelui nume, dar nu și pe cele ale '
