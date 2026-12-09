@@ -50,7 +50,7 @@ Site personal și aplicație web pentru disciplina Programarea Aplicațiilor Int
 - Unelte: `python` 3.15 n-are lxml / Pillow → `py -3.12` (nici el n-are Pillow: imaginile se compun cu `System.Drawing`). Edge headless nu citește consola → Chrome DevTools MCP. Capturile DevTools pe `despre.php` dau timeout → `msedge --headless=new --screenshot`. Cardurile apar la derulare: adaugă `vizibil` înainte de o captură full-page.
 - În `verificare.sh`, Git Bash îi dă lui `curl.exe` literele non-ASCII în cp1252, nu în UTF-8: trimite-le deja codate (`-d "user=%C5%BE…"`), nu cu `--data-urlencode`.
 - `config.php` trebuie să aibă `cheie_limitare` (64 hex): fără ea, `login.php` se oprește cu 503. Schimbarea cheii uită doar greșelile din ultimele 15 minute.
-- Hook-ul ECC GateGuard cere „fapte” înainte de primul Bash, prima editare a fiecărui fișier și comenzile distructive; clasificatorul auto refuză `git reset --hard`.
+- Clasificatorul automat de permisiuni refuză `git reset --hard`.
 - Înainte de prezentare: `config.php` fără `'harta_publica' => true`, altfel harta nu mai e protejată.
 
 ## Unde am rămas
