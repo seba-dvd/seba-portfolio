@@ -37,7 +37,7 @@ Site personal și aplicație web pentru disciplina Programarea Aplicațiilor Int
 ## Cifre de referință
 - v0.14.0 (08.12.2026): 257 / 257 în `teste/verificare.sh` și 27 / 27 în `verificare-bd.php` (măsurat). Fluxul de administrare (275) nu a mai fost rulat după v0.13.0 (de confirmat).
 - Lighthouse, simulare de telefon: 100 la accesibilitate, bune practici și SEO pe paginile publice (măsurat la v0.13.0, fără raport salvat în repo).
-- Raportul Word (13.11.2026): 12 figuri, 6 tabele, 49 de titluri; validare structurală trecută.
+- Raportul Word (08.12.2026, cifrele testelor v0.14.0): 12 figuri, 6 tabele, 49 de titluri; validare structurală trecută (792 de paragrafe).
 
 ## Capcane cunoscute
 - `teste/verificare.sh` rulează ca `root` pe baza reală `pai_proiect`: golește `incercari_login` și inserează date de test care rămân dacă scriptul se oprește la jumătate. Locul de test cu ID 999999 a făcut AUTO_INCREMENT să sară (locurile noi au ID 1000001+).

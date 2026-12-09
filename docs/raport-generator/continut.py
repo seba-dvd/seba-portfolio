@@ -899,18 +899,24 @@ def implementare_m3(a):
     return x
 
 
-REZULTAT_TESTE = ('La rularea din 13.11.2026, toate cele 251 de verificări au trecut. Cu un cont de administrator '
+REZULTAT_TESTE = ('La rularea din 08.12.2026 (versiunea 0.14.0), toate cele 257 de verificări au trecut. Cu un cont de administrator '
                   '(variabilele ADMIN_USER și ADMIN_PASS), testele parcurg și fluxul complet al panoului de administrare: '
-                  '269 de verificări. Conturile de test sunt create prin formularul real și șterse la final. Verificările bazei de date sunt în `teste/verificare-bd.php`: rândurile de test sunt adăugate '
+                  '275 de verificări. Conturile de test sunt create prin formularul real și șterse la final. Verificările bazei de date sunt în `teste/verificare-bd.php` (27 / 27 trecute pe 08.12.2026): rândurile de test sunt adăugate '
                   'într-o tranzacție anulată la final, deci baza de date rămâne neschimbată. Scriptul se termină cu un cod '
                   'de ieșire diferit de zero dacă o verificare eșuează, deci poate fi folosit înainte de fiecare commit.')
 
-CONCLUZII = ('Până în acest moment au fost finalizate etapele M0–M7: mediul de dezvoltare, site-ul personal cu șapte '
+CONCLUZII = ('Până în acest moment au fost finalizate etapele M0–M9: mediul de dezvoltare, site-ul personal cu șapte '
              'pagini, în două limbi și cu două teme vizuale, componentele PHP comune, baza de date a aplicației, cu un '
              'utilizator dedicat și interogări pregătite, înregistrarea, autentificarea, pagina protejată prin sesiune și '
              'completarea automată cu jQuery, harta cu câte un marcaj pentru fiecare loc din baza de date, un panou de '
              'administrare pentru locuri și conturi și un panou de progres în stil de joc, cu realizări și turul locurilor. Aspectul a fost simplificat: pagina de start este minimală, iar detaliile sunt pe pagina Despre. Site-ul respectă cerința temei privind paginile de prezentare, '
-             'proiectele anterioare și CV-ul, oferit atât ca pagină web, cât și ca PDF.')
+             'proiectele anterioare și CV-ul, oferit atât ca pagină web, cât și ca PDF. '
+             'Etapele M8 și M9 au adăugat finisajele și revizuirea de securitate: anteturi de securitate cu o politică '
+             'CSP strictă, accesibilitate verificată cu Lighthouse, căutarea locurilor cu Google Places în panoul de '
+             'administrare și limita încercărilor de autentificare. Versiunea 0.14.0 a închis trei puncte slabe găsite '
+             'la revizuire: limita pe nume nu mai poate fi ocolită cu variante ale numelui, sesiunea este legată de '
+             'identificatorul contului, iar numele și adresele din jurnalul încercărilor sunt memorate cu o cheie secretă. '
+             'Toate cele 257 de verificări automate trec.')
 
 PASI_URMATORI = ('Urmează extinderea hărții (culori pentru locurile vizitate și dorite, fotografii), după acordul '
                  'cadrului didactic; revizuirea de securitate și finisajele sunt încheiate, iar toate informațiile personale '
