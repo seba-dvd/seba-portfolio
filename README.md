@@ -128,14 +128,14 @@ Cu Apache și MySQL pornite, în Git Bash, din folderul proiectului:
 ```bash
 bash teste/verificare.sh
 ```
-Scriptul face 251 de verificări: sintaxa PHP, cheile dicționarelor, răspunsul fiecărei pagini,
+Scriptul face 257 de verificări: sintaxa PHP, cheile dicționarelor, răspunsul fiecărei pagini,
 erorile 404, folderele blocate, schimbarea limbii, încercările de atac pe parametri, conturile și
 sesiunile (prin formularele reale), harta, completarea automată, baza de date, progresul de pe hartă, aspectul paginilor, limita de autentificare, anteturile de securitate, conținutul și accesibilitatea (structura, constrângerile, drepturile contului
 `pai_app`, interogările pregătite). Conturile de test sunt șterse la final (cu `root`).
 Verificările bazei de date se pot rula și separat: `php teste/verificare-bd.php`.
 
 Cu un cont de administrator, testele parcurg și panoul de administrare (adăugare, modificare,
-ștergere de locuri și conturi, bara de căutare), 269 de verificări în total:
+ștergere de locuri și conturi, bara de căutare), 275 de verificări în total:
 ```bash
 ADMIN_USER=seba ADMIN_PASS='parola ta' bash teste/verificare.sh
 ```

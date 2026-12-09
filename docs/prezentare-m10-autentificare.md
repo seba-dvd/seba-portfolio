@@ -64,7 +64,7 @@ Fișe pentru susținere: `login.php`, `includes/limitare.php`, `includes/auth.ph
 
 | Rând | Ce face | De ce |
 |---|---|---|
-| 24–44 | cheile sunt `hash_hmac('sha256', 'nume:' + nume, cheie)` și la fel pentru `'ip:' + ip`, cu cheia secretă `cheie_limitare` din `config.php` | În tabel nu stă nici numele, nici adresa. Cheia secretă contează: există doar ~4 miliarde de adrese IPv4, deci un SHA-256 simplu s-ar inversa în câteva minute încercându-le pe toate. Fără cheie, asta e imposibil. Prefixele `nume:` / `ip:` despart cele două feluri de chei. |
+| 24–44 | cheile sunt `hash_hmac('sha256', 'nume:' . strtolower($nume), $secret)` și `hash_hmac('sha256', 'ip:' . $ip, $secret)` (în PHP, concatenarea e cu punct), cu cheia secretă `cheie_limitare` din `config.php` | În tabel nu stă nici numele, nici adresa. Cheia secretă contează: există doar ~4 miliarde de adrese IPv4, deci un SHA-256 simplu s-ar inversa în câteva minute încercându-le pe toate. Fără cheie, asta e imposibil. Prefixele `nume:` / `ip:` despart cele două feluri de chei, iar `strtolower` face ca „Seba” și „seba” să aibă același contor. |
 | 41 | `strtolower` | Tabelul `users` compară numele fără diferență între litere mari și mici, deci „Seba” și „seba” trebuie să numere împreună. |
 | 52–53 | `COUNT(*) ... moment > NOW() - INTERVAL ? MINUTE` | **Fereastră glisantă:** contează doar eșecurile din ultimele 15 minute. Blocarea se ridică singură, fără cron. |
 | 67–68 | blocat dacă numele **sau** IP-ul a depășit limita | |

@@ -44,6 +44,36 @@ return [
         'privat' => false,
     ],
     [
+        'id' => 11,
+        'slug' => 'rpi-pentest',
+        'icon' => '📡',
+        'tip' => 'solo',
+        'eticheta' => ['ro' => 'solo · licență · în lucru', 'en' => 'solo · thesis · in progress'],
+        'titlu' => ['ro' => 'Multi-Tool Pentesting Platform', 'en' => 'Multi-Tool Pentesting Platform'],
+        'scurt' => [
+            'ro' => 'Lucrarea mea de licență: un dispozitiv portabil și modular pe Raspberry Pi 4 pentru auditul securității protocoalelor radio (Sub-GHz, NFC/RFID, infraroșu) și IoT (Wi-Fi, Bluetooth LE). Doar pe echipamente proprii sau cu acordul scris al proprietarului.',
+            'en' => 'My bachelor\'s thesis: a portable, modular Raspberry Pi 4 device for auditing the security of radio (Sub-GHz, NFC/RFID, infrared) and IoT (Wi-Fi, Bluetooth LE) protocols. Only on my own equipment or with the owner\'s written permission.',
+        ],
+        'functii' => [
+            'ro' => [
+                'Etapa 1, în lucru: module CC1101 (433 MHz), PN532 (NFC) și IR, cu ecran TFT și alimentare portabilă',
+                'Un strat de abstractizare hardware, ca restul codului să poată fi testat pe PC',
+                'Integrează unelte open-source consacrate (libnfc, rtl_433) în loc să le rescrie',
+                'Urmează: audit Wi-Fi și BLE, apoi un prototip în carcasă',
+            ],
+            'en' => [
+                'Phase 1, in progress: CC1101 (433 MHz), PN532 (NFC) and IR modules, with a TFT screen and portable power',
+                'A hardware abstraction layer, so the rest of the code can be tested on a PC',
+                'Integrates established open-source tools (libnfc, rtl_433) instead of rewriting them',
+                'Coming next: Wi-Fi and BLE auditing, then a prototype in an enclosure',
+            ],
+        ],
+        'rol' => null,
+        'tehnologii' => ['Python', 'Raspberry Pi', 'Kali Linux', 'SPI / I²C', 'NFC', 'Sub-GHz'],
+        'repo' => 'seba-dvd/rpi-multitool-pentest',
+        'privat' => true,
+    ],
+    [
         'id' => 2,
         'slug' => 'proiect-pai',
         'icon' => '🗺️',

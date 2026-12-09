@@ -37,7 +37,7 @@ Site personal și aplicație web pentru disciplina Programarea Aplicațiilor Int
 ## Cifre de referință
 - v0.14.0 (08.12.2026): 257 / 257 în `teste/verificare.sh` și 27 / 27 în `verificare-bd.php` (măsurat). Fluxul de administrare (275) nu a mai fost rulat după v0.13.0 (de confirmat).
 - Lighthouse, simulare de telefon: 100 la accesibilitate, bune practici și SEO pe paginile publice (măsurat la v0.13.0, fără raport salvat în repo).
-- Raportul Word (13.11.2026): 12 figuri, 6 tabele, 49 de titluri; validare structurală trecută.
+- Raportul Word (08.12.2026, cifrele testelor v0.14.0): 12 figuri, 6 tabele, 49 de titluri; validare structurală trecută (792 de paragrafe).
 
 ## Capcane cunoscute
 - `teste/verificare.sh` rulează ca `root` pe baza reală `pai_proiect`: golește `incercari_login` și inserează date de test care rămân dacă scriptul se oprește la jumătate. Locul de test cu ID 999999 a făcut AUTO_INCREMENT să sară (locurile noi au ID 1000001+).
@@ -50,7 +50,7 @@ Site personal și aplicație web pentru disciplina Programarea Aplicațiilor Int
 - Unelte: `python` 3.15 n-are lxml / Pillow → `py -3.12` (nici el n-are Pillow: imaginile se compun cu `System.Drawing`). Edge headless nu citește consola → Chrome DevTools MCP. Capturile DevTools pe `despre.php` dau timeout → `msedge --headless=new --screenshot`. Cardurile apar la derulare: adaugă `vizibil` înainte de o captură full-page.
 - În `verificare.sh`, Git Bash îi dă lui `curl.exe` literele non-ASCII în cp1252, nu în UTF-8: trimite-le deja codate (`-d "user=%C5%BE…"`), nu cu `--data-urlencode`.
 - `config.php` trebuie să aibă `cheie_limitare` (64 hex): fără ea, `login.php` se oprește cu 503. Schimbarea cheii uită doar greșelile din ultimele 15 minute.
-- Hook-ul ECC GateGuard cere „fapte” înainte de primul Bash, prima editare a fiecărui fișier și comenzile distructive; clasificatorul auto refuză `git reset --hard`.
+- Clasificatorul automat de permisiuni refuză `git reset --hard`.
 - Înainte de prezentare: `config.php` fără `'harta_publica' => true`, altfel harta nu mai e protejată.
 
 ## Unde am rămas
