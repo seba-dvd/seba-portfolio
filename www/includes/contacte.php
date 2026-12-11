@@ -46,8 +46,17 @@ function linkuriContact(): array
  */
 function htmlSociale(string $eticheta, string $clasa = 'social'): string
 {
+    return htmlSocialeDin(linkuriContact(), $eticheta, $clasa);
+}
+
+/**
+ * The same row for any list of links in the linkuriContact() shape
+ * (e.g. a user's own links, contacteUtilizator() in includes/db.php).
+ */
+function htmlSocialeDin(array $linkuri, string $eticheta, string $clasa = 'social'): string
+{
     $html = '<ul class="' . e($clasa) . '" aria-label="' . e($eticheta) . '">';
-    foreach (linkuriContact() as $link) {
+    foreach ($linkuri as $link) {
         $extern = $link['extern'] ? ' target="_blank" rel="noopener noreferrer"' : '';
         $html .= '<li><a href="' . e($link['href']) . '" aria-label="' . e($link['nume']) . '"' . $extern . '>'
             . iconita($link['cheie']) . '</a></li>';

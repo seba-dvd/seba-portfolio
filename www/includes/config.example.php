@@ -41,4 +41,10 @@ return [
     // How many accounts can be made besides the admins (0 = nobody new). When they
     // are all taken, the new-account form is hidden and a form sent anyway is refused.
     'conturi_noi_max'       => 3,
+
+    // The whole site behind the login: every page sends visitors to login.php; the
+    // admin sees the portfolio, every other account only its own site (profil.php,
+    // its own places on the map). Off for the course project, whose pages are public.
+    // teste/verificare.sh needs it off.
+    'site_privat'           => false,
 ];

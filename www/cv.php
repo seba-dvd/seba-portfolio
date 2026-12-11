@@ -1,5 +1,14 @@
 <?php
 $pagina = 'cv';
+$paginaUtilizator = true;                         // an ordinary account sees its own version
+require_once __DIR__ . '/includes/poarta.php';    // login first on a private site; sets $siteUtilizator
+if ($siteUtilizator) {
+    $scripturi = ['js/cv.js'];
+    require __DIR__ . '/includes/antet.php';
+    require __DIR__ . '/includes/site-utilizator/cv.php';
+    require __DIR__ . '/includes/subsol.php';
+    exit;
+}
 $scripturi = ['js/cv.js'];
 require __DIR__ . '/includes/antet.php';
 

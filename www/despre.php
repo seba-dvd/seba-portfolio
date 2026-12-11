@@ -1,5 +1,13 @@
 <?php
 $pagina = 'despre';
+$paginaUtilizator = true;                         // an ordinary account sees its own version
+require_once __DIR__ . '/includes/poarta.php';    // login first on a private site; sets $siteUtilizator
+if ($siteUtilizator) {
+    require __DIR__ . '/includes/antet.php';
+    require __DIR__ . '/includes/site-utilizator/despre.php';
+    require __DIR__ . '/includes/subsol.php';
+    exit;
+}
 require __DIR__ . '/includes/antet.php';
 
 $proiecte = require __DIR__ . '/includes/proiecte-date.php';

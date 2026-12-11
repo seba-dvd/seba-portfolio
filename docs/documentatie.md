@@ -181,6 +181,7 @@ text (`varchar(20)`); aici sunt numere exacte, iar baza de date respinge valoril
 | `sql/schema.sql` | Creează baza `pai_proiect` și tabelele (`IF NOT EXISTS`, se poate rula din nou) |
 | `sql/date-initiale.sql` | Primele locuri pentru hartă (`INSERT IGNORE` cu ID-uri fixe) |
 | `sql/utilizator.sql` | Contul `pai_app`, cu `SELECT` și `INSERT` doar pe `pai_proiect` |
+| `sql/profiluri.sql` | Drepturile `pai_app` pe site-urile utilizatorilor: `UPDATE` pe `profiluri`, `DELETE` pe `locuri_utilizatori` |
 
 Toate încep cu `SET NAMES utf8mb4`: clientul `mysql` din Windows citește implicit fișierele în
 `cp850` și strică diacriticele (problemă găsită de testul automat, vezi jurnalul).
@@ -359,6 +360,60 @@ Funcțiile `hartaPublica()` și `inregistrareDeschisa()` (`includes/db.php`) cit
 `harta.php` setează `$accesFaraCont` înainte de `includes/auth.php`, care atunci nu mai trimite vizitatorul
 la autentificare. Fără cele două rânduri în `config.php`, comportamentul este cel cerut în enunț.
 
+### Site privat și site-ul fiecărui utilizator (10.12.2026)
+
+**Autentificarea întâi.** Cu `'site_privat' => true` în `config.php`, orice pagină îl trimite pe vizitator la
+`login.php`. Poarta este `includes/poarta.php`, cerută de `antet.php` înainte de orice ieșire: o pagină nouă
+este protejată automat. Doar `login.php`, `403.php` și `404.php` o deschid (`$paginaDeschisa = true`).
+Pe site-ul de curs (implicit), un vizitator fără cookie de sesiune nu primește sesiune, ca înainte.
+
+**Cine ce vede.**
+
+| Cine | Site de curs (implicit) | Site privat |
+|---|---|---|
+| Vizitator | portofoliul, ca până acum | doar `login.php` |
+| Administratorul (`seba`) | portofoliul, harta, panoul de administrare | la fel, după autentificare |
+| Alt cont | pagina proprie, harta cu locurile lui Seba și cu locurile proprii, profilul | doar pagina proprie, harta cu locurile proprii și profilul |
+
+**Profilul (`profil.php`).** Contul își alege numele afișat, titlul, descrierea, informațiile, una dintre
+8 teme gata făcute (mint, cyber, ocean, apus, pădure, roz, noapte, hârtie), culoarea principală și a doua
+culoare (`<input type="color">`, o temă nouă propune perechea ei), fontul (sans / mono / serif), colțurile
+(rotunjite / drepte), fundalul (grilă / puncte / simplu / degradeu) și mărimea textului (normală / mare /
+foarte mare, ca clasă pe `<html>`, deci cresc și dimensiunile în `rem`). `js/profil.js` arată alegerile pe
+loc, înainte de salvare; ce se păstrează hotărăsc doar verificările de pe server. Fiecare câmp are o listă de valori permise sau o lungime maximă, iar baza de date
+repetă regulile (`CHECK` pe culoare, `ENUM`-uri). Textul se afișează cu `e()` și `nl2br`, niciodată ca HTML.
+Designul ajunge pe `<body>` prin clase (`tema-noapte`, `font-mono`, `colturi-drepte`, `fundal-puncte`).
+Temele noi folosesc `body:not(.tema-cyber).tema-…`, deci butonul de temă din meniu trece în continuare la cyber
+și înapoi. Culorile vin din `tema.php`, o foaie de stil cu `--accent` și `--accent-2` validate din nou
+(`#rrggbb`), deci CSP-ul nu are nevoie de stiluri inline. MariaDB din XAMPP nu e în modul strict, așa că o
+valoare din afara unui `ENUM` ar deveni `''` fără eroare: `CHECK`-urile din `profiluri` o refuză.
+
+**Locurile proprii.** Pe `harta.php`, un cont adaugă locuri (un click pe hartă completează coordonatele) și le
+șterge. ID-ul contului vine din sesiune, verificat de `auth.php`, niciodată din formular. Ștergerea are
+proprietarul în `WHERE`, deci ID-ul locului altcuiva nu șterge nimic. Un cont are cel mult 100 de locuri
+(numărarea și inserarea sunt o singură instrucțiune).
+
+**Tabelele noi.** `profiluri` (un rând pe cont) și `locuri_utilizatori`, ambele cu `FOREIGN KEY` spre
+`users(ID)` și `ON DELETE CASCADE`: când administratorul șterge un cont, dispar și profilul, și locurile lui.
+Tabelele din enunț (`users`, `points`) rămân neschimbate.
+
+**Toate paginile portofoliului, pentru fiecare cont.** Un cont obișnuit are aceleași pagini ca Seba: Acasă,
+Despre, Proiecte (cu pagina fiecărui proiect), CV, Contact, plus harta. Fiecare pagină (`despre.php` etc.)
+verifică `$siteUtilizator` și include varianta din `includes/site-utilizator/`, cu aceleași clase CSS, dar cu
+datele contului. Conținutul se scrie în `continut.php`: secțiuni Despre, experiență, educație, grupuri de
+competențe și proiecte (tabelele `sectiuni_utilizatori` și `proiecte_utilizatori`, cel mult 20 pe tip).
+Fiecare modificare e un POST cu token CSRF, apoi redirect; proprietarul este în `WHERE`, deci ID-ul intrării
+altcuiva nu schimbă nimic, iar `proiect.php?id=` al altcuiva dă 404. Linkurile acceptă doar `http(s)://`
+(verificat în PHP și cu `CHECK` în bază), deci un `javascript:` nu ajunge niciodată într-un `href`.
+
+**Contact, culori, fotografie.** `profil.php` mai primește email, telefon, locație, GitHub, LinkedIn și site,
+plus culoarea fundalului și a cardurilor. `tema.php` alege singur textul închis sau deschis, după contrastul
+WCAG cu ambele culori, deci nicio alegere nu face site-ul ilizibil. Fotografia (JPEG, PNG sau WebP, cel mult
+2 MB) e verificată după conținut (`finfo`, `getimagesize`), redesenată cu GD într-un JPEG nou de 320 × 320
+(dispar codul ascuns și datele EXIF, de exemplu locația GPS) și salvată cu un nume aleator în `incarcari/`,
+în afara `www/`. Doar `poza.php` o servește, doar proprietarului. Când administratorul șterge contul, se
+șterge și fișierul pozei. GD vine oprit în XAMPP (`;extension=gd` în `php.ini`): fără el, încărcarea apare ca indisponibilă.
+
 ---
 
 ## 9. Securitate
@@ -440,7 +495,7 @@ Google Maps (harta desenată, marcajele, fereastra la click și turul ◀ ▶).
 ## 11. Testare
 
 ### Teste automate
-`bash teste/verificare.sh` (Apache și MySQL pornite). Rezultat pe 09.12.2026: **262 / 262 trecute**, iar `php teste/verificare-bd.php` **27 / 27**. Cu `ADMIN_USER` și `ADMIN_PASS` sunt 280 de verificări; fluxul de administrare a fost rulat ultima dată înainte de v0.13.0.
+`bash teste/verificare.sh` (Apache și MySQL pornite). Rezultat pe 11.12.2026: **376 / 376 trecute**, iar `php teste/verificare-bd.php` **48 / 48**. Cu `ADMIN_USER` și `ADMIN_PASS` se adaugă 18 verificări; fluxul de administrare a fost rulat ultima dată înainte de v0.13.0.
 Scriptul presupune setările proiectului (harta protejată, înregistrare deschisă): dacă `config.php` are
 setările site-ului public, se oprește cu o explicație.
 

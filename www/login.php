@@ -3,9 +3,25 @@
  * Login and register, two forms on one page. Both post back to this file;
  * the hidden field "actiune" says which form was sent.
  *
- * After a successful POST the browser is redirected (303) to the map, so a
- * refresh there doesn't send the form again (Post/Redirect/Get).
+ * After a successful POST the browser is redirected (303): a login goes to the home
+ * page, a new account to its profile page. A refresh there doesn't send the form
+ * again (Post/Redirect/Get). On a private site ('site_privat') this is the first page.
  */
+$paginaDeschisa = true;
+
+/**
+ * Where a successful login or registration goes. The brief: straight to the map page,
+ * which greets the user by name. On a private site (site_privat) the home page instead,
+ * and a new ordinary account to profil.php, to set up its own site.
+ */
+function paginaDupaLogin(bool $contNou = false): string
+{
+    if (!sitePrivat()) {
+        return 'harta.php';
+    }
+    return $contNou ? 'profil.php' : 'index.php';
+}                           // includes/poarta.php: open to everyone
+
 require_once __DIR__ . '/includes/functii.php';
 require_once __DIR__ . '/includes/limba.php';
 require_once __DIR__ . '/includes/sesiune.php';
@@ -25,7 +41,7 @@ const HASH_FALS = '$2y$10$WDtRCIQ3jt498bSs56F5c.0tM0Q6ySUPRGBrSx.yftGFIeUjnADV.'
 const MODEL_NUME = '/^[A-Za-z0-9._-]{3,30}$/';
 
 if (utilizatorConectat() !== null) {
-    header('Location: harta.php', true, 303);
+    header('Location: ' . paginaDupaLogin(), true, 303);
     exit;
 }
 
@@ -64,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($cont !== null && $parolaCorecta) {
                 stergeEsecuri($numeLogin, $ip);
                 conecteaza((int) $cont['ID'], $cont['user']);
-                header('Location: harta.php', true, 303);
+                header('Location: ' . paginaDupaLogin(), true, 303);
                 exit;
             }
             noteazaEsec($numeLogin, $ip);
@@ -102,7 +118,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $eroriCont[] = sprintf($t['eroare_conturi_pline'], maxConturiNoi());
                 } else {
                     conecteaza($id, $numeCont);
-                    header('Location: harta.php', true, 303);
+                    // A new account starts by setting up its own site (an admin has the portfolio)
+                    header('Location: ' . paginaDupaLogin(!esteAdmin($numeCont)), true, 303);
                     exit;
                 }
             } catch (mysqli_sql_exception $e) {

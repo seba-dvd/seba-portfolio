@@ -12,22 +12,13 @@
 require_once __DIR__ . '/includes/functii.php';
 require_once __DIR__ . '/includes/limba.php';
 require_once __DIR__ . '/includes/auth.php';       // sets $utilizator or redirects to login
+require_once __DIR__ . '/includes/poze.php';
 require_once __DIR__ . '/includes/db-admin.php';
 require_once __DIR__ . '/includes/leaflet.php';
 
 if (!esteAdmin($utilizator)) {
     require __DIR__ . '/403.php';
     exit;
-}
-
-/** A coordinate typed in the form: a number within ±$limita (comma accepted), or null. */
-function coordonata(mixed $valoare, float $limita): ?float
-{
-    if (!is_string($valoare)) {
-        return null;
-    }
-    $numar = filter_var(str_replace(',', '.', trim($valoare)), FILTER_VALIDATE_FLOAT);
-    return ($numar !== false && abs($numar) <= $limita) ? round($numar, 6) : null;
 }
 
 /** Remembers a message for the next page and reloads the panel (Post/Redirect/Get). */
@@ -99,7 +90,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (esteAdmin($cont['user'])) {
             inapoiLaPanou('eroare', 'eroare_sterge_admin');
         }
+        // The photo file is not in the database: read its name before the cascade removes the profile
+        $poza = profilUtilizator($id)['poza'];
         stergeUtilizator($id);
+        stergeFisierPoza($poza);
         inapoiLaPanou('succes', 'mesaj_utilizator_sters');
     }
 }

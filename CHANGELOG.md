@@ -6,10 +6,38 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-11
+
 ### Added
 - A limit on new accounts: at most 3 besides the admins (`conturi_noi_max` in `config.php`). When all places are taken, `login.php` hides the new-account form and refuses a form sent anyway (403). The count and the insert are one SQL statement, so two forms sent together can't both take the last place. Admins don't count and aren't stopped by the limit
 - The bachelor's thesis project (Multi-Tool Pentesting Platform) on the projects page
+- All the visited cities (Milano, Istanbul, Bologna, Veneția) in `sql/date-initiale.sql`
 - 5 checks for the account limit (262 in total); `verificare.sh` stops at the start if no place is free
+- A private-site switch (`site_privat` in `config.php`, off by default). When it's on, every page sends visitors to `login.php` first. The admin sees the portfolio, and every other account sees only its own site. The gate is in `includes/poarta.php` and runs from `antet.php`, so a new page is behind the login by default. `login.php`, `403.php` and `404.php` stay open
+- Each user's own site:
+  - `profil.php`: display name, title, description, information, 8 ready-made themes (mint, cyber, ocean, sunset, forest, rose, midnight, paper), main and second colour, font, corners, background pattern (grid, dots, plain, gradient) and text size
+  - a live preview on `profil.php` (`js/profil.js`): the page changes while the user chooses; only saving stores it
+  - a home page built from the profile
+  - own places on `harta.php`: add them (a click on the map fills in the coordinates) or delete them
+  - on the course site the map also shows the admin's places, as the brief asks
+- New tables `profiluri` and `locuri_utilizatori`, both deleted with the account (`ON DELETE CASCADE`). `sql/profiluri.sql` gives `pai_app` `UPDATE` on `profiluri` and `DELETE` on `locuri_utilizatori`. Every query filters by the session's account ID, so another user's place ID deletes nothing
+- `tema.php` serves the user's accent colour as a stylesheet, so the CSP needs no inline styles
+- Checks for the user sites (section 19 of `verificare.sh`, 316 in total) and for the new tables and rights (`verificare-bd.php`, 39 in total)
+
+- Every account gets all the portfolio pages: About, Projects (with a page per project), CV and Contact show the account's own content, with the same layout as the admin's (`includes/site-utilizator/`)
+- `continut.php`: add, edit and delete About sections, experience, education, skill groups and projects (new tables `sectiuni_utilizatori` and `proiecte_utilizatori`, at most 20 per kind, owner always in the `WHERE`, links only `http(s)://`)
+- `profil.php`: contact details (e-mail, phone, location, GitHub, LinkedIn, website), own page and card colours with the text colour picked automatically for contrast, and a profile photo
+- Profile photos: checked by content, redrawn with GD as a 320 × 320 JPEG with a random name, stored in `incarcari/` outside the web folder and served only to the owner by `poza.php`; deleted with the account. Needs the GD extension (off in XAMPP by default)
+- 48 checks in `verificare-bd.php` and section 20 in `verificare.sh` (376 in total, including a real photo upload)
+
+### Changed
+- On a private site (`site_privat`), login goes to `index.php` and a new account to `profil.php`; on the course site both still go to the map page, as the brief asks
+- Every logged-in user has a logout link in the menu; the admin also has the admin panel link
+- `api/utilizatori.php` returns an empty list on a private site
+- `coordonata()` moved from `admin.php` to `includes/functii.php`
+- `pai_app` may update only the content columns of the user tables (never `id_utilizator`), so no row can change owner; profiles are saved with `INSERT IGNORE` + `UPDATE` instead of `ON DUPLICATE KEY UPDATE`
+- A profile photo may have at most 16 million pixels, so a small but huge PNG can't exhaust the server's memory
+- An ordinary account's menu has the full portfolio plus "My content" and "My profile"; its footer shows its own links and location
 
 ## [0.14.0] - 2026-12-08
 Security fixes to the login before the final presentation: the per-name limit can no longer be bypassed, sessions are tied to the account ID, and the failed-login log uses keyed hashes.

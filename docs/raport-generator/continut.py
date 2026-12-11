@@ -6,7 +6,7 @@ AUTOR = 'David Sebastian PILAT'
 AUTOR_PROP = 'David Sebastian Pilat'
 PROFESOR = '[Titulatura. NUMELE și prenumele cadrului didactic]'
 PROGRAM = 'Telecomunicații, anul IV'
-DATA_MODIFICARE = '2026-11-13T12:00:00Z'
+DATA_MODIFICARE = '2026-12-11T12:00:00Z'
 
 # Set to True once M3 (database) is done; chapter 5 changes accordingly.
 M3_GATA = True
@@ -19,6 +19,7 @@ DESIGN_GATA = True # clean redesign: minimal home, richer About page, footer
 LIMITA_GATA = True # limit on repeated login attempts (M9)
 ANTETE_GATA = True # security headers (CSP...), keyboard focus, tab icon (M8-M9)
 CAUTARE_GATA = True # v0.13.0: Places search, professional content, public-site switch, a11y fixes
+UTILIZATORI_GATA = True # v0.15.0: account limit, own site for every account, photos
 
 
 def construieste(a):
@@ -56,13 +57,13 @@ def construieste(a):
     # ---------- 1. Introducere ----------
     x.append(cap('Introducere'))
     x.append(t(2, 'Contextul proiectului'))
-    x.append(p('Proiectul a fost realizat pentru disciplina Programarea Aplicațiilor Internet (PAI), în anul universitar '
-               '2026–2027. Tema cere un site personal cu mai multe pagini (prezentare, proiecte anterioare, CV), la care '
-               'se adaugă o aplicație web cu bază de date MySQL: înregistrare și autentificare, completare automată a '
-               'numelui de utilizator cu jQuery și o pagină protejată cu o hartă a orașelor vizitate.'))
-    x.append(p('Am ales să construiesc site-ul ca pe o carte de vizită pentru angajatori și colegi: pe lângă CV, '
-               'site-ul prezintă obiectivele mele profesionale, interesele, competențele și proiectele, iar paginile tehnice trec într-o temă '
-               'vizuală „cyber”, legată de domeniul care mă interesează, securitatea cibernetică.'))
+    x.append(p('Am făcut acest proiect pentru disciplina Programarea Aplicațiilor Internet (PAI), în anul universitar '
+               '2026–2027. Tema are două părți: un site personal cu mai multe pagini (despre mine, proiecte, CV) și o '
+               'aplicație web legată de o bază de date MySQL, cu cont, autentificare, completare automată a numelui cu '
+               'jQuery și o pagină protejată cu harta orașelor pe care le-am vizitat.'))
+    x.append(p('Nu am vrut un site făcut doar pentru notă. L-am gândit ca pe o carte de vizită pe care o pot trimite '
+               'unui angajator: cine sunt, ce am lucrat, ce știu și ce vreau să fac mai departe. Paginile tehnice au o temă '
+               'întunecată, „cyber”, pentru că securitatea cibernetică este domeniul în care vreau să lucrez.'))
 
     x.append(t(2, 'Cerințele temei'))
     x.append(p('Din enunțul proiectului rezultă următoarele cerințe obligatorii:'))
@@ -78,31 +79,34 @@ def construieste(a):
         x.append(b(c))
 
     x.append(t(2, 'Obiectivele proiectului'))
-    x.append(p('Pe lângă cerințele de mai sus, mi-am propus câteva obiective proprii:'))
+    x.append(p('Pe lângă ce cere tema, mi-am pus câteva ținte proprii:'))
     for c in [
-        '**site bilingv**, în română și engleză, cu alegerea limbii păstrată între vizite;',
-        '**două teme vizuale** (mint pentru paginile personale și cyber pentru cele tehnice), cu tranziții animate între ele;',
-        '**proiecte cu date reale**, citite live din API-ul GitHub și separate în proiecte individuale și în echipă;',
+        '**site în două limbi**, română și engleză; limba aleasă rămâne și la următoarea vizită;',
+        '**două teme** (mint pentru paginile personale, cyber pentru cele tehnice), cu o animație la trecerea dintre ele;',
+        '**proiecte cu date reale**, luate direct din API-ul GitHub, separate în proiecte individuale și de echipă;',
         '**harta extinsă**: marcaje colorate diferit pentru locurile vizitate și pentru cele pe care vreau să le vizitez, '
         'cu 2–3 fotografii și informații la selectarea unui marcaj;',
-        '**securitate de la început**: validarea intrărilor, escaparea ieșirii, interogări pregătite, parole stocate ca hash;',
-        '**dezvoltare organizată**: versionare cu Git, etape cu versiuni numerotate, teste automate și un jurnal de dezvoltare.',
+        '**securitate gândită de la început**, nu adăugată la final: validez ce intră, escapez ce afișez, folosesc '
+        'interogări pregătite și păstrez parolele doar ca hash;',
+        '**lucru organizat**: Git, etape mici cu versiuni numerotate, teste automate și un jurnal în care notez ce am învățat;',
+        '**un site pentru fiecare cont**: orice utilizator își poate face propria variantă a site-ului, cu textele, '
+        'culorile, fotografia și locurile lui.',
     ]:
         x.append(b(c))
 
     x.append(t(2, 'Structura lucrării'))
-    x.append(p('Capitolul 2 prezintă tehnologiile folosite, iar capitolul 3 modul în care este organizată aplicația. '
-               'Capitolul 4 descrie implementarea site-ului personal, iar capitolul 5 baza de date și aplicația web. '
-               'Capitolul 6 adună măsurile de securitate, capitolul 7 modul de testare, iar capitolul 8 concluziile.'))
+    x.append(p('Capitolul 2 trece prin tehnologiile folosite, iar capitolul 3 arată cum am organizat aplicația. În '
+               'capitolul 4 descriu site-ul personal, iar în capitolul 5 baza de date și aplicația web, inclusiv site-urile '
+               'utilizatorilor. Capitolul 6 adună măsurile de securitate, capitolul 7 testarea, iar capitolul 8 ce am '
+               'învățat și ce urmează.'))
 
     # ---------- 2. Tehnologii ----------
     x.append(cap('Tehnologii utilizate'))
     x.append(t(2, 'Arhitectura client–server'))
     x.append(p('Aplicația folosește modelul client–server studiat în laboratorul 1 [1]. Browserul (clientul) trimite o '
                'cerere HTTP, serverul web o prelucrează și răspunde cu o pagină HTML, împreună cu fișierele CSS, '
-               'JavaScript și imaginile necesare. Pentru paginile PHP, codul se execută pe server, iar browserul '
-               'primește doar rezultatul; codul sursă PHP nu ajunge niciodată la vizitator. Componentele sunt prezentate '
-               'în Figura 1.'))
+               'JavaScript și imaginile necesare. Codul PHP rulează pe server; vizitatorul primește doar HTML-ul '
+               'rezultat și nu vede niciodată sursa. Componentele sunt în Figura 1.'))
     x.append(fig(img('arhitectura.png'), 'Arhitectura aplicației: componentele clientului și ale serverului'))
 
     x.append(t(2, 'Serverul web: Apache și PHP'))
@@ -123,13 +127,13 @@ def construieste(a):
                'ajută cititoarele de ecran și motoarele de căutare [4]. Aspectul este scris în CSS, cu variabile pentru '
                'teme, CSS Grid și Flexbox pentru așezarea în pagină și View Transitions pentru animațiile dintre pagini [5].'))
     x.append(p('JavaScript este folosit fără framework-uri, doar acolo unde aduce ceva în plus: tranzițiile, fereastra de '
-               'previzualizare a proiectelor (care citește date din API-ul GitHub [8]) și exportul CV-ului. Pentru '
-               'completarea automată din etapa M6 se va folosi jQuery și jQuery UI, conform laboratorului 9.'))
+               'previzualizare a proiectelor (care citește date din API-ul GitHub [8]), exportul CV-ului și harta. '
+               'Completarea automată de pe pagina de autentificare folosește jQuery și jQuery UI, ca în laboratorul 9.'))
 
     x.append(t(2, 'Instrumente de dezvoltare și versionare'))
-    x.append(p('Codul este scris în Visual Studio Code și versionat cu Git, într-un depozit privat pe GitHub. Mesajele '
+    x.append(p('Codul este scris în Visual Studio Code și versionat cu Git, într-un depozit pe GitHub. Mesajele '
                'commit-urilor respectă convenția Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`), iar fiecare '
-               'etapă încheiată primește o versiune după Semantic Versioning [12] (`v0.1.0`, `v0.2.0`, `v0.3.0`). '
+               'etapă încheiată primește o versiune după Semantic Versioning [12] (de la `v0.1.0` la `v0.15.0`). '
                'Modificările sunt descrise în `CHANGELOG.md`, după formatul Keep a Changelog [11], iar pașii, '
                'problemele și lecțiile învățate sunt notate în jurnalul de dezvoltare (`docs/jurnal.md`).'))
     x.append(p('În dezvoltare am folosit și Claude, un asistent AI, ca tutore: pentru explicarea conceptelor, pentru '
@@ -145,17 +149,19 @@ def construieste(a):
         'seba-portfolio/',
         '├── www/                  rădăcina web (legată la C:\\xampp\\htdocs\\pai)',
         '│   ├── index.php, despre.php, proiecte.php, proiect.php,',
-        '│   │   cv.php, contact.php, 404.php',
-        '│   ├── .htaccess         fără listarea folderelor, pagina 404',
+        '│   │   cv.php, contact.php, 403.php, 404.php',
+        '│   ├── login.php, logout.php, harta.php, admin.php',
+        '│   ├── profil.php, continut.php, tema.php, poza.php',
+        '│   ├── .htaccess         anteturi de securitate, fără listarea folderelor',
         '│   ├── includes/         cod PHP comun, blocat din browser',
-        '│   │   ├── antet.php, subsol.php, functii.php, limba.php',
-        '│   │   ├── proiecte-date.php',
+        '│   │   ├── antet.php, subsol.php, poarta.php, auth.php, db.php ...',
+        '│   │   ├── site-utilizator/  paginile fiecărui cont',
         '│   │   └── lang/ro.php, lang/en.php',
-        '│   ├── css/style.css',
-        '│   ├── js/               tranzitii.js, proiecte.js, cv.js',
-        '│   └── img/',
+        '│   ├── api/utilizatori.php   numele pentru completarea automată',
+        '│   ├── css/, js/, img/',
+        '├── incarcari/            fotografiile de profil (în afara www/)',
         '├── sql/                  scripturile bazei de date',
-        '├── teste/verificare.sh   testele automate',
+        '├── teste/                verificare.sh, verificare-bd.php',
         '├── docs/                 enunț, cartă, documentație, jurnal, raport',
         '├── CHANGELOG.md',
         '└── README.md',
@@ -167,7 +173,7 @@ def construieste(a):
 
     x.append(t(2, 'Componentele comune'))
     x.append(p('Codul care se repetă pe toate paginile este scris o singură dată, în folderul `includes/`, și inclus cu '
-               '`require`. O modificare în meniu apare astfel pe toate cele șapte pagini (Tabelul 1).'))
+               '`require`. Dacă schimb meniul, schimbarea apare pe toate paginile (Tabelul 1).'))
     x.append(tabel(['Fișier', 'Rol'], [
         ['antet.php', 'Începutul documentului (<head>), meniul cu pagina activă marcată, comutatorul RO | EN și butonul de temă.'],
         ['subsol.php', 'Subsolul cu anul curent, scripturile specifice paginii și închiderea documentului.'],
@@ -219,7 +225,9 @@ def construieste(a):
          'Finalizată (v0.11.0 – v0.12.0, 11.11.2026)' if ANTETE_GATA else
          'În lucru: limita de încercări la autentificare finalizată (v0.11.0, 09.11.2026)' if LIMITA_GATA else 'Planificată'],
         ['Extra', 'Căutare Google Places în panou, conținut profesional, site public', 'Finalizată (v0.13.0, 13.11.2026)' if CAUTARE_GATA else 'Planificată'],
-        ['M10', 'Raportul final și prezentarea', 'Decembrie 2026'],
+        ['M9', 'Remedieri după revizuirea de securitate: limita de autentificare, sesiunea, cheile HMAC', 'Finalizată (v0.14.0, 08.12.2026)'],
+        ['Extra', 'Limita de conturi noi și site-ul propriu al fiecărui cont', 'Finalizată (v0.15.0, 11.12.2026)' if UTILIZATORI_GATA else 'Planificată'],
+        ['M10', 'Raportul final și prezentarea', '10–17 decembrie 2026'],
     ]
     x.append(tabel(['Etapa', 'Conținut', 'Stare'], tabel_etape, [12, 58, 30], 'Etapele proiectului'))
 
@@ -343,8 +351,8 @@ def construieste(a):
 
     # ---------- 6. Securitate ----------
     x.append(cap('Securitate'))
-    x.append(p('Măsurile de securitate au fost introduse odată cu funcțiile pe care le protejează, nu la final. Ele '
-               'urmăresc riscurile descrise de OWASP Top 10 [6] (Tabelul 5).'))
+    x.append(p('Fiecare măsură de securitate a intrat în cod odată cu funcția pe care o protejează, nu la final. Am '
+               'pornit de la riscurile din OWASP Top 10 [6]; Tabelul 6 le adună pe toate.'))
     randuri = [
         ['XSS (cod injectat în pagină)', 'e() = htmlspecialchars(..., ENT_QUOTES | ENT_SUBSTITUTE, \'UTF-8\') pe orice valoare afișată [7]', 'toate paginile'],
         ['XSS din date externe', 'textContent în loc de innerHTML pentru datele din API-ul GitHub', 'js/proiecte.js'],
@@ -407,13 +415,21 @@ def construieste(a):
             ['Răspunsul JSON interpretat ca altceva', 'Content-Type: application/json, X-Content-Type-Options: nosniff, json_encode cu JSON_HEX_*', 'api/utilizatori.php'],
             ['Bibliotecă modificată pe CDN', 'jQuery și jQuery UI cu versiuni fixe și hash SRI (integrity); browserul refuză un fișier schimbat', 'login.php, includes/subsol.php'],
         ]
+    if UTILIZATORI_GATA:
+        randuri += [
+            ['Datele altui cont (IDOR)', 'ID-ul contului vine din sesiune, iar fiecare interogare are proprietarul în WHERE; ID-ul unei intrări străine nu schimbă nimic, iar proiectul altcuiva dă 404', 'includes/db.php, continut.php'],
+            ['Linkuri javascript: sau data:', 'Doar adrese http(s), verificate în PHP și cu CHECK în baza de date', 'profil.php, continut.php, sql/schema.sql'],
+            ['CSS injectat prin culori', 'Culorile trec printr-o expresie #rrggbb în PHP și prin CHECK în bază înainte să ajungă în tema.php', 'tema.php, profil.php'],
+            ['Fișier periculos încărcat ca fotografie', 'Tipul citit din conținut (finfo, getimagesize), maximum 2 MB și 6000 × 6000 px, imagine redesenată cu GD, nume aleator ales de server', 'includes/poze.php'],
+            ['Fotografia citită de altcineva', 'Fișierele stau în afara www/; poza.php o trimite doar proprietarului, ca image/jpeg cu nosniff', 'poza.php'],
+            ['Prea multe conturi pe un site public', 'Cel mult conturi_noi_max conturi noi; numărarea și inserarea sunt o singură instrucțiune SQL', 'includes/db.php, login.php'],
+        ]
     x.append(tabel(['Amenințare', 'Măsură', 'Unde'], randuri, [27, 50, 23], 'Măsurile de securitate implementate'))
     if M5_GATA:
-        x.append(p('Rămân de tratat în etapa de revizuire a securității: limitarea numărului de încercări de autentificare '
-                   '(protecție împotriva ghicirii parolei prin încercări repetate) și rularea site-ului pe HTTPS, care ar '
-                   'activa automat atributul `Secure` al cookie-urilor. Completarea automată expune intenționat numele '
-                   'de utilizatori, așa cum cere tema; riscul este limitat prin numărul minim de caractere tastate și '
-                   'prin limitarea numărului de rezultate.'))
+        x.append(p('Un lucru a rămas deschis: site-ul rulează local pe HTTP. Pe un server cu HTTPS, cookie-urile primesc '
+                   'automat atributul `Secure`, fără nicio schimbare în cod. Completarea automată arată, intenționat, numele '
+                   'conturilor, pentru că tema o cere; am limitat riscul cerând cel puțin două caractere și întorcând cel mult '
+                   'zece nume.'))
     else:
         x.append(p('Pentru etapele următoare sunt planificate: stocarea parolelor cu `password_hash` și verificarea lor cu '
                    '`password_verify` [14], regenerarea identificatorului de sesiune după autentificare '
@@ -425,7 +441,7 @@ def construieste(a):
     x.append(t(2, 'Teste automate'))
     nr_teste = 'ultima rulare' if M3_GATA else '50 de verificări'
     x.append(p('Scriptul `teste/verificare.sh` rulează în Git Bash, cu Apache pornit, și verifică automat site-ul prin '
-               'cereri HTTP făcute cu `curl`. Grupurile de verificări sunt prezentate în Tabelul 6.'))
+               'cereri HTTP făcute cu `curl`. Grupurile de verificări sunt prezentate în Tabelul 7.'))
     grupuri = [
         ['Sintaxă PHP', 'php -l pe toate fișierele PHP'],
         ['Dicționare', 'ro.php și en.php au exact aceleași chei'],
@@ -472,6 +488,12 @@ def construieste(a):
         grupuri.append(['Autocomplete', 'răspuns JSON cu nosniff, găsirea unui nume după început (și cu majuscule), maximum 10 rezultate, '
                         'nimic pentru o literă, %%, __, x\' OR \'1\'=\'1, <script>, parametru gol sau tablou; _ nu este wildcard; '
                         'jQuery UI încărcat cu hash SRI'])
+    if UTILIZATORI_GATA:
+        grupuri.append(['Site-urile utilizatorilor', 'limita de conturi noi; profilul (CSRF, culori, teme, linkuri și emailuri invalide refuzate, '
+                        'text escapat); tema.php și culoarea textului aleasă automat; o fotografie reală încărcată, redesenată la '
+                        '320 × 320 și văzută doar de proprietar, una prea mare sau falsă refuzată; intrările și proiectele din '
+                        'continut.php; paginile Despre, Proiecte, CV și Contact cu datele contului; alt cont nu poate citi, '
+                        'modifica sau șterge nimic; ștergerea contului șterge tot'])
     if M3_GATA:
         grupuri.append(['Baza de date', 'conexiunea cu utilizatorul pai_app, structura tabelelor, constrângerile și interogările pregătite'])
     x.append(tabel(['Grup', 'Ce verifică'], grupuri, [26, 74], 'Grupurile de teste automate'))
@@ -479,7 +501,7 @@ def construieste(a):
 
     x.append(t(2, 'Teste manuale'))
     for c in [
-        'fiecare pagină a fost verificată în Microsoft Edge, pe desktop și cu emulatorul de telefon din DevTools '
+        'am deschis fiecare pagină în Microsoft Edge, pe desktop și în modul telefon din DevTools '
         '(F12, Ctrl+Shift+M);',
         'CV-ul exportat ca PDF ocupă o singură pagină A4;',
         'consola browserului nu afișează erori JavaScript pe paginile principale;',
@@ -491,10 +513,10 @@ def construieste(a):
     # ---------- 8. Concluzii ----------
     x.append(cap('Concluzii'))
     x.append(p(CONCLUZII))
-    x.append(p('Din punct de vedere tehnic, cele mai utile lecții au fost separarea rădăcinii web de restul proiectului, '
-               'scrierea codului comun o singură dată și tratarea oricărei date venite din afară (adresă, cookie, API '
-               'extern, formular) ca nesigură până la validare. Testele automate au permis verificarea rapidă a acestor '
-               'reguli după fiecare modificare.'))
+    x.append(p('Ce iau cu mine din proiect: rădăcina web trebuie separată de restul fișierelor, codul comun se scrie o '
+               'singură dată, iar orice vine din afară (adresă, cookie, formular, API, fișier încărcat) e nesigur până '
+               'îl verific. Testele automate m-au ajutat cel mai mult: după fiecare schimbare știam în câteva minute dacă '
+               'am stricat ceva.'))
     x.append(p(PASI_URMATORI))
 
     # ---------- Bibliografie ----------
@@ -572,6 +594,8 @@ def capitol_baza_de_date(a):
                    'diferențe importante: un utilizator dedicat al bazei de date, cu drepturi minime, în locul contului '
                    '`root`; datele de conectare într-un fișier separat (`includes/config.php`), exclus din Git; și '
                    'interogări pregătite pentru orice valoare venită de la utilizator.'))
+    if UTILIZATORI_GATA:
+        x.extend(implementare_utilizatori(a))
     x.append(t(2, 'Etapele următoare'))
     urmatoare = [] if M5_GATA else [
         '**M4 – Înregistrare:** formular trimis prin POST, validarea numelui și a parolei, parola salvată cu '
@@ -593,13 +617,69 @@ def capitol_baza_de_date(a):
     return x
 
 
+def implementare_utilizatori(a):
+    p, b, t, cod, tabel = a['p'], a['bullet'], a['titlu'], a['cod'], a['tabel']
+    x = []
+    x.append(t(2, 'Site-ul propriu al fiecărui cont'))
+    x.append(p('În ultima etapă (versiunea 0.15.0) am dus aplicația mai departe: orice cont, nu doar al meu, are acum '
+               'propriul site. Un utilizator obișnuit vede aceleași pagini ca un vizitator al portofoliului meu (Acasă, '
+               'Despre, Proiecte, CV, Contact și harta), dar cu datele lui. Le completează din două pagini noi:'))
+    for c in [
+        '**Profilul meu** (`profil.php`): numele afișat, titlul, descrierea, datele de contact (email, telefon, locație, '
+        'GitHub, LinkedIn, site), o fotografie și designul: 8 teme gata făcute, două culori, culoarea fundalului și a '
+        'cardurilor, fontul, colțurile, modelul fundalului și mărimea textului. Pagina se schimbă pe loc, înainte de salvare;',
+        '**Conținutul meu** (`continut.php`): paragrafele paginii Despre, experiența, educația, grupurile de competențe și '
+        'proiectele, fiecare cu adăugare, modificare și ștergere.',
+    ]:
+        x.append(b(c))
+    x.append(p('Fiecare pagină a portofoliului verifică la început cine o cere. Pentru mine și pentru vizitatori arată '
+               'conținutul de până acum; pentru un cont obișnuit include varianta din `includes/site-utilizator/`, '
+               'care folosește aceleași clase CSS, deci arată la fel, doar cu alte date. Harta îi arată utilizatorului '
+               'locurile mele, cum cere tema, plus locurile lui, pe care le adaugă cu un click pe hartă.'))
+    x.append(p('Datele stau în patru tabele noi (Tabelul 5), toate legate de `users` cu `ON DELETE CASCADE`: când '
+               'administratorul șterge un cont, dispare tot ce ținea de el. Tabelele din enunț au rămas neschimbate.'))
+    x.append(tabel(['Tabel', 'Ce păstrează'], [
+        ['profiluri', 'un rând pe cont: textele, contactele, alegerile de design și numele fișierului cu fotografia'],
+        ['locuri_utilizatori', 'locurile proprii de pe hartă (cel mult 100)'],
+        ['sectiuni_utilizatori', 'paragrafele Despre, experiența, educația și competențele (cel mult 20 din fiecare)'],
+        ['proiecte_utilizatori', 'proiectele, cu descriere, tehnologii și link (cel mult 20)'],
+    ], [30, 70], 'Tabelele site-urilor utilizatorilor'))
+    x.append(p('Partea cea mai delicată a fost ca un cont să nu poată atinge datele altuia. ID-ul contului vine '
+               'întotdeauna din sesiune, niciodată din formular, iar fiecare interogare îl are în condiția `WHERE` (Codul 13). '
+               'Dacă cineva trimite ID-ul unei intrări care nu e a lui, interogarea nu găsește nimic, iar proiectul altcuiva '
+               'răspunde cu 404, ca unul care nu există.'))
+    x.append(cod([
+        'function stergeProiectUtilizator(int $idProiect, int $id): bool',
+        '{',
+        "    return executaApp('DELETE FROM proiecte_utilizatori WHERE ID = ? AND id_utilizator = ?',",
+        "        'ii', $idProiect, $id) === 1;      // $id comes from the session, never from the form",
+        '}',
+    ], 'Ștergerea unui proiect, doar de către proprietar (includes/db.php)'))
+    x.append(p('Culorile alese ajung în pagină printr-o foaie de stil generată de `tema.php`, nu prin stiluri inline, '
+               'deci politica CSP rămâne la fel de strictă. Fiecare culoare trece printr-o expresie `#rrggbb` înainte să '
+               'fie scrisă acolo. Când utilizatorul își alege fundalul și cardurile, `tema.php` calculează contrastul '
+               'WCAG [10] dintre text și cele două culori și alege singur textul închis sau deschis, ca pagina să rămână '
+               'lizibilă orice ar alege.'))
+    x.append(p('Fotografia de profil a cerut cea mai multă grijă, pentru că încărcarea unui fișier este cea mai riscantă '
+               'intrare a unui site. Tipul imaginii e citit din conținutul fișierului, nu din nume; imaginea e desenată '
+               'din nou cu extensia GD, ca JPEG de 320 × 320, așa că orice altceva era ascuns în fișier (cod, datele EXIF '
+               'cu locația GPS) dispare. Numele e ales aleatoriu de server, iar fișierul stă în folderul `incarcari/`, în '
+               'afara rădăcinii web. Doar `poza.php` îl trimite, și doar proprietarului.'))
+    x.append(p('Două comutatoare din `config.php` controlează noile funcții. `conturi_noi_max` limitează conturile noi '
+               '(implicit 3, pe lângă administratori); numărarea și inserarea sunt o singură instrucțiune SQL, deci două '
+               'formulare trimise deodată nu pot ocupa amândouă ultimul loc. `site_privat` trimite orice vizitator la '
+               'autentificare. Implicit este oprit, ca site-ul să respecte enunțul: paginile personale sunt publice, iar '
+               'după autentificare utilizatorul ajunge direct pe pagina cu harta.'))
+    return x
+
+
 def implementare_joc(a):
     p, b, t, cod, fig, img, tabel = a['p'], a['bullet'], a['titlu'], a['cod'], a['figura'], a['img'], a['tabel']
     x = []
     x.append(t(2, 'Progresul călătoriilor și turul locurilor'))
     x.append(p('Ca pagina hărții să semene cu un joc, deasupra hărții apare un panou de progres: nivelul de călător, '
                'o bară de experiență (XP) și realizări care se deblochează pe măsură ce pe hartă apar locuri noi '
-               '(Figura 12). Fiecare loc aduce 100 XP, fiecare realizare încă 50 XP, iar un nivel are 250 XP. '
+               '(Figura 11). Fiecare loc aduce 100 XP, fiecare realizare încă 50 XP, iar un nivel are 250 XP. '
                '„Acasă” este primul loc adăugat (cel cu cel mai mic ID), iar distanțele se calculează de acolo, în linie '
                'dreaptă, cu formula haversine (Codul 12).'))
     x.append(cod([
@@ -630,7 +710,7 @@ def implementare_admin(a):
     x = []
     x.append(t(2, 'Panoul de administrare'))
     x.append(p('Pe lângă cerințele temei, aplicația are un panou de administrare (`admin.php`), din care locurile de pe '
-               'hartă și conturile pot fi gestionate fără phpMyAdmin (Figura 11). Panoul conține:'))
+               'hartă și conturile pot fi gestionate fără phpMyAdmin (Figura 12). Panoul conține:'))
     for c in [
         'statistici: numărul de locuri, de conturi și de administratori;',
         'un formular pentru un loc nou sau pentru modificarea unuia existent, cu o hartă Leaflet: un click pe hartă sau '
@@ -646,7 +726,8 @@ def implementare_admin(a):
                'cerere de ștergere primește codul 403, chiar dacă butonul nu îi este afișat.'))
     x.append(p('Modificările trec printr-un al doilea cont de bază de date, `pai_admin`, folosit doar de panou. El poate '
                'modifica și șterge locuri și poate șterge conturi, dar nu poate crea conturi, nu poate schimba parole și nu '
-               'poate șterge tabele. Contul `pai_app`, folosit de restul site-ului, a rămas doar cu `SELECT` și `INSERT`. '
+               'poate șterge tabele. Contul `pai_app`, folosit de restul site-ului, nu poate modifica sau șterge nimic '
+               'din tabelele cerute de temă. '
                'Conturile de administrator nu pot fi șterse din panou, iar un cont șters este deconectat la următoarea '
                'cerere, deoarece `includes/auth.php` verifică la fiecare pagină protejată dacă numele mai există.'))
     x.append(p('Fiecare formular are token CSRF, valorile sunt validate pe server (latitudine între -90 și 90, longitudine '
@@ -777,7 +858,7 @@ def implementare_m4_m5(a):
         'try {',
         '    $id = adaugaUtilizator($numeCont, password_hash($parola, PASSWORD_DEFAULT));',
         '    conecteaza($id, $numeCont);',
-        "    header('Location: harta.php', true, 303);",
+        "    header('Location: ' . paginaDupaLogin(true), true, 303);   // harta.php on the course site",
         '    exit;',
         '} catch (mysqli_sql_exception $e) {',
         '    if ($e->getCode() !== 1062) {     // 1062 = duplicate key: the name is taken',
@@ -798,7 +879,7 @@ def implementare_m4_m5(a):
         '',
         'if ($cont !== null && $parolaCorecta) {',
         "    conecteaza((int) $cont['ID'], $cont['user']);    // session_regenerate_id(true) inside",
-        "    header('Location: harta.php', true, 303);",
+        "    header('Location: ' . paginaDupaLogin(), true, 303);       // harta.php on the course site",
         '    exit;',
         '}',
         "$eroareLogin = $t['eroare_login'];                    // one message for both cases",
@@ -863,11 +944,10 @@ def implementare_m3(a):
 
     x.append(t(2, 'Un utilizator dedicat, cu drepturi minime'))
     x.append(p('În laboratorul 3, conexiunea se făcea cu contul `root`, fără parolă. Pentru proiect am creat contul '
-               '`pai_app`, care are doar drepturile `SELECT` și `INSERT`, și doar pe baza `pai_proiect` (plus `DELETE` pe '
-               'jurnalul încercărilor de autentificare, `incercari_login`). Site-ul are nevoie '
-               'numai de citire (punctele, conturile la autentificare) și de adăugare (conturile noi). Dacă o greșeală din '
-               'cod ar fi exploatată, atacatorul nu ar putea șterge sau modifica date, nu ar putea șterge tabele și nu ar '
-               'putea citi alte baze de date. Parola contului este generată aleatoriu și stă doar în `includes/config.php`, '
+               '`pai_app`, care pe tabelele din enunț are doar `SELECT` și `INSERT`, și doar pe baza `pai_proiect`. '
+               'Mai are `DELETE` pe jurnalul încercărilor de autentificare și, din versiunea 0.15.0, poate modifica și '
+               'șterge rânduri doar în tabelele site-urilor utilizatorilor (secțiunea 5.10). Dacă cineva ar găsi o greșeală '
+               'în cod, tot nu ar putea schimba parole, șterge locurile de pe hartă, șterge tabele sau citi alte baze de date. Parola contului este generată aleatoriu și stă doar în `includes/config.php`, '
                'fișier exclus din Git; în depozit există doar modelul `config.example.php`.'))
 
     x.append(t(2, 'Conexiunea din PHP'))
@@ -899,56 +979,54 @@ def implementare_m3(a):
     return x
 
 
-REZULTAT_TESTE = ('La rularea din 08.12.2026 (versiunea 0.14.0), toate cele 257 de verificări au trecut. Cu un cont de administrator '
-                  '(variabilele ADMIN_USER și ADMIN_PASS), testele parcurg și fluxul complet al panoului de administrare: '
-                  '275 de verificări. Conturile de test sunt create prin formularul real și șterse la final. Verificările bazei de date sunt în `teste/verificare-bd.php` (27 / 27 trecute pe 08.12.2026): rândurile de test sunt adăugate '
-                  'într-o tranzacție anulată la final, deci baza de date rămâne neschimbată. Scriptul se termină cu un cod '
-                  'de ieșire diferit de zero dacă o verificare eșuează, deci poate fi folosit înainte de fiecare commit.')
+REZULTAT_TESTE = ('La ultima rulare, pe 11.12.2026 (versiunea 0.15.0), au trecut toate cele 376 de verificări din '
+                  '`teste/verificare.sh`. Cu un cont de administrator (variabilele ADMIN_USER și ADMIN_PASS) scriptul trece și prin '
+                  'panoul de administrare, cu încă 18 verificări. Conturile de test sunt create prin formularele reale și șterse la '
+                  'final. Verificările bazei de date sunt în `teste/verificare-bd.php` (48 / 48): rândurile de test sunt adăugate '
+                  'într-o tranzacție anulată la final, așa că baza rămâne neschimbată. Dacă o verificare pică, scriptul se oprește '
+                  'cu un cod de ieșire diferit de zero, deci îl pot rula înainte de fiecare commit.')
 
-CONCLUZII = ('Până în acest moment au fost finalizate etapele M0–M9: mediul de dezvoltare, site-ul personal cu șapte '
-             'pagini, în două limbi și cu două teme vizuale, componentele PHP comune, baza de date a aplicației, cu un '
-             'utilizator dedicat și interogări pregătite, înregistrarea, autentificarea, pagina protejată prin sesiune și '
-             'completarea automată cu jQuery, harta cu câte un marcaj pentru fiecare loc din baza de date, un panou de '
-             'administrare pentru locuri și conturi și un panou de progres în stil de joc, cu realizări și turul locurilor. Aspectul a fost simplificat: pagina de start este minimală, iar detaliile sunt pe pagina Despre. Site-ul respectă cerința temei privind paginile de prezentare, '
-             'proiectele anterioare și CV-ul, oferit atât ca pagină web, cât și ca PDF. '
-             'Etapele M8 și M9 au adăugat finisajele și revizuirea de securitate: anteturi de securitate cu o politică '
-             'CSP strictă, accesibilitate verificată cu Lighthouse, căutarea locurilor cu Google Places în panoul de '
-             'administrare și limita încercărilor de autentificare. Versiunea 0.14.0 a închis trei puncte slabe găsite '
-             'la revizuire: limita pe nume nu mai poate fi ocolită cu variante ale numelui, sesiunea este legată de '
-             'identificatorul contului, iar numele și adresele din jurnalul încercărilor sunt memorate cu o cheie secretă. '
-             'Toate cele 257 de verificări automate trec.')
+CONCLUZII = ('Am terminat toate etapele planificate, M0–M9. Site-ul are paginile cerute (despre mine, proiecte, CV ca pagină '
+             'web și ca PDF), în două limbi și cu două teme. Aplicația are tabelele users și points, înregistrare și '
+             'autentificare cu parole păstrate ca hash, completare automată cu jQuery și pagina protejată cu harta orașelor '
+             'vizitate, cu câte un marcaj pentru fiecare loc din baza de date. Peste cerințe am adăugat un panou de '
+             'administrare, un panou de progres în stil de joc, căutarea locurilor cu Google Places, o limită pentru '
+             'încercările de autentificare și anteturi de securitate cu o politică CSP strictă. Ultima versiune, 0.15.0, '
+             'dă fiecărui cont propriul site: aceleași pagini ca ale mele, dar cu textele, proiectele, culorile, fotografia '
+             'și locurile lui. Toate cele 376 de verificări automate trec.')
 
-PASI_URMATORI = ('Urmează extinderea hărții (culori pentru locurile vizitate și dorite, fotografii), după acordul '
-                 'cadrului didactic; revizuirea de securitate și finisajele sunt încheiate, iar toate informațiile personale '
-                 'sunt completate. După prezentare, site-ul poate fi publicat pe un server gratuit, cu harta vizibilă fără '
-                 'cont și autentificarea păstrată doar pentru administrare.')
+PASI_URMATORI = ('Mai departe vreau să public site-ul pe un server gratuit, ca portofoliu. Pentru asta am pregătit deja '
+                 'comutatoarele din `config.php`: harta poate deveni publică, înregistrarea se poate închide, iar cu '
+                 '`site_privat` tot site-ul cere autentificare. Extinderea hărții (culori diferite pentru locurile vizitate '
+                 'și cele dorite, fotografii) o fac după ce primesc acordul cadrului didactic.')
 
 REZUMAT = [
-    'Proiectul constă într-un site personal bilingv (română și engleză) și o aplicație web cu bază de date, realizate '
-    'pentru disciplina Programarea Aplicațiilor Internet. Site-ul prezintă autorul, obiectivele lui profesionale, interesele, competențele, '
-    'proiectele și un CV formal, care poate fi descărcat ca PDF dintr-o singură pagină web. Paginile personale folosesc '
-    'o temă luminoasă, iar cele tehnice o temă „cyber”, cu tranziții animate între ele, realizate cu View Transitions API.',
-    'Aplicația este construită pe arhitectura client–server, cu Apache, PHP 8.2 și MariaDB în pachetul XAMPP. Codul comun '
-    '(antet, subsol, alegerea limbii) este scris o singură dată și inclus în toate paginile. Pagina de proiecte citește '
-    'date live din API-ul GitHub. Securitatea a fost tratată din primele etape: escaparea oricărui text afișat, '
-    'validarea parametrilor din adresă, o listă permisă pentru limbă, cookie-uri HttpOnly și reguli Apache care '
-    'blochează accesul la codul intern.',
-    'Partea de aplicație adaugă tabelele users și points, înregistrarea și autentificarea utilizatorilor cu parole '
-    'stocate ca hash, completarea automată a numelui cu jQuery și o pagină protejată cu o hartă a orașelor vizitate. '
-    'Dezvoltarea este versionată cu Git, împărțită în etape cu versiuni numerotate și verificată cu un set de teste automate.',
+    'Proiectul este un site personal în română și engleză, legat de o aplicație web cu bază de date, făcut pentru '
+    'disciplina Programarea Aplicațiilor Internet. Site-ul arată cine sunt, ce vreau să fac profesional, ce știu, '
+    'proiectele mele și un CV care se descarcă ca PDF din aceeași pagină web. Paginile personale au o temă luminoasă, '
+    'iar cele tehnice o temă „cyber”, cu o animație la trecerea dintre ele (View Transitions API).',
+    'Aplicația folosește arhitectura client–server, cu Apache, PHP 8.2 și MariaDB din pachetul XAMPP. Codul comun '
+    '(antet, subsol, alegerea limbii, verificarea accesului) e scris o singură dată și inclus în toate paginile. Pagina de '
+    'proiecte citește date live din API-ul GitHub. Securitatea a intrat în cod de la primele etape: textul afișat e '
+    'escapat, parametrii sunt validați, interogările sunt pregătite, cookie-urile sunt HttpOnly, iar anteturile HTTP '
+    'blochează scripturile străine.',
+    'Partea de aplicație are tabelele users și points, înregistrare și autentificare cu parole păstrate ca hash, completare '
+    'automată a numelui cu jQuery și o pagină protejată cu harta orașelor vizitate. Pe lângă acestea, fiecare cont își poate '
+    'face propriul site, cu texte, proiecte, culori, fotografie și locuri proprii. Totul e versionat cu Git și verificat de '
+    'peste 370 de teste automate.',
 ]
 
 ABSTRACT = [
-    'The project is a bilingual (Romanian and English) personal website combined with a database-backed web '
-    'application, built for the Internet Application Programming course. The site presents the author, hobbies, skills, '
-    'projects and a formal CV that can be downloaded as a PDF from a single web page. Personal pages use a light theme '
-    'and technical pages a "cyber" theme, with animated transitions between them built on the View Transitions API.',
-    'The application follows the client–server architecture, using Apache, PHP 8.2 and MariaDB from the XAMPP package. '
-    'Shared code (header, footer, language selection) is written once and included in every page. The projects page '
-    'reads live data from the GitHub API. Security was addressed from the first stages: every printed value is escaped, '
-    'address parameters are validated, the language is checked against an allowlist, cookies are HttpOnly and Apache '
-    'rules block access to internal code.',
-    'The application part adds the users and points tables, user registration and login with hashed passwords, jQuery '
-    'username autocomplete and a protected page with a map of visited cities. Development is versioned with Git, split '
-    'into numbered releases and checked by a set of automated tests.',
+    'The project is a personal website in Romanian and English combined with a database-backed web application, built for '
+    'the Internet Application Programming course. The site shows who I am, my career goals, skills and projects, and a CV '
+    'that can be saved as a PDF from the same web page. Personal pages use a light theme and technical pages a "cyber" '
+    'theme, with an animated transition between them (View Transitions API).',
+    'The application follows the client–server model, using Apache, PHP 8.2 and MariaDB from the XAMPP package. Shared code '
+    '(header, footer, language selection, access checks) is written once and included in every page. The projects page '
+    'reads live data from the GitHub API. Security was part of the code from the first stages: printed text is escaped, '
+    'parameters are validated, queries are prepared, cookies are HttpOnly and HTTP headers block foreign scripts.',
+    'The application part adds the users and points tables, registration and login with hashed passwords, jQuery username '
+    'autocomplete and a protected page with a map of the cities I have visited. On top of that, every account can build '
+    'its own version of the site, with its own texts, projects, colours, photo and places. Everything is versioned with '
+    'Git and checked by more than 370 automated tests.',
 ]

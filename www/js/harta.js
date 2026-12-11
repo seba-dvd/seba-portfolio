@@ -104,6 +104,24 @@ function arataEroare(text) {
     harta.append(mesaj);
 }
 
+// ===== A user's own places: a click on the map fills in the "add a place" form =====
+// Only when the page asks for it (DATE_HARTA.alegeLoc) and the form is there.
+function alegeCoordonate(lat, lng) {
+    const campLat = document.getElementById('loc-lat');
+    const campLng = document.getElementById('loc-long');
+    if (!DATE_HARTA.alegeLoc || !campLat || !campLng) return;
+    campLat.value = lat.toFixed(6);
+    campLng.value = lng.toFixed(6);
+    document.getElementById('loc-descriere')?.focus({ preventScroll: true });
+}
+
+// "Delete" buttons of the user's places: ask first (the question comes from the page)
+document.querySelectorAll('form[data-confirmare]').forEach((formular) => {
+    formular.addEventListener('submit', (e) => {
+        if (!window.confirm(formular.dataset.confirmare)) e.preventDefault();
+    });
+});
+
 // ===== Demo: Leaflet + OpenStreetMap =====
 function hartaDemo() {
     if (typeof L === 'undefined') {                  // the CDN did not answer
@@ -129,6 +147,7 @@ function hartaDemo() {
             .addTo(harta);
     });
     marcaje.forEach((marcaj, i) => marcaj.on('click', () => explorare.selectat(i)));
+    harta.on('click', (e) => alegeCoordonate(e.latlng.lat, e.latlng.lng));
 
     explorare.mergiLa = (i) => {
         const marcaj = marcaje[i];
@@ -161,6 +180,7 @@ window.pornesteHartaGoogle = async function () {
         mapId: 'DEMO_MAP_ID',                        // Google's test map id, needed by AdvancedMarkerElement
     });
     const fereastra = new InfoWindow();
+    harta.addListener('click', (e) => e.latLng && alegeCoordonate(e.latLng.lat(), e.latLng.lng()));
     const limite = new google.maps.LatLngBounds();
     const marcaje = [];
 

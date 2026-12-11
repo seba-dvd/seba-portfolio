@@ -79,6 +79,64 @@ verifica('pai_app can DELETE from the failed-login log', 0, codEroare($bd, 'DELE
 verifica('pai_app cannot UPDATE the failed-login log', 1142,
     codEroare($bd, 'UPDATE incercari_login SET cheie = cheie WHERE ID = 0'));
 
+// Each user's own site (profiluri, locuri_utilizatori): the rules sit in the database too
+verifica('profiluri has the profile columns',
+    ['id_utilizator', 'nume_afisat', 'titlu', 'descriere', 'informatii', 'culoare', 'culoare2', 'tema', 'font', 'colturi',
+     'fundal', 'text', 'culoare_fundal', 'culoare_card', 'poza', 'email', 'telefon', 'locatie', 'github', 'linkedin',
+     'site', 'actualizat'],
+    $coloane('profiluri'));
+verifica('locuri_utilizatori has ID, id_utilizator, lat, long, description',
+    ['ID', 'id_utilizator', 'lat', 'long', 'description'], $coloane('locuri_utilizatori'));
+mysqli_begin_transaction($bd);
+$nume = 'test_' . bin2hex(random_bytes(4));
+mysqli_query($bd, "INSERT INTO users (user, password) VALUES ('$nume', 'x')");
+$idTest = mysqli_insert_id($bd);
+verifica('a colour that is not #rrggbb is refused (CHECK, 4025)', 4025,
+    codEroare($bd, "INSERT INTO profiluri (id_utilizator, culoare) VALUES ($idTest, 'red')"));
+verifica('a theme outside the list is refused (CHECK, 4025)', 4025,
+    codEroare($bd, "INSERT INTO profiluri (id_utilizator, tema) VALUES ($idTest, 'neon')"));
+verifica('a background outside the list is refused (CHECK, 4025)', 4025,
+    codEroare($bd, "INSERT INTO profiluri (id_utilizator, fundal) VALUES ($idTest, 'video')"));
+verifica('a second colour that is not #rrggbb is refused (CHECK, 4025)', 4025,
+    codEroare($bd, "INSERT INTO profiluri (id_utilizator, culoare2) VALUES ($idTest, 'url(x)')"));
+verifica('a profile for a missing account is refused (FOREIGN KEY, 1452)', 1452,
+    codEroare($bd, 'INSERT INTO profiluri (id_utilizator) VALUES (4000000000)'));
+verifica('pai_app can save a profile (INSERT IGNORE, then UPDATE)', [0, 0], [
+    codEroare($bd, "INSERT IGNORE INTO profiluri (id_utilizator) VALUES ($idTest)"),
+    codEroare($bd, "UPDATE profiluri SET titlu = 'a' WHERE id_utilizator = $idTest")]);
+verifica('an own place with latitude 100 is refused (CHECK, 4025)', 4025,
+    codEroare($bd, "INSERT INTO locuri_utilizatori (id_utilizator, lat, `long`, description) VALUES ($idTest, 100, 0, 't')"));
+verifica('pai_app can DELETE an own place', 0, codEroare($bd, 'DELETE FROM locuri_utilizatori WHERE ID = 0'));
+// The user's own pages: photo name, links, page/box colours, entries and projects
+verifica('a photo name that is not 32 hex + .jpg is refused (CHECK, 4025)', 4025,
+    codEroare($bd, "UPDATE profiluri SET poza = '../../x.php' WHERE id_utilizator = $idTest"));
+verifica('a javascript: link is refused (CHECK, 4025)', 4025,
+    codEroare($bd, "UPDATE profiluri SET github = 'javascript:alert(1)' WHERE id_utilizator = $idTest"));
+verifica('a box colour that is not #rrggbb is refused (CHECK, 4025)', 4025,
+    codEroare($bd, "UPDATE profiluri SET culoare_card = 'red' WHERE id_utilizator = $idTest"));
+verifica('an entry of an unknown kind is refused (CHECK, 4025)', 4025,
+    codEroare($bd, "INSERT INTO sectiuni_utilizatori (id_utilizator, tip, titlu) VALUES ($idTest, 'script', 't')"));
+verifica('pai_app can add, change and delete entries', [0, 0, 0], [
+    codEroare($bd, "INSERT INTO sectiuni_utilizatori (id_utilizator, tip, titlu) VALUES ($idTest, 'despre', 't')"),
+    codEroare($bd, "UPDATE sectiuni_utilizatori SET titlu = 'u' WHERE id_utilizator = $idTest"),
+    codEroare($bd, "DELETE FROM sectiuni_utilizatori WHERE id_utilizator = $idTest")]);
+verifica('a project link that is not http(s) is refused (CHECK, 4025)', 4025,
+    codEroare($bd, "INSERT INTO proiecte_utilizatori (id_utilizator, titlu, link) VALUES ($idTest, 't', 'data:text/html,x')"));
+verifica('pai_app can add, change and delete projects', [0, 0, 0], [
+    codEroare($bd, "INSERT INTO proiecte_utilizatori (id_utilizator, titlu, link) VALUES ($idTest, 't', 'https://a.ro')"),
+    codEroare($bd, "UPDATE proiecte_utilizatori SET titlu = 'u' WHERE id_utilizator = $idTest"),
+    codEroare($bd, "DELETE FROM proiecte_utilizatori WHERE id_utilizator = $idTest")]);
+verifica('pai_app cannot move an entry, project or profile to another account (1143)', [1143, 1143, 1143], [
+    codEroare($bd, 'UPDATE sectiuni_utilizatori SET id_utilizator = id_utilizator WHERE ID = 0'),
+    codEroare($bd, 'UPDATE proiecte_utilizatori SET id_utilizator = id_utilizator WHERE ID = 0'),
+    codEroare($bd, 'UPDATE profiluri SET id_utilizator = id_utilizator WHERE id_utilizator = 0')]);
+mysqli_rollback($bd);
+verifica('pai_app cannot DROP the new tables', [1142, 1142],
+    [codEroare($bd, 'DROP TABLE sectiuni_utilizatori'), codEroare($bd, 'DROP TABLE proiecte_utilizatori')]);
+verifica('pai_app cannot UPDATE own places', 1142,
+    codEroare($bd, 'UPDATE locuri_utilizatori SET description = description WHERE ID = 0'));
+verifica('pai_app cannot DELETE profiles', 1142, codEroare($bd, 'DELETE FROM profiluri WHERE id_utilizator = 0'));
+
 // pai_admin (admin panel): may change places and delete users, nothing more
 $admin = conectareBd(true);
 verifica('connected as pai_admin', 'pai_admin@localhost',

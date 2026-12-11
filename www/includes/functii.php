@@ -39,3 +39,13 @@ function gasesteProiect(array $proiecte, int $id): ?array
     }
     return null;
 }
+
+/** A coordinate typed in the form: a number within ±$limita (comma accepted), or null. */
+function coordonata(mixed $valoare, float $limita): ?float
+{
+    if (!is_string($valoare)) {
+        return null;
+    }
+    $numar = filter_var(str_replace(',', '.', trim($valoare)), FILTER_VALIDATE_FLOAT);
+    return ($numar !== false && abs($numar) <= $limita) ? round($numar, 6) : null;
+}

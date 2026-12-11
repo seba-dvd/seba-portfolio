@@ -17,8 +17,13 @@ $scripturi = $scripturi ?? [];
     <footer class="subsol">
         <div class="subsol-sus">
             <div class="subsol-nume">
-                <a class="logo" href="index.php">Seba<span>.</span></a>
-                <p><?= e($t['subsol_tagline']) ?></p>
+                <?php if ($siteUtilizator): ?>
+                    <a class="logo" href="index.php"><?= e($numeSite) ?><span>.</span></a>
+                    <?php if ($profil['titlu'] !== ''): ?><p><?= e($profil['titlu']) ?></p><?php endif; ?>
+                <?php else: ?>
+                    <a class="logo" href="index.php">Seba<span>.</span></a>
+                    <p><?= e($t['subsol_tagline']) ?></p>
+                <?php endif; ?>
             </div>
 
             <nav class="subsol-meniu" aria-label="<?= e($t['subsol_meniu']) ?>">
@@ -27,12 +32,16 @@ $scripturi = $scripturi ?? [];
                 <?php endforeach; ?>
             </nav>
 
-            <?= htmlSociale($t['social_eticheta'], 'social social-mic') ?>
+            <?php if ($siteUtilizator): ?>
+                <?= htmlSocialeDin(contacteUtilizator($profil), $t['social_eticheta'], 'social social-mic') ?>
+            <?php else: ?>
+                <?= htmlSociale($t['social_eticheta'], 'social social-mic') ?>
+            <?php endif; ?>
         </div>
 
         <div class="subsol-jos">
-            <p>&copy; <?= date('Y') ?> David Sebastian Pilat</p>
-            <p><?= e($t['locatie']) ?></p>
+            <p>&copy; <?= date('Y') ?> <?= e($numeSite) ?></p>
+            <p><?= e($siteUtilizator ? $profil['locatie'] : $t['locatie']) ?></p>
         </div>
     </footer>
 <?php foreach ($scripturi as $script): ?>

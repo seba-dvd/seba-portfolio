@@ -24,7 +24,8 @@ header('X-Content-Type-Options: nosniff');        // the browser must treat it a
 header('Cache-Control: no-store');
 
 // On the public site only the admin logs in: listing names would only reveal the admin's
-if (!inregistrareDeschisa()) {
+// On a private site strangers must not learn the account names either
+if (!inregistrareDeschisa() || sitePrivat()) {
     echo '[]';
     exit;
 }

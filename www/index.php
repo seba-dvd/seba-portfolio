@@ -1,5 +1,19 @@
 <?php
+/**
+ * The home page. The admin and the visitors of the course site see the portfolio;
+ * an ordinary account sees its own home page (includes/site-utilizator/acasa.php).
+ */
 $pagina = 'acasa';
+$paginaUtilizator = true;                         // an ordinary account sees its own version
+require_once __DIR__ . '/includes/poarta.php';    // login first on a private site; sets $siteUtilizator
+if ($siteUtilizator) {
+    $scripturi = ['js/acasa.js'];
+    require __DIR__ . '/includes/antet.php';
+    require __DIR__ . '/includes/site-utilizator/acasa.php';
+    require __DIR__ . '/includes/subsol.php';
+    exit;
+}
+
 $scripturi = ['js/acasa.js'];       // the typewriter effect on the greeting
 require __DIR__ . '/includes/antet.php';
 ?>
