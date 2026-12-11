@@ -6,6 +6,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- A limit on new accounts: at most 3 besides the admins (`conturi_noi_max` in `config.php`). When all places are taken, `login.php` hides the new-account form and refuses a form sent anyway (403). The count and the insert are one SQL statement, so two forms sent together can't both take the last place. Admins don't count and aren't stopped by the limit
+- The bachelor's thesis project (Multi-Tool Pentesting Platform) on the projects page
+- 5 checks for the account limit (262 in total); `verificare.sh` stops at the start if no place is free
+
 ## [0.14.0] - 2026-12-08
 Security fixes to the login before the final presentation: the per-name limit can no longer be bypassed, sessions are tied to the account ID, and the failed-login log uses keyed hashes.
 

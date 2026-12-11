@@ -96,9 +96,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$eroriCont) {
             try {
                 $id = adaugaUtilizator($numeCont, password_hash($parola, PASSWORD_DEFAULT));
-                conecteaza($id, $numeCont);
-                header('Location: harta.php', true, 303);
-                exit;
+                if ($id === 0) {
+                    // The account limit was reached (the form is hidden then; a request sent anyway lands here)
+                    http_response_code(403);
+                    $eroriCont[] = sprintf($t['eroare_conturi_pline'], maxConturiNoi());
+                } else {
+                    conecteaza($id, $numeCont);
+                    header('Location: harta.php', true, 303);
+                    exit;
+                }
             } catch (mysqli_sql_exception $e) {
                 if ($e->getCode() !== 1062) {     // 1062 = duplicate key: the name is taken
                     throw $e;
@@ -163,7 +169,12 @@ $token = tokenCsrf();
                 <button class="btn" type="submit"><?= e($t['buton_login']) ?></button>
             </form>
 
-            <?php if (inregistrareDeschisa()): ?>
+            <?php if (inregistrareDeschisa() && locuriConturiLibere() === 0 && !$eroriCont): ?>
+            <section class="card formular">
+                <h2><?= e($t['inregistrare_titlu']) ?></h2>
+                <p class="mesaj" role="status"><?= e(sprintf($t['eroare_conturi_pline'], maxConturiNoi())) ?></p>
+            </section>
+            <?php elseif (inregistrareDeschisa()): ?>
             <form class="card formular" method="post" action="login.php">
                 <h2><?= e($t['inregistrare_titlu']) ?></h2>
                 <input type="hidden" name="actiune" value="inregistrare">

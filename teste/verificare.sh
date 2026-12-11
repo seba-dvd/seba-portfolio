@@ -43,6 +43,12 @@ if [ "$(config 'hartaPublica() || !inregistrareDeschisa()')" = 1 ]; then
     echo "These checks are for the course setup: remove both lines from config.php and run again."
     exit 2
 fi
+# The checks register one account at a time through the form, so one free place is needed
+if [ "$(config 'locuriConturiLibere() < 1')" = 1 ]; then
+    echo "The new-account limit (conturi_noi_max) is reached: the checks need one free place."
+    echo "Delete an account from the admin panel, or raise conturi_noi_max in config.php, and run again."
+    exit 2
+fi
 
 echo "1. PHP syntax"
 for f in "$DIR"/www/*.php "$DIR"/www/api/*.php "$DIR"/www/includes/*.php "$DIR"/www/includes/lang/*.php; do
@@ -434,6 +440,25 @@ verifica "config.example.php: protected map and open registration by default" "1
         "$DIR/www/includes/config.example.php")"
 verifica "with the course settings the map still needs an account" 303 "$(cod "$SITE/harta.php")"
 verifica "… and login.php still shows the new-account form" 1 "$(curl -s "$SITE/login.php" | grep -c 'value="inregistrare"')"
+
+echo "18. Limit on new accounts (conturi_noi_max)"
+# Fill the free places straight in the database, then try the form
+LIBERE=$("$PHP" -r 'require $argv[1]; echo locuriConturiLibere();' "$DIR/www/includes/db.php")
+"$MYSQL" -u root -e "INSERT INTO pai_proiect.users (user, password) VALUES
+    $(for i in $(seq 1 "$LIBERE"); do printf "('zz_test_plin_%s','x')," "$i"; done | sed 's/,$//')" 2>/dev/null
+LOGIN=$(curl -s "$SITE/login.php")
+verifica "with no free place the new-account form is hidden" 0 "$(printf '%s\n' "$LOGIN" | grep -c 'value="inregistrare"')"
+verifica "… and the limit message is shown" 1 "$(printf '%s\n' "$LOGIN" | grep -c 'conturi noi')"
+J5="$(mktemp)"
+T=$(token "$J5")
+U3="zz_test_peste_$RANDOM"
+verifica "… a form sent anyway is refused (403)" 403 "$(trimite "$J5" -o /dev/null -w '%{http_code}' \
+    -d actiune=inregistrare -d "csrf=$T" --data-urlencode "user=$U3" -d "password=$P" -d "password2=$P")"
+verifica "… and the account is not created" 0 \
+    "$("$MYSQL" -u root -N -e "SELECT COUNT(*) FROM pai_proiect.users WHERE user = '$U3'" 2>/dev/null)"
+rm -f "$J5"
+"$MYSQL" -u root -e "DELETE FROM pai_proiect.users WHERE user LIKE 'zz\\_test\\_p%'" 2>/dev/null
+verifica "a free place again brings the form back" 1 "$(curl -s "$SITE/login.php" | grep -c 'value="inregistrare"')"
 
 echo
 echo "Passed: $TRECUTE   Failed: $PICATE"

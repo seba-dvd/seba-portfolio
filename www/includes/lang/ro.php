@@ -206,6 +206,7 @@ return [
     'eroare_parola_lunga'    => 'Parola poate avea cel mult 72 de caractere.',
     'eroare_parole_diferite' => 'Cele două parole nu coincid.',
     'eroare_nume_ocupat'     => 'Acest nume de utilizator este deja folosit.',
+    'eroare_conturi_pline'   => 'S-a atins limita de %d conturi noi: nu se mai pot crea altele.',
     'eroare_csrf'            => 'Formularul a expirat. Te rog să încerci din nou.',
     'mesaj_iesire'           => 'Te-ai deconectat.',
     'bun_venit'              => 'Bine ai venit, %s!',

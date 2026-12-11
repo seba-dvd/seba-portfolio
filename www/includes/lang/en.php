@@ -206,6 +206,7 @@ return [
     'eroare_parola_lunga'    => 'The password can have at most 72 characters.',
     'eroare_parole_diferite' => 'The two passwords do not match.',
     'eroare_nume_ocupat'     => 'This username is already taken.',
+    'eroare_conturi_pline'   => 'The limit of %d new accounts has been reached: no more can be created.',
     'eroare_csrf'            => 'The form has expired. Please try again.',
     'mesaj_iesire'           => 'You have logged out.',
     'bun_venit'              => 'Welcome, %s!',

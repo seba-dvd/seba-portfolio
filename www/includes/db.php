@@ -116,16 +116,63 @@ function toatePunctele(): array
 }
 
 /**
- * Creates an account and returns its ID. $hash comes from password_hash().
+ * How many accounts may exist besides the admins ('conturi_noi_max' in config.php, default 3).
+ */
+function maxConturiNoi(): int
+{
+    return max(0, (int) (configuratie()['conturi_noi_max'] ?? 3));
+}
+
+/**
+ * The SQL condition "this row is not an admin", with one ? per admin name.
+ * The column compares without case, like esteAdmin().
+ */
+function conditieFaraAdmini(): array
+{
+    $admini = array_values(configuratie()['admini'] ?? []);
+    if (!$admini) {
+        return ['1 = 1', []];
+    }
+    return ['user NOT IN (' . implode(', ', array_fill(0, count($admini), '?')) . ')', $admini];
+}
+
+/**
+ * How many new accounts can still be made (0 = the limit is reached).
+ */
+function locuriConturiLibere(): int
+{
+    [$conditie, $admini] = conditieFaraAdmini();
+    $cerere = mysqli_prepare(conectareBd(), "SELECT COUNT(*) FROM users WHERE $conditie");
+    if ($admini) {
+        mysqli_stmt_bind_param($cerere, str_repeat('s', count($admini)), ...$admini);
+    }
+    mysqli_stmt_execute($cerere);
+    $folosite = (int) mysqli_fetch_row(mysqli_stmt_get_result($cerere))[0];
+    mysqli_stmt_close($cerere);
+    return max(0, maxConturiNoi() - $folosite);
+}
+
+/**
+ * Creates an account and returns its ID, or 0 when the account limit is reached.
+ * $hash comes from password_hash().
+ * The count and the insert are one statement, so two forms sent at the same
+ * moment can't both take the last free place.
  * A name that already exists throws mysqli_sql_exception with code 1062
  * (the UNIQUE key on users.user), which the register form turns into a message.
  */
 function adaugaUtilizator(string $nume, string $hash): int
 {
-    $cerere = mysqli_prepare(conectareBd(), 'INSERT INTO users (user, password) VALUES (?, ?)');
-    mysqli_stmt_bind_param($cerere, 'ss', $nume, $hash);
+    [$conditie, $admini] = conditieFaraAdmini();
+    $cerere = mysqli_prepare(conectareBd(),
+        "INSERT INTO users (user, password)
+         SELECT ?, ? FROM DUAL
+         WHERE (SELECT COUNT(*) FROM users WHERE $conditie) < ?");
+    // Admins don't count towards the limit, so the limit doesn't stop them either
+    $max = esteAdmin($nume) ? PHP_INT_MAX : maxConturiNoi();
+    $valori = [$nume, $hash, ...$admini, $max];
+    mysqli_stmt_bind_param($cerere, 'ss' . str_repeat('s', count($admini)) . 'i', ...$valori);
     mysqli_stmt_execute($cerere);
-    $id = mysqli_insert_id(conectareBd());
+    $id = mysqli_stmt_affected_rows($cerere) === 1 ? mysqli_insert_id(conectareBd()) : 0;
     mysqli_stmt_close($cerere);
     return $id;
 }
