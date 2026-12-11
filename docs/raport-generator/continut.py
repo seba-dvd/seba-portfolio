@@ -4,7 +4,7 @@ TITLU = 'Site personal bilingv și aplicație web cu autentificare și hartă in
 TITLU_SCURT = 'Site personal bilingv și aplicație web – proiect PAI'
 AUTOR = 'David Sebastian PILAT'
 AUTOR_PROP = 'David Sebastian Pilat'
-PROFESOR = '[Titulatura. NUMELE și prenumele cadrului didactic]'
+PROFESOR = 'BOGDAN Ioana Corina'
 PROGRAM = 'Telecomunicații, anul IV'
 DATA_MODIFICARE = '2026-12-11T12:00:00Z'
 
@@ -136,9 +136,10 @@ def construieste(a):
                'etapă încheiată primește o versiune după Semantic Versioning [12] (de la `v0.1.0` la `v0.15.0`). '
                'Modificările sunt descrise în `CHANGELOG.md`, după formatul Keep a Changelog [11], iar pașii, '
                'problemele și lecțiile învățate sunt notate în jurnalul de dezvoltare (`docs/jurnal.md`).'))
-    x.append(p('În dezvoltare am folosit și Claude, un asistent AI, ca tutore: pentru explicarea conceptelor, pentru '
-               'revizuirea codului și pentru o parte din cod, scrisă la cererea mea. Fiecare pagină a fost verificată '
-               'în browser, iar jurnalul notează pentru fiecare etapă ce am lucrat și ce am învățat.'))
+    x.append(p('Am folosit Claude, un asistent AI, ca să mă ajute cu sarcinile complexe, ca să termin proiectul și să '
+               'iasă așa cum mi l-am imaginat. Claude a scris, la cererea mea, o parte din cod, mi-a explicat conceptele '
+               'noi și mi-a revizuit codul. Ideile, deciziile și verificarea fiecărei pagini în browser au fost ale mele, '
+               'iar jurnalul notează pentru fiecare etapă ce am lucrat și ce am învățat.'))
 
     # ---------- 3. Proiectare ----------
     x.append(cap('Proiectarea aplicației'))

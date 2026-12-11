@@ -247,7 +247,7 @@ if [ -n "$ADMIN_USER" ] && [ -n "$ADMIN_PASS" ]; then
         "$(printf '%s\n' "$PA" | grep -c 'id="cautare-loc" class="cautare-loc" hidden')"
     verifica "… Google's loader comes after js/admin.js, which defines its callback" "$GOOGLE" \
         "$(printf '%s\n' "$PA" | grep -o 'src="[^"]*"' | grep -A1 'js/admin.js' | grep -c 'callback=pornesteCautarea')"
-    verifica "the map shows the admin link to an admin" 1 "$(curl -s -c "$J3" -b "$J3" "$SITE/harta.php" | grep -c 'href="admin.php"')"
+    verifica "the map shows the admin link to an admin (map, menu, footer)" 3 "$(curl -s -c "$J3" -b "$J3" "$SITE/harta.php" | grep -c 'href="admin.php"')"
     TA=$(curl -s -c "$J3" -b "$J3" "$SITE/admin.php" | grep -o 'name="csrf" value="[^"]*"' | head -1 | cut -d'"' -f4)
     admin_post() { curl -s -c "$J3" -b "$J3" "$@" "$SITE/admin.php"; }
 

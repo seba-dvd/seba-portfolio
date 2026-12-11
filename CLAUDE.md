@@ -16,7 +16,8 @@ Site personal și aplicație web pentru disciplina Programarea Aplicațiilor Int
 - 2026-11-13 — Texte profesionale: „Hobby-uri” → „Interese”, obiective de carieră și călătorii, sportul într-o frază (David)
 - 2026-11-13 — Repo redenumit `pai-proiect` → `seba-dvd/seba-portfolio`; proiectul „CV web” scos de pe site (David)
 - 2026-11-13 — Găzduire: nu Vercel (nu suportă PHP + MySQL + sesiuni în fișiere + `.htaccess`); de ales între Oracle Cloud Always Free și InfinityFree. Ideea de platformă pentru alți oameni: abandonată (David)
-- 2026-12-08 — Autoratul: paragraful din raport (`continut.py`, „o parte din cod, scrisă la cererea mea”) rămâne cum e; jurnalul nu se modifică (David)
+- 2026-12-08 — Autoratul: jurnalul nu se modifică (David)
+- 2026-12-11 — Paragraful despre Claude din raport și din README reformulat: ajutor la sarcinile complexe, ca proiectul să iasă cum și l-a imaginat; rămâne spus că o parte din cod a fost scrisă de Claude la cererea lui (David)
 - 2026-12-08 — Limita de autentificare: nume și IP ca HMAC-SHA-256 cu `cheie_limitare` din `config.php` (SHA-256 simplu se putea inversa pentru IPv4); sesiunea legată de ID în `auth.php`; la login se caută doar numele care respectă regula de format (Claude, cerut de David)
 - 2026-12-09 — Limita de conturi noi: cel mult 3 pe lângă administratori (`conturi_noi_max` în `config.php`); când e atinsă, formularul de cont nou dispare (David)
 - 2026-12-10 — Site privat + site propriu pentru fiecare cont: `site_privat` în `config.php` (implicit `false`), profil (descriere, informații, culoare, temă, font, colțuri) și locuri proprii pe hartă; ideea de platformă din 13.11 revine. Pe site-ul de curs, harta unui cont arată și locurile lui Seba (David)
@@ -37,7 +38,7 @@ Site personal și aplicație web pentru disciplina Programarea Aplicațiilor Int
 - `.claude/` — kitul de agenți: `settings.json`, hook-urile `guard-bash` și `guard-secrets`, agenții `architect`, `security-reviewer`, `test-runner`, skill-ul `livrare`
 
 ## Cifre de referință
-- 11.12.2026 (limita de conturi + site-urile utilizatorilor cu toate paginile portofoliului): 376 / 376 în `teste/verificare.sh` și 48 / 48 în `verificare-bd.php` (măsurat). Fluxul de administrare nu a mai fost rulat după v0.13.0 (de confirmat).
+- 11.12.2026 (limita de conturi + site-urile utilizatorilor cu toate paginile portofoliului): 376 / 376 în `teste/verificare.sh` și 48 / 48 în `verificare-bd.php` (măsurat). Cu `ADMIN_USER`/`ADMIN_PASS`: 394 / 394 (măsurat 11.12.2026).
 - Lighthouse, simulare de telefon: 100 la accesibilitate, bune practici și SEO pe paginile publice (măsurat la v0.13.0, fără raport salvat în repo).
 - Raportul Word (08.12.2026, cifrele testelor v0.14.0): 12 figuri, 6 tabele, 49 de titluri; validare structurală trecută (792 de paragrafe).
 
@@ -61,4 +62,4 @@ Site personal și aplicație web pentru disciplina Programarea Aplicațiilor Int
 - Înainte de prezentare: `config.php` fără `'harta_publica' => true`, altfel harta nu mai e protejată.
 
 ## Unde am rămas
-M0–M9 sunt încheiate. 11.12.2026: site-ul fiecărui cont (toate paginile portofoliului, fotografie, culori), limita de conturi, locurile reale exportate în `date-initiale.sql`, raportul Word regenerat (12 figuri, 7 tabele, 13 coduri, validare trecută), arhiva de predare `C:\Facultate\Anul IV\PAI\PAI_Pilat_David_Sebastian.zip` (fără `config.php`). `config.php` local: `site_privat` oprit, ca la curs. Totul necomis pe `feat/site-personalizat`. **Următorul pas:** „git them” (commit, PR, tag v0.15.0), numele profesorului pe coperta raportului, testele de administrare cu `ADMIN_USER`/`ADMIN_PASS`, o trecere prin browser a paginilor noi, apoi prezentarea #10 (10–17 decembrie). Sesiunile sunt în `docs/jurnal-sesiuni.md`.
+M0–M9 sunt încheiate. 11.12.2026: site-ul fiecărui cont (toate paginile portofoliului, fotografie, culori), limita de conturi, locurile reale exportate în `date-initiale.sql`, raportul Word regenerat (12 figuri, 7 tabele, 13 coduri, validare trecută), arhiva de predare `C:\Facultate\Anul IV\PAI\PAI_Pilat_David_Sebastian.zip` (fără `config.php`). `config.php` local: `site_privat` oprit, ca la curs. Ramura `feat/site-personalizat` e în PR #17. **Următorul pas:** merge la PR #17 și tag-ul v0.15.0 pe `main`, o trecere prin browser a paginilor noi, apoi prezentarea #10 (10–17 decembrie). Sesiunile sunt în `docs/jurnal-sesiuni.md`.

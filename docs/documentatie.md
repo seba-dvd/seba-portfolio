@@ -495,7 +495,7 @@ Google Maps (harta desenată, marcajele, fereastra la click și turul ◀ ▶).
 ## 11. Testare
 
 ### Teste automate
-`bash teste/verificare.sh` (Apache și MySQL pornite). Rezultat pe 11.12.2026: **376 / 376 trecute**, iar `php teste/verificare-bd.php` **48 / 48**. Cu `ADMIN_USER` și `ADMIN_PASS` se adaugă 18 verificări; fluxul de administrare a fost rulat ultima dată înainte de v0.13.0.
+`bash teste/verificare.sh` (Apache și MySQL pornite). Rezultat pe 11.12.2026: **376 / 376 trecute**, iar `php teste/verificare-bd.php` **48 / 48**. Cu `ADMIN_USER` și `ADMIN_PASS` se adaugă 18 verificări: **394 / 394** pe 11.12.2026.
 Scriptul presupune setările proiectului (harta protejată, înregistrare deschisă): dacă `config.php` are
 setările site-ului public, se oprește cu o explicație.
 

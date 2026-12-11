@@ -257,5 +257,6 @@ Măsurile deja implementate (detalii în [docs/documentatie.md](docs/documentati
 
 **David Sebastian Pilat** – [github.com/seba-dvd](https://github.com/seba-dvd)
 
-Proiect universitar. Am folosit Claude (asistent AI) ca tutore: pentru explicații, pentru
-o parte din cod scrisă la cererea mea și pentru revizuirea codului. Detaliile sunt în jurnal.
+Proiect universitar. Am folosit Claude (asistent AI) ca să mă ajute cu sarcinile complexe, ca să
+termin proiectul așa cum mi l-am imaginat: a scris, la cererea mea, o parte din cod, mi-a explicat
+conceptele noi și mi-a revizuit codul. Detaliile sunt în jurnal.
