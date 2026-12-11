@@ -8,6 +8,24 @@
  */
 require_once __DIR__ . '/includes/functii.php';
 require_once __DIR__ . '/includes/limba.php';      // tr() below needs the language
+$paginaUtilizator = true;                          // an ordinary account sees its own projects
+require_once __DIR__ . '/includes/poarta.php';     // a private site needs the login first
+
+if ($siteUtilizator) {
+    // Only the user's own project: someone else's ID is "not found", like a missing one
+    $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    $proiectUtilizator = is_int($id) ? gasesteProiectUtilizator($id, $idUtilizator) : null;
+    if ($proiectUtilizator === null) {
+        require __DIR__ . '/404.php';
+        exit;
+    }
+    $pagina = 'proiecte';
+    $titlu = $proiectUtilizator['titlu'];
+    require __DIR__ . '/includes/antet.php';
+    require __DIR__ . '/includes/site-utilizator/proiect.php';
+    require __DIR__ . '/includes/subsol.php';
+    exit;
+}
 $proiecte = require __DIR__ . '/includes/proiecte-date.php';
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);

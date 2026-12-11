@@ -1834,3 +1834,183 @@ body > header {
     .cursor { animation: none; }
     .card, .btn, .avatar, .social a, .link-parcurs span { transition: none; }
 }
+
+/* ===== Each user's own site: the design chosen on profil.php ===== */
+/* The accent colour comes from tema.php (body.accent-propriu); these are the other choices */
+.font-sans  { --font: Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+.font-mono  { --font: Consolas, "Courier New", monospace; }
+.font-serif { --font: Georgia, "Times New Roman", serif; }
+.colturi-rotunde { --raza: 16px; }
+.colturi-drepte  { --raza: 4px; }
+.colturi-drepte .btn,
+.colturi-drepte .avatar { border-radius: var(--raza); }
+
+/* The user's initial instead of a photo, next to the name in the menu */
+.avatar-initiala {
+    display: inline-grid;
+    place-items: center;
+    background: var(--accent);
+    color: var(--card);
+    font-weight: 700;
+    box-sizing: border-box;
+}
+
+/* The user's home page: cards in one column, full width */
+.utilizator-titlu { margin: 0; color: var(--text-slab); }
+.acasa .card p, .despre-pagina .card p, .proiect-detaliu li { overflow-wrap: anywhere; }
+
+/* The profile form: text areas and the radio choices */
+.formular textarea {
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid var(--text-slab);
+    border-radius: var(--raza);
+    background: var(--fundal);
+    color: var(--text);
+    resize: vertical;
+}
+.formular h2 + label { margin-top: 0; }
+.formular-profil h2:not(:first-of-type) { margin-top: 24px; }
+.formular input[type="color"] {
+    width: 72px;
+    height: 44px;
+    padding: 4px;
+    cursor: pointer;
+}
+.alegeri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 10px 0 0;
+    padding: 10px 14px 12px;
+    border: 1px solid var(--bordura);
+    border-radius: var(--raza);
+}
+.alegeri legend { font-weight: 600; padding: 0 6px; }
+.formular .alegere {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-weight: 400;
+    cursor: pointer;
+}
+.alegere input { accent-color: var(--accent); }
+
+/* The user's places: the add form, then the list with a delete button on each row */
+.formular-loc { max-width: 520px; margin-bottom: 20px; }
+#locurile-mele .lista-locuri form { margin: 0 0 0 auto; }
+
+/* ===== Ready-made themes for the users' own sites (profil.php) =====
+   Each one sets the page, cards and text; the two colours come from tema.php.
+   ":not(.tema-cyber)": the theme button in the menu still switches to cyber and back. */
+body:not(.tema-cyber).tema-ocean {
+    --fundal: #f0f6fb; --card: #ffffff; --text: #13263a; --text-slab: #55697d;
+    --linie: rgba(19, 38, 58, 0.06); --bordura: rgba(19, 38, 58, 0.1); --chip: #e3eef7;
+}
+body:not(.tema-cyber).tema-apus {
+    --fundal: #fff6ef; --card: #fffdfb; --text: #3b2219; --text-slab: #7c5a4c;
+    --linie: rgba(59, 34, 25, 0.06); --bordura: rgba(59, 34, 25, 0.1); --chip: #fde8dc;
+}
+body:not(.tema-cyber).tema-roz {
+    --fundal: #fdf2f6; --card: #ffffff; --text: #3a1d2b; --text-slab: #7d5566;
+    --linie: rgba(58, 29, 43, 0.06); --bordura: rgba(58, 29, 43, 0.1); --chip: #fae1eb;
+}
+body:not(.tema-cyber).tema-hartie {
+    --fundal: #f7f3ea; --card: #fffdf8; --text: #2b2620; --text-slab: #6f665a;
+    --linie: rgba(43, 38, 32, 0.05); --bordura: rgba(43, 38, 32, 0.12); --chip: #efe8da;
+}
+/* The two dark ones: outlined cards and coloured headings, like cyber */
+body:not(.tema-cyber).tema-padure {
+    --fundal: #0f1a14; --card: #16241c; --text: #d6e5da; --text-slab: #8fa898;
+    --linie: rgba(134, 239, 172, 0.05); --bordura: transparent; --chip: #1f3127;
+    --titlu: var(--accent); --umbra: 0 0 0 1px #24382c;
+}
+body:not(.tema-cyber).tema-noapte {
+    --fundal: #120f1f; --card: #1c1830; --text: #e2dcf5; --text-slab: #9d94bd;
+    --linie: rgba(167, 139, 250, 0.06); --bordura: transparent; --chip: #26203f;
+    --titlu: var(--accent); --umbra: 0 0 0 1px #2e2848;
+}
+
+/* Background pattern (the grid is the default) */
+body.fundal-simplu { background-image: none; }
+body.fundal-puncte {
+    background-image:
+        radial-gradient(ellipse 80% 60% at 75% 0%, var(--stralucire), transparent 70%),
+        radial-gradient(circle, color-mix(in srgb, var(--text) 18%, transparent) 1px, transparent 1.6px);
+    background-size: 100% 100%, 22px 22px;
+}
+body.fundal-gradient {
+    background-image:
+        radial-gradient(ellipse 90% 70% at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+        radial-gradient(ellipse 90% 70% at 100% 100%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%);
+    background-size: 100% 100%, 100% 100%;
+}
+
+/* Text size: on <html>, so rem and em sizes both grow */
+html.text-mare        { font-size: 112.5%; }
+html.text-foarte_mare { font-size: 125%; }
+
+/* The theme picker: a tile per theme, with a swatch of its page, main and second colour */
+.alegeri-teme {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.formular .tema-mostra {
+    padding: 8px 10px;
+    border: 1px solid var(--bordura);
+    border-radius: var(--raza);
+    background: var(--card);
+}
+.tema-mostra:has(input:checked) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mostra {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+.mostra-mint .mostra   { background: linear-gradient(135deg, #f4f8f6 0 45%, #0f766e 45% 75%, #f59e0b 75%); }
+.mostra-cyber .mostra  { background: linear-gradient(135deg, #0d1117 0 45%, #39ff14 45% 75%, #00e5ff 75%); }
+.mostra-ocean .mostra  { background: linear-gradient(135deg, #f0f6fb 0 45%, #0369a1 45% 75%, #06b6d4 75%); }
+.mostra-apus .mostra   { background: linear-gradient(135deg, #fff6ef 0 45%, #ea580c 45% 75%, #db2777 75%); }
+.mostra-padure .mostra { background: linear-gradient(135deg, #0f1a14 0 45%, #4ade80 45% 75%, #facc15 75%); }
+.mostra-roz .mostra    { background: linear-gradient(135deg, #fdf2f6 0 45%, #be185d 45% 75%, #8b5cf6 75%); }
+.mostra-noapte .mostra { background: linear-gradient(135deg, #120f1f 0 45%, #a78bfa 45% 75%, #f472b6 75%); }
+.mostra-hartie .mostra { background: linear-gradient(135deg, #f7f3ea 0 45%, #8a5a2b 45% 75%, #b45309 75%); }
+
+/* The two colour pickers, side by side */
+.culori { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 8px; }
+.culori > div { display: flex; flex-direction: column; gap: 6px; }
+
+/* ===== The user's own pages: photo, content editor, page and box colours ===== */
+.profil-poza.avatar-initiala { font-size: 3.2em; }
+.colturi-drepte .profil-poza { border-radius: var(--raza); }
+
+/* "Profilul meu": the photo next to its forms */
+.poza-rand { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.poza-rand > div { flex: 1 1 240px; display: grid; gap: 12px; }
+.poza-rand .profil-poza { width: 120px; height: 120px; }
+.formular .bifa { margin-top: 12px; }
+
+/* "Conținutul meu": a list with Edit / Delete, then the form */
+.lista-continut { list-style: none; padding: 0; margin: 0 0 16px; }
+.lista-continut li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--bordura, rgba(0, 0, 0, 0.08));
+}
+.lista-continut li:last-child { border-bottom: 0; }
+.lista-continut li > span { flex: 1 1 200px; overflow-wrap: anywhere; }
+.lista-continut small { display: block; color: var(--text-slab); }
+.lista-continut form { margin: 0; }
+.continut-tip .formular h3 { margin: 8px 0 0; }
+.proiect-scurt { color: var(--text-slab); }
+
+/* Own page and box colours (tema.php): the boxes and the page follow the new variables */
+body.culori-proprii { background-color: var(--fundal); color: var(--text); }
+body.culori-proprii .card,
+body.culori-proprii .cv { background: var(--card); color: var(--text); }

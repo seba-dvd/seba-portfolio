@@ -43,6 +43,18 @@ if [ "$(config 'hartaPublica() || !inregistrareDeschisa()')" = 1 ]; then
     echo "These checks are for the course setup: remove both lines from config.php and run again."
     exit 2
 fi
+# The private site sends every visitor to login.php: the checks of the public pages can't run
+if [ "$(config 'sitePrivat()')" = 1 ]; then
+    echo "config.php has 'site_privat' => true: every page needs a login."
+    echo "These checks are for the course setup: set it to false (or remove the line) and run again."
+    exit 2
+fi
+# The checks register one account at a time through the form, so one free place is needed
+if [ "$(config 'locuriConturiLibere() < 1')" = 1 ]; then
+    echo "The new-account limit (conturi_noi_max) is reached: the checks need one free place."
+    echo "Delete an account from the admin panel, or raise conturi_noi_max in config.php, and run again."
+    exit 2
+fi
 
 echo "1. PHP syntax"
 for f in "$DIR"/www/*.php "$DIR"/www/api/*.php "$DIR"/www/includes/*.php "$DIR"/www/includes/lang/*.php; do
@@ -107,7 +119,7 @@ P="parola-de-test-123"
 token() { curl -s -c "$1" -b "$1" "$SITE/login.php" | grep -o 'name="csrf" value="[^"]*"' | head -1 | cut -d'"' -f4; }
 trimite() { local jar="$1"; shift; curl -s -c "$jar" -b "$jar" "$@" "$SITE/login.php"; }
 sid() { grep 'pai_sesiune' "$1" | awk '{print $7}'; }
-are() { printf '%s\n' "$1" | grep -c -F "$2" | sed 's/[2-9]/1/'; }   # 1 if the text is there, 0 if not
+are() { printf '%s\n' "$1" | grep -c -F -e "$2" | sed 's/[2-9]/1/'; }   # 1 if the text is there, 0 if not
 
 verifica "login.php answers" 200 "$(cod "$SITE/login.php")"
 verifica "harta.php without login → login.php" "303 login.php" \
@@ -129,7 +141,7 @@ verifica "register with different passwords is refused" 1 "$(are "$(trimite "$J1
     --data-urlencode "user=$U" -d "password=$P" -d "password2=${P}x")" 'nu coincid')"
 
 INAINTE=$(sid "$J1")
-verifica "register a new user → harta.php" "303 harta.php" "$(trimite "$J1" -o /dev/null -w '%{http_code} %{redirect_url}' \
+verifica "register a new user → the map page (as the brief asks)" "303 harta.php" "$(trimite "$J1" -o /dev/null -w '%{http_code} %{redirect_url}' \
     -d actiune=inregistrare -d "csrf=$T" --data-urlencode "user=$U" -d "password=$P" -d "password2=$P" | sed 's#http[^ ]*/##')"
 verifica "new session id after register" 1 "$([ -n "$INAINTE" ] && [ "$INAINTE" != "$(sid "$J1")" ] && echo 1 || echo 0)"
 HARTA=$(curl -s -D - -c "$J1" -b "$J1" "$SITE/harta.php")
@@ -177,10 +189,10 @@ verifica "login with an unknown name: same message" 1 "$(are "$(trimite "$J1" -d
 verifica "login with x' OR '1'='1 is refused" 1 "$(are "$(trimite "$J1" -d actiune=login -d "csrf=$T" \
     --data-urlencode "user=x' OR '1'='1" --data-urlencode "password=x' OR '1'='1")" 'Utilizator sau parol')"
 INAINTE=$(sid "$J1")
-verifica "login with the right password → harta.php" "303 harta.php" "$(trimite "$J1" -o /dev/null -w '%{http_code} %{redirect_url}' \
+verifica "login with the right password → the map page" "303 harta.php" "$(trimite "$J1" -o /dev/null -w '%{http_code} %{redirect_url}' \
     -d actiune=login -d "csrf=$T" --data-urlencode "user=$U" -d "password=$P" | sed 's#http[^ ]*/##')"
 verifica "new session id after login" 1 "$([ "$INAINTE" != "$(sid "$J1")" ] && echo 1 || echo 0)"
-verifica "login.php while logged in → harta.php" 303 "$(cod -c "$J1" -b "$J1" "$SITE/login.php")"
+verifica "login.php while logged in → the map page" 303 "$(cod -c "$J1" -b "$J1" "$SITE/login.php")"
 
 echo "10. Autocomplete (api/utilizatori.php)"
 API="$SITE/api/utilizatori.php"
@@ -235,7 +247,7 @@ if [ -n "$ADMIN_USER" ] && [ -n "$ADMIN_PASS" ]; then
         "$(printf '%s\n' "$PA" | grep -c 'id="cautare-loc" class="cautare-loc" hidden')"
     verifica "… Google's loader comes after js/admin.js, which defines its callback" "$GOOGLE" \
         "$(printf '%s\n' "$PA" | grep -o 'src="[^"]*"' | grep -A1 'js/admin.js' | grep -c 'callback=pornesteCautarea')"
-    verifica "the map shows the admin link to an admin" 1 "$(curl -s -c "$J3" -b "$J3" "$SITE/harta.php" | grep -c 'href="admin.php"')"
+    verifica "the map shows the admin link to an admin (map, menu, footer)" 3 "$(curl -s -c "$J3" -b "$J3" "$SITE/harta.php" | grep -c 'href="admin.php"')"
     TA=$(curl -s -c "$J3" -b "$J3" "$SITE/admin.php" | grep -o 'name="csrf" value="[^"]*"' | head -1 | cut -d'"' -f4)
     admin_post() { curl -s -c "$J3" -b "$J3" "$@" "$SITE/admin.php"; }
 
@@ -434,6 +446,209 @@ verifica "config.example.php: protected map and open registration by default" "1
         "$DIR/www/includes/config.example.php")"
 verifica "with the course settings the map still needs an account" 303 "$(cod "$SITE/harta.php")"
 verifica "… and login.php still shows the new-account form" 1 "$(curl -s "$SITE/login.php" | grep -c 'value="inregistrare"')"
+
+echo "18. Limit on new accounts (conturi_noi_max)"
+# Fill the free places straight in the database, then try the form
+LIBERE=$("$PHP" -r 'require $argv[1]; echo locuriConturiLibere();' "$DIR/www/includes/db.php")
+"$MYSQL" -u root -e "INSERT INTO pai_proiect.users (user, password) VALUES
+    $(for i in $(seq 1 "$LIBERE"); do printf "('zz_test_plin_%s','x')," "$i"; done | sed 's/,$//')" 2>/dev/null
+LOGIN=$(curl -s "$SITE/login.php")
+verifica "with no free place the new-account form is hidden" 0 "$(printf '%s\n' "$LOGIN" | grep -c 'value="inregistrare"')"
+verifica "… and the limit message is shown" 1 "$(printf '%s\n' "$LOGIN" | grep -c 'conturi noi')"
+J5="$(mktemp)"
+T=$(token "$J5")
+U3="zz_test_peste_$RANDOM"
+verifica "… a form sent anyway is refused (403)" 403 "$(trimite "$J5" -o /dev/null -w '%{http_code}' \
+    -d actiune=inregistrare -d "csrf=$T" --data-urlencode "user=$U3" -d "password=$P" -d "password2=$P")"
+verifica "… and the account is not created" 0 \
+    "$("$MYSQL" -u root -N -e "SELECT COUNT(*) FROM pai_proiect.users WHERE user = '$U3'" 2>/dev/null)"
+rm -f "$J5"
+"$MYSQL" -u root -e "DELETE FROM pai_proiect.users WHERE user LIKE 'zz\\_test\\_p%'" 2>/dev/null
+verifica "a free place again brings the form back" 1 "$(curl -s "$SITE/login.php" | grep -c 'value="inregistrare"')"
+
+echo "19. Each user's own site (profil.php, tema.php, own places on harta.php)"
+# Two accounts straight in the database (the account limit is tested in 18)
+UA="zz_test_sa_$RANDOM"; UB="zz_test_sb_$RANDOM"
+HASH=$("$PHP" -r 'echo password_hash($argv[1], PASSWORD_DEFAULT);' "$P")
+"$MYSQL" -u root -e "INSERT INTO pai_proiect.users (user, password) VALUES ('$UA', '$HASH'), ('$UB', '$HASH')" 2>/dev/null
+IDA=$("$MYSQL" -u root -N -e "SELECT ID FROM pai_proiect.users WHERE user = '$UA'" 2>/dev/null)
+J6="$(mktemp)"; J7="$(mktemp)"
+intra() { local t; t=$(token "$1"); trimite "$1" -o /dev/null -w '%{http_code} %{redirect_url}' \
+    -d actiune=login -d "csrf=$t" --data-urlencode "user=$2" -d "password=$P" | sed 's#http[^ ]*/##'; }
+verifica "user A logs in → harta.php" "303 harta.php" "$(intra "$J6" "$UA")"
+verifica "user B logs in → harta.php" "303 harta.php" "$(intra "$J7" "$UB")"
+ACASA=$(curl -s -c "$J6" -b "$J6" "$SITE/index.php")
+verifica "an empty profile: the home page invites to personalise the site" 1 "$(are "$ACASA" 'Personalizează site-ul')"
+verifica "the user's menu has the portfolio pages and \"My content\"" 1 "$(are "$ACASA" '<a href="continut.php">')"
+verifica "… and the About and CV links (menu and footer)" 4 "$(printf '%s\n' "$ACASA" | grep -c -E '<a href="(despre|cv)\.php"')"
+verifica "… but has the profile page (menu and footer) and a logout link" 3 "$(printf '%s\n' "$ACASA" | grep -c -E '<a href="profil\.php"|class="iesire" href="logout\.php\?token=')"
+verifica "profil.php without login → login.php" "303 login.php" \
+    "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$SITE/profil.php" | sed 's#http[^ ]*/##')"
+verifica "profil.php answers the user" 200 "$(cod -c "$J6" -b "$J6" "$SITE/profil.php")"
+TP=$(curl -s -c "$J6" -b "$J6" "$SITE/profil.php" | grep -o 'name="csrf" value="[^"]*"' | head -1 | cut -d'"' -f4)
+profil() { curl -s -c "$J6" -b "$J6" "$@" "$SITE/profil.php"; }
+BUN=(-d tema=noapte -d font=mono -d colturi=drepte -d fundal=puncte -d text=mare --data-urlencode 'culoare2=#00FF88')
+verifica "saving the profile without the CSRF token → 403" 403 "$(profil -o /dev/null -w '%{http_code}' -d 'culoare=#123456' "${BUN[@]}")"
+verifica "a colour that is not #rrggbb is refused (422)" 422 "$(profil -o /dev/null -w '%{http_code}' -d "csrf=$TP" \
+    --data-urlencode 'culoare=red;}body{display:none' "${BUN[@]}")"
+verifica "a theme outside the list is refused (422)" 422 "$(profil -o /dev/null -w '%{http_code}' -d "csrf=$TP" \
+    --data-urlencode 'culoare=#123456' --data-urlencode 'culoare2=#123456' -d tema=neon -d font=mono -d colturi=drepte -d fundal=grila -d text=normal)"
+verifica "a background outside the list is refused (422)" 422 "$(profil -o /dev/null -w '%{http_code}' -d "csrf=$TP" \
+    --data-urlencode 'culoare=#123456' --data-urlencode 'culoare2=#123456' -d tema=mint -d font=mono -d colturi=drepte -d fundal=video -d text=normal)"
+verifica "a second colour that is not #rrggbb is refused (422)" 422 "$(profil -o /dev/null -w '%{http_code}' -d "csrf=$TP" \
+    --data-urlencode 'culoare=#123456' --data-urlencode 'culoare2=url(x)' -d tema=mint -d font=mono -d colturi=drepte -d fundal=grila -d text=normal)"
+verifica "a description over 2000 characters is refused (422)" 422 "$(profil -o /dev/null -w '%{http_code}' -d "csrf=$TP" \
+    --data-urlencode 'culoare=#123456' "${BUN[@]}" --data-urlencode "descriere=$(printf 'x%.0s' $(seq 1 2001))")"
+verifica "a valid profile is saved → profil.php" "303 profil.php" "$(profil -o /dev/null -w '%{http_code} %{redirect_url}' -d "csrf=$TP" \
+    --data-urlencode 'culoare=#AB12cd' "${BUN[@]}" --data-urlencode 'nume_afisat=Ana Test' \
+    --data-urlencode 'descriere=<script>alert(1)</script> salut' | sed 's#http[^ ]*/##')"
+ACASA=$(curl -s -c "$J6" -b "$J6" "$SITE/index.php")
+verifica "the description is on the home page, escaped" 1 "$(are "$ACASA" '&lt;script&gt;alert(1)&lt;/script&gt; salut')"
+verifica "… and appears nowhere as a real tag" 0 "$(printf '%s\n' "$ACASA" | grep -c '<script>alert(1)')"
+verifica "the display name replaces Seba in the menu and the tab title" 2 "$(printf '%s\n' "$ACASA" | grep -c -E '</span>Ana Test<span>|<title>.* – Ana Test</title>')"
+verifica "the chosen design is on <body>" 1 "$(are "$ACASA" '<body class="tema-noapte font-mono colturi-drepte fundal-puncte accent-propriu">')"
+verifica "… and the text size on <html>" 1 "$(are "$ACASA" '<html lang="ro" class="text-mare">')"
+PROFIL=$(curl -s -c "$J6" -b "$J6" "$SITE/profil.php")
+verifica "profil.php offers 8 themes" 8 "$(printf '%s\n' "$PROFIL" | grep -c 'class="alegere tema-mostra')"
+verifica "… and loads the live preview (js/profil.js)" 1 "$(are "$PROFIL" 'src="js/profil.js"')"
+TEMA=$(curl -s -D - -c "$J6" -b "$J6" "$SITE/tema.php")
+verifica "tema.php gives the colour, in lower case" 1 "$(are "$TEMA" '--accent: #ab12cd;')"
+verifica "… and the second colour" 1 "$(are "$TEMA" '--accent-2: #00ff88;')"
+verifica "tema.php is CSS" 1 "$(echo "$TEMA" | grep -c -i '^content-type: text/css')"
+verifica "tema.php gives a visitor nothing" 0 "$(curl -s "$SITE/tema.php" | wc -c | tr -d ' ')"
+verifica "user B keeps the default design" 1 "$(are "$(curl -s -c "$J7" -b "$J7" "$SITE/index.php")" '<body class="font-sans colturi-rotunde accent-propriu">')"
+# Own places
+TH=$(curl -s -c "$J6" -b "$J6" "$SITE/harta.php" | grep -o 'name="csrf" value="[^"]*"' | head -1 | cut -d'"' -f4)
+loc() { local jar="$1"; shift; curl -s -c "$jar" -b "$jar" -o /dev/null -w '%{http_code}' "$@" "$SITE/harta.php"; }
+numarLocuri() { "$MYSQL" -u root -N -e "SELECT COUNT(*) FROM pai_proiect.locuri_utilizatori WHERE id_utilizator = $IDA" 2>/dev/null; }
+verifica "adding a place → 303" 303 "$(loc "$J6" -d actiune=adauga_loc -d "csrf=$TH" -d lat=44.4268 -d long=26.1025 --data-urlencode 'description=Loc test <b>A</b>')"
+verifica "a latitude of 91 is refused (422)" 422 "$(loc "$J6" -d actiune=adauga_loc -d "csrf=$TH" -d lat=91 -d long=26 -d description=x)"
+verifica "adding without the CSRF token → 403" 403 "$(loc "$J6" -d actiune=adauga_loc -d lat=44 -d long=26 -d description=x)"
+verifica "the place is saved once, for user A" 1 "$(numarLocuri)"
+HA=$(curl -s -c "$J6" -b "$J6" "$SITE/harta.php")
+verifica "user A sees the place in the map data, escaped" 1 "$(are "$HA" 'Loc test \u003Cb\u003EA\u003C\/b\u003E')"
+verifica "… and in the list of own places" 1 "$(are "$HA" 'Loc test &lt;b&gt;A&lt;/b&gt;')"
+verifica "user B does not see it" 0 "$(curl -s -c "$J7" -b "$J7" "$SITE/harta.php" | grep -c 'Loc test')"
+IDL=$("$MYSQL" -u root -N -e "SELECT ID FROM pai_proiect.locuri_utilizatori WHERE id_utilizator = $IDA" 2>/dev/null)
+TB=$(curl -s -c "$J7" -b "$J7" "$SITE/harta.php" | grep -o 'name="csrf" value="[^"]*"' | head -1 | cut -d'"' -f4)
+loc "$J7" -d actiune=sterge_loc -d "csrf=$TB" -d "id=$IDL" >/dev/null
+verifica "user B can't delete user A's place (its ID sent anyway)" 1 "$(numarLocuri)"
+verifica "deleting without the CSRF token → 403" 403 "$(loc "$J6" -d actiune=sterge_loc -d "id=$IDL")"
+loc "$J6" -d actiune=adauga_loc -d "csrf=$TH" -d lat=41 -d long=29 -d description=al-doilea >/dev/null
+loc "$J6" -d actiune=sterge_loc -d "csrf=$TH" -d "id=$IDL" >/dev/null
+verifica "user A deletes the own place (the other one stays)" 1 "$(numarLocuri)"
+echo "20. The user's own portfolio pages (contact, colours, photo, continut.php, About/Projects/CV/Contact)"
+# Contact details and the page/box colours, on profil.php
+verifica "a javascript: link is refused (422)" 422 "$(profil -o /dev/null -w '%{http_code}' -d "csrf=$TP" \
+    --data-urlencode 'culoare=#123456' "${BUN[@]}" --data-urlencode 'github=javascript:alert(1)')"
+verifica "an invalid e-mail is refused (422)" 422 "$(profil -o /dev/null -w '%{http_code}' -d "csrf=$TP" \
+    --data-urlencode 'culoare=#123456' "${BUN[@]}" -d 'email=nu-e-email')"
+verifica "an own box colour that is not #rrggbb is refused (422)" 422 "$(profil -o /dev/null -w '%{http_code}' -d "csrf=$TP" \
+    --data-urlencode 'culoare=#123456' "${BUN[@]}" -d culori_proprii=1 --data-urlencode 'culoare_fundal=#000000' -d 'culoare_card=red')"
+verifica "contact details and own colours are saved" "303 profil.php" "$(profil -o /dev/null -w '%{http_code} %{redirect_url}' -d "csrf=$TP" \
+    --data-urlencode 'culoare=#AB12cd' "${BUN[@]}" --data-urlencode 'nume_afisat=Ana Test' -d 'email=ana@example.com' \
+    --data-urlencode 'telefon=+40 700 000 000' -d 'locatie=Cluj' --data-urlencode 'github=https://github.com/ana-test' \
+    -d culori_proprii=1 --data-urlencode 'culoare_fundal=#101820' --data-urlencode 'culoare_card=#1c2833' | sed 's#http[^ ]*/##')"
+TEMA=$(curl -s -c "$J6" -b "$J6" "$SITE/tema.php")
+verifica "tema.php gives the page and box colours" 2 "$(printf '%s\n' "$TEMA" | grep -c -E -e '--(fundal: #101820|card: #1c2833);')"
+verifica "… and picks light text on a dark page" 1 "$(are "$TEMA" '--text: #f3f4f6;')"
+verifica "the body gets the culori-proprii class" 1 "$(are "$(curl -s -c "$J6" -b "$J6" "$SITE/index.php")" 'fundal-puncte culori-proprii accent-propriu">')"
+# The photo: only from a real upload; without GD the server says so (422)
+printf 'not an image' > "$J6.txt"
+verifica "a text file is not accepted as a photo (422)" 422 "$(profil -o /dev/null -w '%{http_code}' -F "csrf=$TP" -F actiune=poza -F "poza=@$(cygpath -m "$J6.txt");type=image/jpeg")"
+rm -f "$J6.txt"
+verifica "poza.php without a photo → 404" 404 "$(cod -c "$J6" -b "$J6" "$SITE/poza.php")"
+# A real photo (needs GD, like the site): an 800 × 600 PNG made here
+"$PHP" -r '$i = imagecreatetruecolor(800, 600); imagefill($i, 0, 0, imagecolorallocate($i, 200, 30, 90)); imagepng($i, $argv[1]);' "$J6.png"
+POZA_F=(-F "csrf=$TP" -F actiune=poza -F "poza=@$(cygpath -m "$J6.png");type=image/png")
+verifica "a PNG photo is accepted → profil.php#poza" "303 profil.php#poza" \
+    "$(profil -o /dev/null -w '%{http_code} %{redirect_url}' "${POZA_F[@]}" | sed 's#http[^ ]*/##')"
+pozaA() { "$MYSQL" -u root -N -e "SELECT IFNULL(poza, '-') FROM pai_proiect.profiluri WHERE id_utilizator = $IDA" 2>/dev/null; }
+POZA1=$(pozaA)
+verifica "the stored name is random (32 hex + .jpg)" 1 "$(echo "$POZA1" | grep -c -E '^[0-9a-f]{32}\.jpg$')"
+verifica "the file is in incarcari/, outside www/, redrawn as a 320 × 320 JPEG" "320x320 image/jpeg" \
+    "$("$PHP" -r '$d = getimagesize($argv[1]); echo $d[0], "x", $d[1], " ", $d["mime"];' "$DIR/incarcari/$POZA1")"
+POZA_H=$(curl -s -D - -o /dev/null -c "$J6" -b "$J6" "$SITE/poza.php")
+verifica "poza.php gives the owner the photo as image/jpeg, nosniff" 3 \
+    "$(printf '%s\n' "$POZA_H" | grep -c -i -E '^HTTP/[0-9.]+ 200|^content-type: image/jpeg|^x-content-type-options: nosniff')"
+verifica "user B does not get A's photo" 404 "$(cod -c "$J7" -b "$J7" "$SITE/poza.php")"
+verifica "the photo is not reachable under www/" 404 "$(cod "$SITE/../incarcari/$POZA1")"
+verifica "the photo shows in the menu and on despre.php" 2 "$(curl -s -c "$J6" -b "$J6" "$SITE/despre.php" | grep -c 'src="poza.php?v=')"
+profil -o /dev/null "${POZA_F[@]}"
+POZA2=$(pozaA)
+verifica "a new photo replaces the old file" "1 0" "$([ "$POZA2" != "$POZA1" ] && [ -f "$DIR/incarcari/$POZA2" ] && echo 1 || echo 0) $([ -f "$DIR/incarcari/$POZA1" ] && echo 1 || echo 0)"
+"$PHP" -r '$f = fopen($argv[1], "w"); fwrite($f, "\x89PNG"); ftruncate($f, 2 * 1024 * 1024 + 10); fclose($f);' "$J6.mare"
+verifica "a photo over 2 MB is refused (422)" 422 "$(profil -o /dev/null -w '%{http_code}' -F "csrf=$TP" -F actiune=poza -F "poza=@$(cygpath -m "$J6.mare");type=image/png")"
+"$PHP" -r '$i = imagecreatetruecolor(5000, 5000); imagepng($i, $argv[1], 9);' "$J6.mare"
+verifica "a 5000 × 5000 photo is refused (too many pixels, 422)" 422 "$(profil -o /dev/null -w '%{http_code}' -F "csrf=$TP" -F actiune=poza -F "poza=@$(cygpath -m "$J6.mare");type=image/png")"
+verifica "deleting the photo without the CSRF token → 403" 403 "$(profil -o /dev/null -w '%{http_code}' -d actiune=sterge_poza)"
+profil -o /dev/null -d "csrf=$TP" -d actiune=sterge_poza
+verifica "deleting the photo empties the column and removes the file" "- 0" "$(pozaA) $([ -f "$DIR/incarcari/$POZA2" ] && echo 1 || echo 0)"
+rm -f "$J6.png" "$J6.mare"
+verifica "poza.php for a visitor → 404" 404 "$(cod "$SITE/poza.php")"
+# continut.php: entries and projects
+continut() { curl -s -c "$1" -b "$1" -o /dev/null -w '%{http_code}' "${@:2}" "$SITE/continut.php"; }
+verifica "continut.php without login → login.php" "303 login.php" \
+    "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$SITE/continut.php" | sed 's#http[^ ]*/##')"
+TC=$(curl -s -c "$J6" -b "$J6" "$SITE/continut.php" | grep -o 'name="csrf" value="[^"]*"' | head -1 | cut -d'"' -f4)
+verifica "continut.php offers the five kinds" 5 "$(curl -s -c "$J6" -b "$J6" "$SITE/continut.php" | grep -c 'class="card continut-tip"')"
+verifica "adding an entry without the CSRF token → 403" 403 "$(continut "$J6" -d actiune=salveaza_sectiune -d tip=despre -d titlu=x -d text=y)"
+verifica "an entry of an unknown kind is refused (400)" 400 "$(continut "$J6" -d actiune=salveaza_sectiune -d "csrf=$TC" -d tip=script -d titlu=x -d text=y)"
+verifica "an entry without a title is refused (422)" 422 "$(continut "$J6" -d actiune=salveaza_sectiune -d "csrf=$TC" -d tip=despre -d text=y)"
+verifica "an About section is added" 303 "$(continut "$J6" -d actiune=salveaza_sectiune -d "csrf=$TC" -d tip=despre \
+    --data-urlencode 'titlu=Povestea <i>mea</i>' --data-urlencode 'text=Un text <script>x</script>')"
+continut "$J6" -d actiune=salveaza_sectiune -d "csrf=$TC" -d tip=competenta -d titlu=Limbaje --data-urlencode 'text=PHP, Python,, C' >/dev/null
+continut "$J6" -d actiune=salveaza_sectiune -d "csrf=$TC" -d tip=experienta -d 'titlu=Stagiar' -d 'subtitlu=Firma X' -d 'perioada=2025' \
+    --data-urlencode $'text=Punct unu\nPunct doi' >/dev/null
+verifica "a project with a javascript: link is refused (422)" 422 "$(continut "$J6" -d actiune=salveaza_proiect -d "csrf=$TC" -d titlu=P \
+    --data-urlencode 'link=javascript:alert(1)')"
+verifica "a project is added" 303 "$(continut "$J6" -d actiune=salveaza_proiect -d "csrf=$TC" -d 'titlu=Proiect Ana' -d 'scurt=Pe scurt' \
+    --data-urlencode $'descriere=Face A\nFace B' -d 'tehnologii=PHP, MySQL' --data-urlencode 'link=https://example.com/ana')"
+IDP=$("$MYSQL" -u root -N -e "SELECT ID FROM pai_proiect.proiecte_utilizatori WHERE id_utilizator = $IDA" 2>/dev/null)
+IDS=$("$MYSQL" -u root -N -e "SELECT ID FROM pai_proiect.sectiuni_utilizatori WHERE id_utilizator = $IDA AND tip = 'despre'" 2>/dev/null)
+verifica "user A has 3 entries and 1 project" "3 1" "$("$MYSQL" -u root -N -e "SELECT (SELECT COUNT(*) FROM pai_proiect.sectiuni_utilizatori WHERE id_utilizator = $IDA),
+    (SELECT COUNT(*) FROM pai_proiect.proiecte_utilizatori WHERE id_utilizator = $IDA)" 2>/dev/null | tr '\t' ' ')"
+# The pages show A's content, escaped
+DESPRE=$(curl -s -c "$J6" -b "$J6" "$SITE/despre.php")
+verifica "despre.php shows A's section, escaped" 2 "$(printf '%s\n' "$DESPRE" | grep -c -F -e 'Povestea &lt;i&gt;mea&lt;/i&gt;' -e 'Un text &lt;script&gt;x&lt;/script&gt;')"
+verifica "… the skills as tags (empty items dropped)" 3 "$(printf '%s\n' "$DESPRE" | grep -c -E '<li>(PHP|Python|C)</li>')"
+verifica "… and not Seba's About page" 0 "$(printf '%s\n' "$DESPRE" | grep -c 'img/avatar.jpg\|Povestea mea</h2>.*Seba')"
+PROIECTE=$(curl -s -c "$J6" -b "$J6" "$SITE/proiecte.php")
+verifica "proiecte.php shows only A's project" "1 1" "$(printf '%s\n' "$PROIECTE" | grep -c 'class="card proiect solo"') $(are "$PROIECTE" "proiect.php?id=$IDP")"
+PD=$(curl -s -c "$J6" -b "$J6" "$SITE/proiect.php?id=$IDP")
+verifica "proiect.php shows the points and the link (noopener)" 3 "$(printf '%s\n' "$PD" | grep -c -E '<li>Face (A|B)</li>|href="https://example.com/ana" target="_blank" rel="noopener noreferrer"')"
+verifica "proiect.php?id=1 (Seba's project) is not found for A" 404 "$(cod -c "$J6" -b "$J6" "$SITE/proiect.php?id=1")"
+verifica "user B can't open A's project" 404 "$(cod -c "$J7" -b "$J7" "$SITE/proiect.php?id=$IDP")"
+CV=$(curl -s -c "$J6" -b "$J6" "$SITE/cv.php")
+verifica "cv.php has A's name, experience points and project" 4 "$(printf '%s\n' "$CV" | grep -c -E '<h1>Ana Test</h1>|<li>Punct (unu|doi)</li>|<strong>Proiect Ana</strong>')"
+CONTACT=$(curl -s -c "$J6" -b "$J6" "$SITE/contact.php")
+verifica "contact.php has A's e-mail, phone and GitHub" 3 "$(printf '%s\n' "$CONTACT" | grep -c -E 'class="card contact-card" href="(mailto:ana@example.com|tel:\+40700000000|https://github.com/ana-test)"')"
+verifica "… and not Seba's" 0 "$(printf '%s\n' "$CONTACT" | grep -c 'seba-dvd')"
+verifica "user B's pages stay empty" "0 0" "$(curl -s -c "$J7" -b "$J7" "$SITE/despre.php" | grep -c 'Povestea &lt;i') $(curl -s -c "$J7" -b "$J7" "$SITE/proiecte.php" | grep -c 'Proiect Ana')"
+# Edit and delete: only the owner
+TCB=$(curl -s -c "$J7" -b "$J7" "$SITE/continut.php" | grep -o 'name="csrf" value="[^"]*"' | head -1 | cut -d'"' -f4)
+continut "$J7" -d actiune=salveaza_proiect -d "csrf=$TCB" -d "id=$IDP" -d titlu=Furat >/dev/null
+continut "$J7" -d actiune=sterge_sectiune -d "csrf=$TCB" -d "id=$IDS" >/dev/null
+verifica "user B can't change or delete A's entries (IDs sent anyway)" "Proiect Ana 1" \
+    "$("$MYSQL" -u root -N -e "SELECT titlu, (SELECT COUNT(*) FROM pai_proiect.sectiuni_utilizatori WHERE ID = $IDS) FROM pai_proiect.proiecte_utilizatori WHERE ID = $IDP" 2>/dev/null | tr '\t' ' ')"
+verifica "user B does not get A's entry in the edit form" 0 "$(curl -s -c "$J7" -b "$J7" "$SITE/continut.php?sectiune=$IDS" | grep -c 'mea&lt;/i')"
+verifica "A edits the project" 303 "$(continut "$J6" -d actiune=salveaza_proiect -d "csrf=$TC" -d "id=$IDP" -d 'titlu=Proiect Ana 2')"
+verifica "A deletes the About section" 303 "$(continut "$J6" -d actiune=sterge_sectiune -d "csrf=$TC" -d "id=$IDS")"
+verifica "… the project has the new title and the section is gone" "Proiect Ana 2 0" \
+    "$("$MYSQL" -u root -N -e "SELECT titlu, (SELECT COUNT(*) FROM pai_proiect.sectiuni_utilizatori WHERE ID = $IDS) FROM pai_proiect.proiecte_utilizatori WHERE ID = $IDP" 2>/dev/null | tr '\t' ' ')"
+verifica "the admin's pages are unchanged for a visitor" 1 "$(are "$(curl -s "$SITE/despre.php")" 'img/avatar.jpg')"
+
+# Deleting the account removes its site (ON DELETE CASCADE)
+"$MYSQL" -u root -e "DELETE FROM pai_proiect.users WHERE user = '$UA'" 2>/dev/null
+verifica "deleting the account removes its profile, places, entries and projects" "0 0 0 0" \
+    "$("$MYSQL" -u root -N -e "SELECT (SELECT COUNT(*) FROM pai_proiect.profiluri WHERE id_utilizator = $IDA),
+        (SELECT COUNT(*) FROM pai_proiect.locuri_utilizatori WHERE id_utilizator = $IDA),
+        (SELECT COUNT(*) FROM pai_proiect.sectiuni_utilizatori WHERE id_utilizator = $IDA),
+        (SELECT COUNT(*) FROM pai_proiect.proiecte_utilizatori WHERE id_utilizator = $IDA)" 2>/dev/null | tr '\t' ' ')"
+verifica "… and its session is logged out" "303 login.php" \
+    "$(curl -s -c "$J6" -b "$J6" -o /dev/null -w '%{http_code} %{redirect_url}' "$SITE/profil.php" | sed 's#http[^ ]*/##')"
+"$MYSQL" -u root -e "DELETE FROM pai_proiect.users WHERE user = '$UB'" 2>/dev/null
+rm -f "$J6" "$J7"
 
 echo
 echo "Passed: $TRECUTE   Failed: $PICATE"

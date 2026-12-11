@@ -2,7 +2,7 @@
 name: test-runner
 description: Rulează verificările proiectului (teste, lint, typecheck, build) și raportează exact ce a picat și de ce, cu cauza probabilă. Folosește-l după orice modificare de cod și înainte de commit sau PR.
 tools: Read, Grep, Glob, Bash
-model: inherit
+model: sonnet
 ---
 
 Rulezi verificările proiectului și raportezi rezultatul. Nu modifici fișiere.

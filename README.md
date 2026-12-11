@@ -98,9 +98,22 @@ Planul complet este în [docs/Carta proiectului - PAI.docx](docs/Carta%20proiect
    /c/xampp/mysql/bin/mysql -u root < sql/admin.sql
    ```
 
+   Drepturile pentru site-urile utilizatorilor (profil, locuri proprii), după `schema.sql`:
+   ```bash
+   /c/xampp/mysql/bin/mysql -u root < sql/profiluri.sql
+   ```
+
 6. **Configurează conexiunea:** copiază `www/includes/config.example.php` în
    `www/includes/config.php` și scrie aceeași parolă (și parola contului `pai_admin` la
    `db_admin_pass`). `config.php` este în `.gitignore`.
+
+   **Cheia limitei de autentificare:** la `cheie_limitare` pune 64 de caractere hex aleatorii,
+   generate cu `/c/xampp/php/php.exe -r "echo bin2hex(random_bytes(32));"`. Fără ea, `login.php`
+   răspunde cu 503.
+
+   **Fotografiile de profil** au nevoie de extensia GD: în `C:\xampp\php\php.ini`, șterge `;` din fața
+   liniei `extension=gd`, apoi repornește Apache. Fără GD, site-ul merge, doar încărcarea pozelor
+   apare ca indisponibilă. Pozele se salvează în `incarcari/`, lângă `www/` (folderul se creează singur).
 
    **Administratori:** în `config.php`, `'admini' => ['seba']` conține numele conturilor care au acces
    la `admin.php`. Creează contul din pagina de autentificare, cu unul dintre aceste nume.
@@ -128,14 +141,14 @@ Cu Apache și MySQL pornite, în Git Bash, din folderul proiectului:
 ```bash
 bash teste/verificare.sh
 ```
-Scriptul face 257 de verificări: sintaxa PHP, cheile dicționarelor, răspunsul fiecărei pagini,
+Scriptul face 376 de verificări: sintaxa PHP, cheile dicționarelor, răspunsul fiecărei pagini,
 erorile 404, folderele blocate, schimbarea limbii, încercările de atac pe parametri, conturile și
-sesiunile (prin formularele reale), harta, completarea automată, baza de date, progresul de pe hartă, aspectul paginilor, limita de autentificare, anteturile de securitate, conținutul și accesibilitatea (structura, constrângerile, drepturile contului
+sesiunile (prin formularele reale), harta, completarea automată, baza de date, progresul de pe hartă, aspectul paginilor, limita de autentificare, limita de conturi noi, site-ul propriu al fiecărui cont, anteturile de securitate, conținutul și accesibilitatea (structura, constrângerile, drepturile contului
 `pai_app`, interogările pregătite). Conturile de test sunt șterse la final (cu `root`).
 Verificările bazei de date se pot rula și separat: `php teste/verificare-bd.php`.
 
 Cu un cont de administrator, testele parcurg și panoul de administrare (adăugare, modificare,
-ștergere de locuri și conturi, bara de căutare), 275 de verificări în total:
+ștergere de locuri și conturi, bara de căutare), cu 18 verificări în plus:
 ```bash
 ADMIN_USER=seba ADMIN_PASS='parola ta' bash teste/verificare.sh
 ```
@@ -172,7 +185,7 @@ seba-portfolio/
 │   ├── css/style.css         ← temele, layout-ul, tranzițiile, stilul de printare
 │   ├── js/                   ← tranzitii.js, acasa.js (salutul scris), proiecte.js (fereastra GitHub), cv.js, autocomplete.js, harta.js, admin.js
 │   └── img/                  ← profil.jpeg, avatar.jpg (meniu), profil-rotund.jpg (Despre)
-├── sql/                      ← schema.sql, date-initiale.sql, utilizator.sql, admin.sql
+├── sql/                      ← schema.sql, date-initiale.sql, utilizator.sql, admin.sql, profiluri.sql
 ├── teste/                    ← verificare.sh (site), verificare-bd.php (baza de date), verificare-progres.php
 ├── docs/                     ← enunțul, carta proiectului, documentația, jurnalul, raportul
 │   └── raport-generator/     ← generează raportul Word (py -3.12 genereaza.py)
@@ -244,5 +257,6 @@ Măsurile deja implementate (detalii în [docs/documentatie.md](docs/documentati
 
 **David Sebastian Pilat** – [github.com/seba-dvd](https://github.com/seba-dvd)
 
-Proiect universitar. Am folosit Claude (asistent AI) ca tutore: pentru explicații, pentru
-o parte din cod scrisă la cererea mea și pentru revizuirea codului. Detaliile sunt în jurnal.
+Proiect universitar. Am folosit Claude (asistent AI) ca să mă ajute cu sarcinile complexe, ca să
+termin proiectul așa cum mi l-am imaginat: a scris, la cererea mea, o parte din cod, mi-a explicat
+conceptele noi și mi-a revizuit codul. Detaliile sunt în jurnal.

@@ -4,6 +4,7 @@
 http_response_code(403);
 
 $pagina = '';
+$paginaDeschisa = true;                           // includes/poarta.php: open to everyone
 $cheieTitlu = '403';
 $temaCyber = true;
 require __DIR__ . '/includes/antet.php';
