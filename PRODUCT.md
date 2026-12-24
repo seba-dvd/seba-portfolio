@@ -37,7 +37,7 @@ Security for radio and IoT, understood down to the signal: a telecommunications 
 - Strict Content Security Policy (`vercel.json`): only the site's own scripts, styles and images; nothing inline; the only outside connection is the public GitHub API. No web fonts from other sites.
 - After any change: rebuild, then run `teste/verificare.php`.
 - The course version (accounts, map, admin panel) is retired and stays at the tag `v0.15.0`.
-- Host: Vercel, free plan. Not published yet; the intended address is `seba-pilat.vercel.app`.
+- Host: Vercel, free plan. Published on 2026-12-24 at `https://seba-pilat.vercel.app`.
 - The two themes stay: mint for personal pages, cyber for projects. David decided on 2026-12-24: keep the design from the course presentation, small improvements only.
 
 **Undecided**
