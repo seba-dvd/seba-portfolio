@@ -23,11 +23,14 @@ Portofoliul public al lui David, în RO și EN, pentru angajatori: Acasă, Despr
 - 2026-12-10 — Site privat + site propriu pentru fiecare cont: `site_privat` în `config.php` (implicit `false`), profil (descriere, informații, culoare, temă, font, colțuri) și locuri proprii pe hartă; ideea de platformă din 13.11 revine. Pe site-ul de curs, harta unui cont arată și locurile lui Seba (David)
 - 2026-12-24 — După prezentare: harta, conturile și baza de date scoase; site public pe Vercel, ca David să se prezinte angajatorilor (David). Pagini statice generate din PHP în loc de runtime-ul comunitar `vercel-php`, pe care autorii lui nu-l mai recomandă la proiecte noi (Claude)
 - 2026-12-24 — Designul rămâne cel de la prezentare (mint + cyber), doar cu îmbunătățiri mici; direcția „Frequency chart” a fost respinsă (David)
+- 2026-12-24 — CV-ul: proiectele primele, cu rolul și rezultatele fiecăruia; fără secțiunea Interese (rămâne pe Despre) (propus de Claude, publicat cu acordul lui David)
+- 2026-12-24 — Live Auction, IP Tracker și KubiDoIt trimit la repo-urile lor publice; private rămân doar licența și NutriTrack (David)
+- 2026-12-24 — Paginile proiectelor separă ce merge de ce e „în lucru”; afirmațiile se verifică în codul repo-ului înainte de publicare (Claude, publicat cu acordul lui David)
 - Permanent — commit și push doar la „git them”, cu trailer `Co-Authored-By: Claude`; parolele site-ului le alege David (David)
 
 ## Mediu de lucru
 - Construire: `/c/xampp/php/php.exe construieste.php` (`www/` → `public/`). `public/` intră în git și nu se modifică de mână.
-- Teste: `/c/xampp/php/php.exe teste/verificare.php` (fără Apache sau bază de date).
+- Teste: `/c/xampp/php/php.exe teste/verificare.php` (fără Apache sau bază de date). Aceleași verificări rulează în GitHub Actions (`.github/workflows/verificare.yml`) la fiecare PR și la push pe `main`.
 - Previzualizare: `/c/xampp/php/php.exe -S localhost:8000 previzualizare.php` (sau `site` din `.claude/launch.json`).
 - GitHub: `gh` CLI, tag-uri `vX.Y.Z`, Conventional Commits; CHANGELOG în engleză, documentația în română; `main` primește schimbări prin PR.
 - Vercel: proiectul `seba-pilat`, echipa `seba-dvd` (plan Hobby), legat de `main`. Conectorul Vercel nu poate crea proiecte (403).
@@ -39,7 +42,13 @@ Portofoliul public al lui David, în RO și EN, pentru angajatori: Acasă, Despr
 - `docs/` — documentele versiunii de curs și `jurnal-sesiuni.md`
 - `.claude/` — kitul de agenți
 
+## Cifre de referință (24.12.2026, v1.0.0)
+- Măsurat: 1347 / 1347 verificări; 42 de fișiere publicate, identice cu repo-ul; CV-ul pe o pagină A4 în RO și EN (Chrome headless).
+- Nemăsurat: Lighthouse, contrastul și cititorul de ecran pe site-ul static.
+
 ## Capcane cunoscute
+- CV-ul e la limita unei pagini A4: după orice text nou, tipărește `/cv` și `/en/cv` în PDF și numără paginile.
+- `main` nu e protejat: Vercel publică orice ajunge acolo, chiar dacă verificările pică.
 - După orice modificare în `www/`: construire, apoi commit și la `public/`; altfel testele pică și Vercel publică versiunea veche.
 - Anul din subsol este cel al construirii: în ianuarie, reconstruiește.
 - `SITE_URL` din `construieste.php` trebuie să fie adresa reală de pe Vercel (canonical, sitemap, previzualizări). `seba-portfolio.vercel.app` este al altcuiva.
@@ -48,4 +57,6 @@ Portofoliul public al lui David, în RO și EN, pentru angajatori: Acasă, Despr
 - Cardurile apar la derulare: adaugă `vizibil` înainte de o captură full-page.
 
 ## Unde am rămas
-24.12.2026: v1.0.0, proiect încheiat. Site-ul este public la https://seba-pilat.vercel.app, cu CV-ul nou. De acum doar întreținere: proiecte noi, texte, reconstruire în ianuarie.
+24.12.2026: v1.0.0 publicată la https://seba-pilat.vercel.app; proiect încheiat, doar întreținere. Detalii: ultima intrare din `docs/jurnal-sesiuni.md`.
+**Următorul pas:** merge la PR-ul seba-dvd/live-auction-app#234 (secțiunea „Stadiu” din README) (CI verde din 24.12).
+**De decis (David):** interfața web Live Auction trecută și ea „în lucru” pe site; dacă pagina licenței păstrează mențiunea despre testele pe hardware (în profilul GitHub nu apare); check-ul `teste` obligatoriu pe `main`.
