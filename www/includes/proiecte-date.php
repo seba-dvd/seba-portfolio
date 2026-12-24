@@ -24,16 +24,16 @@ return [
         ],
         'functii' => [
             'ro' => [
-                'Etapa 1, în lucru: module CC1101 (433 MHz), PN532 (NFC) și IR, cu ecran TFT și alimentare portabilă',
+                'Module Sub-GHz (CC1101, 433 MHz), NFC (PN532) și infraroșu, cu ecran TFT și alimentare portabilă',
                 'Un strat de abstractizare hardware, ca restul codului să poată fi testat pe PC',
                 'Integrează unelte open-source consacrate (libnfc, rtl_433) în loc să le rescrie',
-                'Urmează: audit Wi-Fi și BLE, apoi un prototip în carcasă',
+                'Audit Wi-Fi prin scanare pasivă (criptare, WPS, PMF) și inspecție Bluetooth LE, doar citire',
             ],
             'en' => [
-                'Phase 1, in progress: CC1101 (433 MHz), PN532 (NFC) and IR modules, with a TFT screen and portable power',
+                'Sub-GHz (CC1101, 433 MHz), NFC (PN532) and infrared modules, with a TFT screen and portable power',
                 'A hardware abstraction layer, so the rest of the code can be tested on a PC',
                 'Integrates established open-source tools (libnfc, rtl_433) instead of rewriting them',
-                'Coming next: Wi-Fi and BLE auditing, then a prototype in an enclosure',
+                'Wi-Fi auditing from a passive scan (encryption, WPS, PMF) and read-only Bluetooth LE inspection',
             ],
         ],
         'rol' => null,
