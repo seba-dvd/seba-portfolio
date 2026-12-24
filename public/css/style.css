@@ -1122,7 +1122,6 @@ a.contact-card:focus-visible {
 .cv-perioada {
     color: #52606d;
     font-weight: 600;
-    white-space: nowrap;
 }
 
 .cv-sub {
@@ -1148,7 +1147,7 @@ a.contact-card:focus-visible {
 /* ===== Printing (and "Save as PDF") ===== */
 @page {
     size: A4;
-    margin: 14mm 16mm;
+    margin: 11mm 15mm;
 }
 
 @media print {
@@ -1175,8 +1174,8 @@ a.contact-card:focus-visible {
         max-width: none;
         padding: 0;
         box-shadow: none;
-        font-size: 9.7pt;
-        line-height: 1.42;
+        font-size: 9pt;
+        line-height: 1.3;
     }
 
     .cv a {
@@ -1188,20 +1187,33 @@ a.contact-card:focus-visible {
        keep a heading with its content, and an entry in one piece */
     .cv-sectiune ul,
     .cv-sectiune p {
-        margin: 0 0 6px;
+        margin: 0 0 3px;
     }
 
     .cv-sectiune h2 {
-        margin: 12px 0 6px;
+        margin: 8px 0 4px;
         break-after: avoid;
     }
 
     .cv-intrare {
-        margin-bottom: 8px;
+        margin-bottom: 4px;
     }
 
     .cv-intrare {
         break-inside: avoid;
+    }
+
+    .cv-antet {
+        padding-bottom: 6px;
+        margin-bottom: 0;
+    }
+
+    .cv-sectiune .cv-sub {
+        margin: 0 0 1px;
+    }
+
+    .cv-competente {
+        gap: 1px 14px;
     }
 }
 

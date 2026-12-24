@@ -54,7 +54,7 @@
         <article class="cv">
             <header class="cv-antet">
                 <h1>David Sebastian Pilat</h1>
-                <p class="cv-rol">Final-year Telecommunications student · Cybersecurity</p>
+                <p class="cv-rol">Junior cybersecurity: SOC · penetration testing · radio and IoT security</p>
                 <p class="cv-contact">
                     Brașov, Romania ·
                     <a href="https://github.com/seba-dvd">github.com/seba-dvd</a> ·
@@ -64,29 +64,79 @@
 
             <section class="cv-sectiune">
                 <h2>Profile</h2>
-                <p>Final-year Telecommunications student with a focus on the security of networks, radio protocols and IoT devices. I am building a portable pentesting platform on a Raspberry Pi and looking for an internship or a junior role as a pentester or a security engineer in a SOC, ideally in an international team.</p>
+                <p>Final-year Telecommunications student who works on security from the radio signal up to the application. Building a Raspberry Pi platform for auditing radio and IoT protocols as a bachelor&#039;s thesis, and a self-hosted mini-SOC in Java. Project manager and backend developer in two university teams. Looking for an internship or junior role in a SOC or in penetration testing.</p>
+            </section>
+
+            <section class="cv-sectiune">
+                <h2>Projects</h2>
+                                    <div class="cv-intrare">
+                        <div class="cv-rand">
+                            <h3><a href="/en/projects/rpi-pentest">Multi-Tool Pentesting Platform</a></h3>
+                            <span class="cv-perioada">Bachelor&#039;s thesis, in progress</span>
+                        </div>
+                        <p class="cv-sub">Python, Raspberry Pi 4, Kali Linux</p>
+                        <ul>
+                                                            <li>Wrote audit modules for Sub-GHz (CC1101), NFC (PN532), infrared, Wi-Fi and Bluetooth LE behind one hardware abstraction layer, so the code can be tested on a PC without the hardware.</li>
+                                                            <li>Received 4 of 4 test transmissions correctly in the first 433 MHz hardware test; hardware tests of the other modules come next.</li>
+                                                            <li>Designed for authorised testing: receive-only by default, with device identifiers pseudonymised in reports.</li>
+                                                    </ul>
+                    </div>
+                                    <div class="cv-intrare">
+                        <div class="cv-rand">
+                            <h3><a href="/en/projects/straja">Straja, a self-hosted mini-SOC</a></h3>
+                            <span class="cv-perioada">Individual, in progress</span>
+                        </div>
+                        <p class="cv-sub">Java 21, Spring Boot, Keycloak, Redis, Docker</p>
+                        <ul>
+                                                            <li>Built monitoring and incident services with TCP, HTTP and TLS checks, incident deduplication and an audit log.</li>
+                                                            <li>Secured the API gateway with JWT validation, role checks and rate limiting.</li>
+                                                            <li>In a local end-to-end test, an outage opened an incident in 38 seconds.</li>
+                                                    </ul>
+                    </div>
+                                    <div class="cv-intrare">
+                        <div class="cv-rand">
+                            <h3><a href="/en/projects/live-auction">Live Auction App</a></h3>
+                            <span class="cv-perioada">Project manager and backend developer, team of 5, in progress</span>
+                        </div>
+                        <p class="cv-sub">Spring Boot, MySQL, Docker</p>
+                        <ul>
+                                                            <li>Built the user service and API gateway: registration, JWT login, wallets and fund reservations.</li>
+                                                            <li>Made wallet settlements idempotent and tested the wallet balance under concurrent requests on MySQL.</li>
+                                                    </ul>
+                    </div>
+                                    <div class="cv-intrare">
+                        <div class="cv-rand">
+                            <h3><a href="/en/projects/kubidoit">KubiDoIt</a></h3>
+                            <span class="cv-perioada">Project manager and backend developer, team of 4</span>
+                        </div>
+                        <p class="cv-sub">Supabase, PostgreSQL, TypeScript</p>
+                        <ul>
+                                                            <li>Designed the database with Row Level Security and wrote SQL tests for the access rules.</li>
+                                                            <li>Changes synced between web and mobile in 3–5 seconds in team tests.</li>
+                                                    </ul>
+                    </div>
+                                <p><strong>Also:</strong> a bank network design in Cisco Packet Tracer with 19 VLANs and VLSM addressing (course project, in progress); EduDocSync, a document-processing app built at the Transilvania CodeStorm hackathon, 2026; a multithreaded TCP port scanner in Python.</p>
             </section>
 
             <section class="cv-sectiune">
                 <h2>Experience</h2>
                                     <div class="cv-intrare">
                         <div class="cv-rand">
-                            <h3>Intern – Dräxlmaier, Codlea</h3>
+                            <h3>Intern, Electrics &amp; Applied Engineering</h3>
                             <span class="cv-perioada">Summer 2026</span>
                         </div>
-                        <p class="cv-sub">Electrics &amp; Applied Engineering department</p>
+                        <p class="cv-sub">Dräxlmaier, Codlea</p>
                                                     <ul>
-                                                                    <li>PLC programming and automation (CODESYS, Ladder, Structured Text)</li>
-                                                                    <li>Reading and drawing electrical schematics</li>
-                                                                    <li>Equipment testing</li>
+                                                                    <li>Programmed PLCs in CODESYS, using Ladder and Structured Text.</li>
+                                                                    <li>Read and drew electrical schematics, and tested equipment.</li>
                                                             </ul>
                                             </div>
                                     <div class="cv-intrare">
                         <div class="cv-rand">
-                            <h3>Barista; sales assistant at a local shop</h3>
+                            <h3>Barista and shop sales assistant</h3>
                             <span class="cv-perioada">2023 – present</span>
                         </div>
-                        <p class="cv-sub">Customer service, communication, teamwork</p>
+                        <p class="cv-sub">Customer-facing work alongside university studies</p>
                                             </div>
                             </section>
 
@@ -109,37 +159,21 @@
                             </section>
 
             <section class="cv-sectiune">
-                <h2>Projects</h2>
-                <ul>
-                                            <li><strong>Multi-Tool Pentesting Platform</strong> (bachelor&#039;s thesis, 2026–2027): a portable Raspberry Pi device for radio and IoT protocol security.</li>
-                                            <li><strong>Straja</strong>: my own network monitoring and security platform (Java, Spring Boot, Docker).</li>
-                                            <li><strong>Live Auction App</strong> (team of 5, Agile/Scrum, in progress): a live auction platform built from microservices (Spring Boot, React, MySQL, WebSocket, Docker); role: Project Manager, user-service and api-gateway (JWT).</li>
-                                            <li><strong>KubiDoIt</strong> (team of 4): a web and mobile to-do app; role: backend developer (Supabase, security).</li>
-                                            <li><strong>IP Tracker</strong> (team of 3): information about an IP or a domain, on the web (React) and mobile (React Native); role: history, cards, responsive design, documentation.</li>
-                                            <li><strong>EduDocSync</strong> (Transilvania CodeStorm @ MI hackathon, 2nd edition, team of 4): processing academic documents; role: the AI agent with Ollama, backend and Docker.</li>
-                                            <li><strong>SimpleScanner</strong>: a multithreaded TCP port scanner in Python.</li>
-                                    </ul>
-            </section>
-
-            <section class="cv-sectiune">
                 <h2>Skills</h2>
                 <dl class="cv-competente">
-                                            <dt>Programming</dt>
-                        <dd>C, C++, Java, PHP, JavaScript, React, React Native, HTML/CSS, Python (basic)</dd>
-                                            <dt>Networking</dt>
-                        <dd>TCP/IP, subnetting, routing, Wireshark, Cisco Packet Tracer, Wi-Fi (802.11), DNS, FTP, Profinet</dd>
                                             <dt>Security</dt>
-                        <dd>Kali Linux, Nmap, TryHackMe, HackTheBox, radio &amp; IoT protocols (Sub-1 GHz, NFC, RFID)</dd>
+                        <dd>Kali Linux, Nmap, Wireshark; hands-on practice on TryHackMe and HackTheBox</dd>
+                                            <dt>Radio and IoT</dt>
+                        <dd>Sub-GHz, NFC/RFID, infrared, Bluetooth LE, Raspberry Pi, SPI, I²C</dd>
+                                            <dt>Networking</dt>
+                        <dd>TCP/IP, subnetting, VLANs, routing, DNS, Wi-Fi (802.11), Profinet, Cisco Packet Tracer</dd>
+                                            <dt>Programming</dt>
+                        <dd>Java, Python, C, C++, PHP, JavaScript, TypeScript, SQL</dd>
                                             <dt>Tools</dt>
-                        <dd>Linux, Git/GitHub, VS Code, Docker/WSL, MATLAB, Raspberry Pi, CODESYS / PLC</dd>
+                        <dd>Linux, Docker, Git, GitHub Actions, Spring Boot, React, MySQL, PostgreSQL, MATLAB, CODESYS</dd>
                                             <dt>Languages</dt>
                         <dd>Romanian (native), English (B2)</dd>
                                     </dl>
-            </section>
-
-            <section class="cv-sectiune">
-                <h2>Interests</h2>
-                <p>Travel and new cultures, hands-on security (TryHackMe, HackTheBox), radio and IoT, minifootball.</p>
             </section>
         </article>
     </main>

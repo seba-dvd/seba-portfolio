@@ -29,6 +29,25 @@ $s = $t['cv_sectiuni'];
             </section>
 
             <section class="cv-sectiune">
+                <h2><?= e($s['proiecte']) ?></h2>
+                <?php foreach ($t['cv_proiecte'] as $proiect): ?>
+                    <div class="cv-intrare">
+                        <div class="cv-rand">
+                            <h3><a href="<?= e(adresa('proiecte') . '/' . $proiect['slug']) ?>"><?= e($proiect['nume']) ?></a></h3>
+                            <span class="cv-perioada"><?= e($proiect['rol']) ?></span>
+                        </div>
+                        <p class="cv-sub"><?= e($proiect['teh']) ?></p>
+                        <ul>
+                            <?php foreach ($proiect['puncte'] as $punct): ?>
+                                <li><?= e($punct) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endforeach; ?>
+                <p><strong><?= e($t['cv_alte'][0]) ?></strong> <?= e($t['cv_alte'][1]) ?></p>
+            </section>
+
+            <section class="cv-sectiune">
                 <h2><?= e($s['experienta']) ?></h2>
                 <?php foreach ($t['cv_experienta'] as $post): ?>
                     <div class="cv-intrare">
@@ -62,15 +81,6 @@ $s = $t['cv_sectiuni'];
             </section>
 
             <section class="cv-sectiune">
-                <h2><?= e($s['proiecte']) ?></h2>
-                <ul>
-                    <?php foreach ($t['cv_proiecte'] as $proiect): ?>
-                        <li><strong><?= e($proiect['nume']) ?></strong><?= $proiect['text'][0] === ':' ? '' : ' ' ?><?= e($proiect['text']) ?></li>
-                    <?php endforeach; ?>
-                </ul>
-            </section>
-
-            <section class="cv-sectiune">
                 <h2><?= e($s['competente']) ?></h2>
                 <dl class="cv-competente">
                     <?php foreach ($t['cv_competente'] as [$domeniu, $lista]): ?>
@@ -78,11 +88,6 @@ $s = $t['cv_sectiuni'];
                         <dd><?= e($lista) ?></dd>
                     <?php endforeach; ?>
                 </dl>
-            </section>
-
-            <section class="cv-sectiune">
-                <h2><?= e($s['interese']) ?></h2>
-                <p><?= e($t['cv_interese']) ?></p>
             </section>
         </article>
     </main>

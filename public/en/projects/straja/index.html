@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Straja – mini-SOC – David Sebastian Pilat</title>
-    <meta name="description" content="My own network monitoring and security platform: it checks that services are up, collects attacks from a honeypot and enriches them with threat intelligence.">
+    <meta name="description" content="My own network monitoring and security platform: it checks that services are up, opens incidents and keeps an audit log. Attack detection is in progress.">
     <link rel="canonical" href="https://seba-pilat.vercel.app/en/projects/straja">
     <link rel="alternate" hreflang="ro" href="https://seba-pilat.vercel.app/proiecte/straja">
     <link rel="alternate" hreflang="en" href="https://seba-pilat.vercel.app/en/projects/straja">
@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="David Sebastian Pilat">
     <meta property="og:title" content="Straja – mini-SOC – David Sebastian Pilat">
-    <meta property="og:description" content="My own network monitoring and security platform: it checks that services are up, collects attacks from a honeypot and enriches them with threat intelligence.">
+    <meta property="og:description" content="My own network monitoring and security platform: it checks that services are up, opens incidents and keeps an audit log. Attack detection is in progress.">
     <meta property="og:url" content="https://seba-pilat.vercel.app/en/projects/straja">
     <meta property="og:image" content="https://seba-pilat.vercel.app/img/profil-rotund.jpg">
     <meta property="og:locale" content="en_GB">
@@ -54,15 +54,15 @@
             </div>
 
             <h1>Straja – mini-SOC</h1>
-            <p class="proiect-scurt">My own network monitoring and security platform: it checks that services are up, collects attacks from a honeypot and enriches them with threat intelligence.</p>
+            <p class="proiect-scurt">My own network monitoring and security platform: it checks that services are up, opens incidents and keeps an audit log. Attack detection is in progress.</p>
 
             
             <h2>// What it does</h2>
             <ul class="functii">
-                                    <li>The detect → enrich → decide → respond → audit loop</li>
-                                    <li>Spring Boot microservices: gateway, monitoring, threat intelligence, incidents</li>
+                                    <li>Scheduled TCP, HTTP and TLS checks, with history and uptime</li>
+                                    <li>Spring Boot microservices: gateway, monitoring, incidents; Telegram alerts</li>
                                     <li>Keycloak sign-in (OIDC) with ADMIN / ANALYST / VIEWER roles</li>
-                                    <li>A Cowrie honeypot on an isolated virtual machine, Telegram alerts</li>
+                                    <li>In progress: IP reputation, attack detection and a Cowrie honeypot</li>
                             </ul>
 
             <h2>// Technologies</h2>
@@ -76,7 +76,7 @@
                             </ul>
 
             <h2>// Source code</h2>
-                            <p class="nota">The code is not published on GitHub.</p>
+                            <a class="btn-github" href="https://github.com/seba-dvd/Straja" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>
                     </article>
     </main>
 
