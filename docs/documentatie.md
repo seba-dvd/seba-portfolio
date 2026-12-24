@@ -1,5 +1,7 @@
 # Documentație tehnică – site personal PAI
 
+> Descrie **versiunea de curs** (până la tag-ul `v0.15.0`): PHP, MariaDB, conturi, hartă. Site-ul public de acum este descris în [README](../README.md).
+
 Versiunea documentată: **v0.9.0** (24.10.2026), etapele M0–M7, panoul de administrare și progresul pe hartă.
 Documentul descrie cum este construit site-ul și de ce; servește ca bază pentru raportul Word.
 

@@ -1,50 +1,18 @@
 <?php
 /**
- * The projects shown on proiecte.php, proiect.php and the home page.
+ * The projects shown on the projects page, each with a page of its own.
  * One place for the data: the pages only display it.
  *
  * Every text exists in Romanian and English: ['ro' => ..., 'en' => ...].
  * tr() (includes/functii.php) picks the current language.
  *
- *   id          number used in proiect.php?id=...
- *   slug        short name, shown in the terminal ("ls ./proiecte")
+ *   slug        short name, in the project's address (/proiecte/straja) and in the terminal
  *   tip         'solo' (individual) or 'echipa' (team)
  *   repo        "owner/name" on GitHub, or null when the code is not on GitHub
  *   privat      true when the GitHub repository is private
  */
 return [
     [
-        'id' => 1,
-        'slug' => 'straja',
-        'icon' => '🛡️',
-        'tip' => 'solo',
-        'eticheta' => ['ro' => 'solo · în lucru', 'en' => 'solo · in progress'],
-        'titlu' => ['ro' => 'Straja – mini-SOC', 'en' => 'Straja – mini-SOC'],
-        'scurt' => [
-            'ro' => 'Platformă proprie de monitorizare și securitate a rețelei: verifică disponibilitatea serviciilor, colectează atacuri de pe un honeypot și le îmbogățește cu threat intelligence.',
-            'en' => 'My own network monitoring and security platform: it checks that services are up, collects attacks from a honeypot and enriches them with threat intelligence.',
-        ],
-        'functii' => [
-            'ro' => [
-                'Ciclul detectează → îmbogățește → decide → răspunde → auditează',
-                'Microservicii Spring Boot: gateway, monitorizare, threat intelligence, incidente',
-                'Autentificare cu Keycloak (OIDC) și roluri ADMIN / ANALYST / VIEWER',
-                'Honeypot Cowrie pe o mașină virtuală izolată, alerte pe Telegram',
-            ],
-            'en' => [
-                'The detect → enrich → decide → respond → audit loop',
-                'Spring Boot microservices: gateway, monitoring, threat intelligence, incidents',
-                'Keycloak sign-in (OIDC) with ADMIN / ANALYST / VIEWER roles',
-                'A Cowrie honeypot on an isolated virtual machine, Telegram alerts',
-            ],
-        ],
-        'rol' => null,
-        'tehnologii' => ['Java 21', 'Spring Boot', 'Keycloak', 'MySQL', 'Redis', 'Docker'],
-        'repo' => null,
-        'privat' => false,
-    ],
-    [
-        'id' => 11,
         'slug' => 'rpi-pentest',
         'icon' => '📡',
         'tip' => 'solo',
@@ -74,37 +42,66 @@ return [
         'privat' => true,
     ],
     [
-        'id' => 2,
-        'slug' => 'proiect-pai',
-        'icon' => '🗺️',
+        'slug' => 'straja',
+        'icon' => '🛡️',
         'tip' => 'solo',
-        'eticheta' => ['ro' => 'solo · PAI', 'en' => 'solo · PAI'],
-        'titlu' => ['ro' => 'Proiect PAI – acest site', 'en' => 'PAI project – this site'],
+        'eticheta' => ['ro' => 'solo · în lucru', 'en' => 'solo · in progress'],
+        'titlu' => ['ro' => 'Straja – mini-SOC', 'en' => 'Straja – mini-SOC'],
         'scurt' => [
-            'ro' => 'Site personal bilingv cu aplicație web integrată: înregistrare și autentificare, autocomplete cu jQuery și o hartă cu orașele vizitate.',
-            'en' => 'A bilingual personal site with a built-in web app: sign-up and login, jQuery autocomplete and a map of the cities I have visited.',
+            'ro' => 'Platformă proprie de monitorizare și securitate a rețelei: verifică disponibilitatea serviciilor, colectează atacuri de pe un honeypot și le îmbogățește cu threat intelligence.',
+            'en' => 'My own network monitoring and security platform: it checks that services are up, collects attacks from a honeypot and enriches them with threat intelligence.',
         ],
         'functii' => [
             'ro' => [
-                'Două teme (mint și cyber) construite cu variabile CSS',
-                'Site bilingv RO/EN, cu alegerea limbii păstrată într-un cookie',
-                'Fereastră de previzualizare cu date live din API-ul GitHub',
-                'Urmează: autentificare cu MySQL și harta orașelor vizitate',
+                'Ciclul detectează → îmbogățește → decide → răspunde → auditează',
+                'Microservicii Spring Boot: gateway, monitorizare, threat intelligence, incidente',
+                'Autentificare cu Keycloak (OIDC) și roluri ADMIN / ANALYST / VIEWER',
+                'Honeypot Cowrie pe o mașină virtuală izolată, alerte pe Telegram',
             ],
             'en' => [
-                'Two themes (mint and cyber) built with CSS variables',
-                'Bilingual RO/EN, with the language choice kept in a cookie',
-                'A preview window with live data from the GitHub API',
-                'Coming next: MySQL login and the map of visited cities',
+                'The detect → enrich → decide → respond → audit loop',
+                'Spring Boot microservices: gateway, monitoring, threat intelligence, incidents',
+                'Keycloak sign-in (OIDC) with ADMIN / ANALYST / VIEWER roles',
+                'A Cowrie honeypot on an isolated virtual machine, Telegram alerts',
             ],
         ],
         'rol' => null,
-        'tehnologii' => ['PHP', 'MySQL', 'jQuery', 'JavaScript', 'HTML', 'CSS'],
-        'repo' => 'seba-dvd/seba-portfolio',
-        'privat' => true,
+        'tehnologii' => ['Java 21', 'Spring Boot', 'Keycloak', 'MySQL', 'Redis', 'Docker'],
+        'repo' => null,
+        'privat' => false,
     ],
     [
-        'id' => 3,
+        'slug' => 'portfolio',
+        'icon' => '🌿',
+        'tip' => 'solo',
+        'eticheta' => ['ro' => 'solo · acest site', 'en' => 'solo · this site'],
+        'titlu' => ['ro' => 'Acest site', 'en' => 'This site'],
+        'scurt' => [
+            'ro' => 'Portofoliul meu bilingv. A început ca proiect universitar la Programarea Aplicațiilor Internet, cu conturi, bază de date și panou de administrare; versiunea publică este formată din pagini statice rapide, generate cu PHP.',
+            'en' => 'My bilingual portfolio. It started as a university project for the Internet Applications Programming course, with accounts, a database and an admin panel; the public version is a set of fast static pages generated with PHP.',
+        ],
+        'functii' => [
+            'ro' => [
+                'Două teme (mint și cyber) construite cu variabile CSS, cu tranziții animate între pagini',
+                'Site bilingv RO/EN, cu adrese proprii pentru fiecare limbă',
+                'Fereastră de previzualizare cu date live din API-ul GitHub',
+                'Content Security Policy strictă: niciun script sau stil inline',
+                'Versiunea de curs, în istoricul Git: autentificare, limită de încercări, protecție CSRF, interogări pregătite',
+            ],
+            'en' => [
+                'Two themes (mint and cyber) built with CSS variables, with animated page transitions',
+                'Bilingual RO/EN, with separate addresses for each language',
+                'A preview window with live data from the GitHub API',
+                'A strict Content Security Policy: no inline scripts or styles',
+                'The course version, in the Git history: login, rate limiting, CSRF protection, prepared statements',
+            ],
+        ],
+        'rol' => null,
+        'tehnologii' => ['PHP', 'JavaScript', 'HTML', 'CSS', 'MySQL', 'Vercel'],
+        'repo' => 'seba-dvd/seba-portfolio',
+        'privat' => false,
+    ],
+    [
         'slug' => 'nutritrack',
         'icon' => '🥗',
         'tip' => 'solo',
@@ -134,7 +131,6 @@ return [
         'privat' => true,
     ],
     [
-        'id' => 4,
         'slug' => 'port-scanner',
         'icon' => '🔍',
         'tip' => 'solo',
@@ -164,7 +160,6 @@ return [
         'privat' => false,
     ],
     [
-        'id' => 5,
         'slug' => 'contact-book',
         'icon' => '📒',
         'tip' => 'solo',
@@ -189,13 +184,11 @@ return [
             ],
         ],
         'rol' => null,
-        'tehnologii' => ['C++', 'STL', 'Fișiere'],
+        'tehnologii' => ['C++', 'STL', 'CSV'],
         'repo' => 'seba-dvd/ContactBook',
         'privat' => false,
     ],
-    
     [
-        'id' => 9,
         'slug' => 'live-auction',
         'icon' => '🔨',
         'tip' => 'echipa',
@@ -230,7 +223,6 @@ return [
         'privat' => true,
     ],
     [
-        'id' => 10,
         'slug' => 'ip-tracker',
         'icon' => '🌐',
         'tip' => 'echipa',
@@ -263,7 +255,6 @@ return [
         'privat' => true,
     ],
     [
-        'id' => 7,
         'slug' => 'kubidoit',
         'icon' => '✅',
         'tip' => 'echipa',
@@ -294,7 +285,6 @@ return [
         'privat' => true,
     ],
     [
-        'id' => 8,
         'slug' => 'edudocsync',
         'icon' => '📚',
         'tip' => 'echipa',

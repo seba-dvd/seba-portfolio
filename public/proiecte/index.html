@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proiecte – David Sebastian Pilat</title>
+    <meta name="description" content="Proiectele lui David Sebastian Pilat: platformă de pentesting pe Raspberry Pi, monitorizare de rețea, licitații live și altele.">
+    <link rel="canonical" href="https://seba-pilat.vercel.app/proiecte">
+    <link rel="alternate" hreflang="ro" href="https://seba-pilat.vercel.app/proiecte">
+    <link rel="alternate" hreflang="en" href="https://seba-pilat.vercel.app/en/projects">
+    <!-- The preview card shown when the link is shared (LinkedIn, WhatsApp...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="David Sebastian Pilat">
+    <meta property="og:title" content="Proiecte – David Sebastian Pilat">
+    <meta property="og:description" content="Proiectele lui David Sebastian Pilat: platformă de pentesting pe Raspberry Pi, monitorizare de rețea, licitații live și altele.">
+    <meta property="og:url" content="https://seba-pilat.vercel.app/proiecte">
+    <meta property="og:image" content="https://seba-pilat.vercel.app/img/profil-rotund.jpg">
+    <meta property="og:locale" content="ro_RO">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+    <script id="texte-js" type="application/json">{"locale":"ro-RO","acces":"\u003E acces permis_","nepublicat":"\u003E Codul nu este publicat pe GitHub.","privat":"🔒 Depozit privat: codul este disponibil la cerere.","incarca":"\u003E se încarcă datele de pe GitHub...","deschide":"Deschide pe GitHub ↗","limbaje":"limbaje","actualizare":"ultima actualizare","stele":"stele","forkuri":"fork-uri","eroare":"\u003E nu am putut citi datele de pe GitHub","pagina":"Pagina proiectului →"}</script>
+    <script src="/js/tranzitii.js"></script>
+</head>
+
+<body class="tema-cyber">
+    <header>
+        <nav aria-label="Meniu principal">
+            <a class="logo" href="/"><img class="avatar" src="/img/avatar.jpg" alt="" width="40" height="40">Seba<span>.</span></a>
+            <div class="meniu">
+                                    <a href="/">Acasă</a>
+                                    <a href="/despre">Despre</a>
+                                    <a href="/proiecte" class="activ" aria-current="page">Proiecte</a>
+                                    <a href="/cv">CV</a>
+                                    <a href="/contact">Contact</a>
+                
+                <span class="limbi" role="group" aria-label="Limba site-ului">
+                                            <a href="/proiecte" hreflang="ro" lang="ro" class="activ" aria-current="true">RO</a>
+                                            <a href="/en/projects" hreflang="en" lang="en">EN</a>
+                                    </span>
+
+                <button class="comuta-tema" type="button" aria-label="Schimbă tema"><span class="tema-ic-cyber">&gt;_</span><span class="tema-ic-mint">🌿</span></button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ===== Fake terminal window: the folder lists come from the data ===== -->
+        <section class="terminal">
+            <div class="terminal-bara">
+                <span class="buton rosu"></span>
+                <span class="buton galben"></span>
+                <span class="buton verde"></span>
+                <span class="terminal-titlu">seba@portfolio: ~/proiecte</span>
+            </div>
+            <div class="terminal-corp">
+                <p><span class="prompt">$</span> whoami</p>
+                <h1>seba – student, cyber security &amp; networking</h1>
+                <p><span class="prompt">$</span> ls ./individuale</p>
+                <p>rpi-pentest/  straja/  portfolio/  nutritrack/  port-scanner/  contact-book/  </p>
+                <p><span class="prompt">$</span> ls ./echipa</p>
+                <p class="echipa-text">live-auction/  ip-tracker/  kubidoit/  edudocsync/  </p>
+                <p><span class="prompt">$</span> <span class="cursor">_</span></p>
+            </div>
+        </section>
+
+                    <h2 class="titlu-sectiune">// Proiecte individuale</h2>
+            <section class="grid-proiecte">
+                                    <article class="card proiect solo"
+                             data-repo="seba-dvd/rpi-multitool-pentest" data-privat>
+                        <div class="proiect-cap">
+                            <span class="icon">📡</span>
+                            <span class="eticheta">solo · licență · în lucru</span>
+                        </div>
+                        <!-- The title is the keyboard way in: a real button that opens the preview window -->
+                        <h3><button class="proiect-deschide" type="button" aria-haspopup="dialog">Multi-Tool Pentesting Platform</button></h3>
+                        <p>Lucrarea mea de licență: un dispozitiv portabil și modular pe Raspberry Pi 4 pentru auditul securității protocoalelor radio (Sub-GHz, NFC/RFID, infraroșu) și IoT (Wi-Fi, Bluetooth LE). Doar pe echipamente proprii sau cu acordul scris al proprietarului.</p>
+                                                <ul class="taguri">
+                                                            <li>Python</li>
+                                                            <li>Raspberry Pi</li>
+                                                            <li>Kali Linux</li>
+                                                            <li>SPI / I²C</li>
+                                                            <li>NFC</li>
+                                                            <li>Sub-GHz</li>
+                                                    </ul>
+                        <a class="link detalii" href="/proiecte/rpi-pentest">./detalii →</a>
+                    </article>
+                                    <article class="card proiect solo"
+                             data-repo="">
+                        <div class="proiect-cap">
+                            <span class="icon">🛡️</span>
+                            <span class="eticheta">solo · în lucru</span>
+                        </div>
+                        <!-- The title is the keyboard way in: a real button that opens the preview window -->
+                        <h3><button class="proiect-deschide" type="button" aria-haspopup="dialog">Straja – mini-SOC</button></h3>
+                        <p>Platformă proprie de monitorizare și securitate a rețelei: verifică disponibilitatea serviciilor, colectează atacuri de pe un honeypot și le îmbogățește cu threat intelligence.</p>
+                                                <ul class="taguri">
+                                                            <li>Java 21</li>
+                                                            <li>Spring Boot</li>
+                                                            <li>Keycloak</li>
+                                                            <li>MySQL</li>
+                                                            <li>Redis</li>
+                                                            <li>Docker</li>
+                                                    </ul>
+                        <a class="link detalii" href="/proiecte/straja">./detalii →</a>
+                    </article>
+                                    <article class="card proiect solo"
+                             data-repo="seba-dvd/seba-portfolio">
+                        <div class="proiect-cap">
+                            <span class="icon">🌿</span>
+                            <span class="eticheta">solo · acest site</span>
+                        </div>
+                        <!-- The title is the keyboard way in: a real button that opens the preview window -->
+                        <h3><button class="proiect-deschide" type="button" aria-haspopup="dialog">Acest site</button></h3>
+                        <p>Portofoliul meu bilingv. A început ca proiect universitar la Programarea Aplicațiilor Internet, cu conturi, bază de date și panou de administrare; versiunea publică este formată din pagini statice rapide, generate cu PHP.</p>
+                                                <ul class="taguri">
+                                                            <li>PHP</li>
+                                                            <li>JavaScript</li>
+                                                            <li>HTML</li>
+                                                            <li>CSS</li>
+                                                            <li>MySQL</li>
+                                                            <li>Vercel</li>
+                                                    </ul>
+                        <a class="link detalii" href="/proiecte/portfolio">./detalii →</a>
+                    </article>
+                                    <article class="card proiect solo"
+                             data-repo="seba-dvd/NutriTrack" data-privat>
+                        <div class="proiect-cap">
+                            <span class="icon">🥗</span>
+                            <span class="eticheta">solo · personal</span>
+                        </div>
+                        <!-- The title is the keyboard way in: a real button that opens the preview window -->
+                        <h3><button class="proiect-deschide" type="button" aria-haspopup="dialog">NutriTrack</button></h3>
+                        <p>Aplicație mobilă bilingvă pentru urmărirea macronutrienților și a greutății: 262 de alimente, jurnal pe mese, grafic de evoluție și ajustare automată a caloriilor.</p>
+                                                <ul class="taguri">
+                                                            <li>React Native</li>
+                                                            <li>Expo</li>
+                                                            <li>TypeScript</li>
+                                                            <li>Supabase</li>
+                                                    </ul>
+                        <a class="link detalii" href="/proiecte/nutritrack">./detalii →</a>
+                    </article>
+                                    <article class="card proiect solo"
+                             data-repo="seba-dvd/PortScanner">
+                        <div class="proiect-cap">
+                            <span class="icon">🔍</span>
+                            <span class="eticheta">solo · cyber</span>
+                        </div>
+                        <!-- The title is the keyboard way in: a real button that opens the preview window -->
+                        <h3><button class="proiect-deschide" type="button" aria-haspopup="dialog">SimpleScanner</button></h3>
+                        <p>Scanner de porturi TCP: rezolvă DNS-ul, scanează în paralel porturile 1–1024 cu thread-uri și identifică serviciile. Doar pe sisteme autorizate.</p>
+                                                <ul class="taguri">
+                                                            <li>Python</li>
+                                                            <li>Socket</li>
+                                                            <li>Threading</li>
+                                                    </ul>
+                        <a class="link detalii" href="/proiecte/port-scanner">./detalii →</a>
+                    </article>
+                                    <article class="card proiect solo"
+                             data-repo="seba-dvd/ContactBook">
+                        <div class="proiect-cap">
+                            <span class="icon">📒</span>
+                            <span class="eticheta">solo · facultate</span>
+                        </div>
+                        <!-- The title is the keyboard way in: a real button that opens the preview window -->
+                        <h3><button class="proiect-deschide" type="button" aria-haspopup="dialog">Agenda de contacte</button></h3>
+                        <p>Aplicație în linia de comandă pentru gestiunea contactelor: validare, căutare, sortare cronologică, export CSV și salvare automată în fișier.</p>
+                                                <ul class="taguri">
+                                                            <li>C++</li>
+                                                            <li>STL</li>
+                                                            <li>CSV</li>
+                                                    </ul>
+                        <a class="link detalii" href="/proiecte/contact-book">./detalii →</a>
+                    </article>
+                            </section>
+                    <h2 class="titlu-sectiune">// Proiecte în echipă</h2>
+            <section class="grid-proiecte">
+                                    <article class="card proiect echipa"
+                             data-repo="seba-dvd/live-auction-app" data-privat>
+                        <div class="proiect-cap">
+                            <span class="icon">🔨</span>
+                            <span class="eticheta">echipă · 5 membri · în lucru</span>
+                        </div>
+                        <!-- The title is the keyboard way in: a real button that opens the preview window -->
+                        <h3><button class="proiect-deschide" type="button" aria-haspopup="dialog">Live Auction App</button></h3>
+                        <p>Platformă de licitații live cu monede virtuale, construită din microservicii. Ofertele, prețul și cronometrul se actualizează instantaneu pentru toți cei care urmăresc licitația. Proiect în echipă, după Agile/Scrum.</p>
+                                                    <p class="rol"><span>rolul meu:</span> Project Manager; user-service și api-gateway (autentificare JWT)</p>
+                                                <ul class="taguri">
+                                                            <li>Java 21</li>
+                                                            <li>Spring Boot</li>
+                                                            <li>React</li>
+                                                            <li>MySQL</li>
+                                                            <li>WebSocket</li>
+                                                            <li>Docker</li>
+                                                    </ul>
+                        <a class="link detalii" href="/proiecte/live-auction">./detalii →</a>
+                    </article>
+                                    <article class="card proiect echipa"
+                             data-repo="seba-dvd/IP_Tracker" data-privat>
+                        <div class="proiect-cap">
+                            <span class="icon">🌐</span>
+                            <span class="eticheta">echipă · 3 membri</span>
+                        </div>
+                        <!-- The title is the keyboard way in: a real button that opens the preview window -->
+                        <h3><button class="proiect-deschide" type="button" aria-haspopup="dialog">IP Tracker</button></h3>
+                        <p>Aplicație care arată informații despre o adresă IP sau un domeniu: locația aproximativă, furnizorul de internet, fusul orar și poziția pe hartă. Există ca pagină web simplă, aplicație React și aplicație mobilă React Native.</p>
+                                                    <p class="rol"><span>rolul meu:</span> istoricul căutărilor, cardurile și așezarea în pagină (web și mobil), design responsive, documentația</p>
+                                                <ul class="taguri">
+                                                            <li>JavaScript</li>
+                                                            <li>React</li>
+                                                            <li>React Native</li>
+                                                            <li>Expo</li>
+                                                            <li>Leaflet</li>
+                                                            <li>Vitest</li>
+                                                    </ul>
+                        <a class="link detalii" href="/proiecte/ip-tracker">./detalii →</a>
+                    </article>
+                                    <article class="card proiect echipa"
+                             data-repo="seba-dvd/KubiDoIt" data-privat>
+                        <div class="proiect-cap">
+                            <span class="icon">✅</span>
+                            <span class="eticheta">echipă · 4 membri</span>
+                        </div>
+                        <!-- The title is the keyboard way in: a real button that opens the preview window -->
+                        <h3><button class="proiect-deschide" type="button" aria-haspopup="dialog">KubiDoIt</button></h3>
+                        <p>Aplicație de tip to-do, web și mobil, pentru persoane și grupuri care împart sarcini. Datele se sincronizează între web, Android și iOS. Proiect SOPM.</p>
+                                                    <p class="rol"><span>rolul meu:</span> dezvoltator backend – Supabase, securitate, sincronizare</p>
+                                                <ul class="taguri">
+                                                            <li>React</li>
+                                                            <li>React Native</li>
+                                                            <li>TypeScript</li>
+                                                            <li>Supabase</li>
+                                                            <li>PostgreSQL</li>
+                                                    </ul>
+                        <a class="link detalii" href="/proiecte/kubidoit">./detalii →</a>
+                    </article>
+                                    <article class="card proiect echipa"
+                             data-repo="hsilviu05/CodeStorm">
+                        <div class="proiect-cap">
+                            <span class="icon">📚</span>
+                            <span class="eticheta">echipă · hackathon</span>
+                        </div>
+                        <!-- The title is the keyboard way in: a real button that opens the preview window -->
+                        <h3><button class="proiect-deschide" type="button" aria-haspopup="dialog">EduDocSync (CodeStorm)</button></h3>
+                        <p>Realizat la hackathonul Transilvania CodeStorm @ MI (ediția a 2-a), într-o echipă de 4: aplicație client-server care procesează documente academice în PDF (planuri de învățământ, fișe de disciplină): extragere de text, OCR și dashboard.</p>
+                                                    <p class="rol"><span>rolul meu:</span> agentul AI cu Ollama, backend și Docker</p>
+                                                <ul class="taguri">
+                                                            <li>Python</li>
+                                                            <li>Ollama</li>
+                                                            <li>PostgreSQL</li>
+                                                            <li>OCR</li>
+                                                            <li>Docker</li>
+                                                            <li>React</li>
+                                                    </ul>
+                        <a class="link detalii" href="/proiecte/edudocsync">./detalii →</a>
+                    </article>
+                            </section>
+        
+        <!-- ===== Achievements ===== -->
+        <h2 class="titlu-sectiune">// Realizări</h2>
+        <section class="card">
+            <ul class="realizari">
+                                    <li>TryHackMe și HackTheBox – învăț activ, cu exerciții de atac și de apărare</li>
+                                    <li>Transilvania CodeStorm @ MI – ediția a 2-a</li>
+                            </ul>
+        </section>
+    </main>
+
+    <!-- ===== Preview window: filled by js/proiecte.js when a card is clicked ===== -->
+    <dialog id="fereastra" aria-labelledby="fereastra-titlu">
+        <div class="terminal-bara">
+            <span class="buton rosu"></span>
+            <span class="buton galben"></span>
+            <span class="buton verde"></span>
+            <span class="terminal-titlu" id="fereastra-cale"></span>
+            <button class="inchide" type="button" aria-label="Închide fereastra">✕</button>
+        </div>
+        <div class="fereastra-corp">
+            <h2 id="fereastra-titlu"></h2>
+            <p id="fereastra-descriere"></p>
+            <div id="fereastra-github"></div>
+        </div>
+    </dialog>
+
+    <footer class="subsol">
+        <div class="subsol-sus">
+            <div class="subsol-nume">
+                <a class="logo" href="/">Seba<span>.</span></a>
+                <p>Semnale, rețele și securitate.</p>
+            </div>
+
+            <nav class="subsol-meniu" aria-label="Meniu în subsol">
+                                    <a href="/">Acasă</a>
+                                    <a href="/despre">Despre</a>
+                                    <a href="/proiecte">Proiecte</a>
+                                    <a href="/cv">CV</a>
+                                    <a href="/contact">Contact</a>
+                            </nav>
+
+            <ul class="social social-mic" aria-label="Mă găsești pe"><li><a href="https://github.com/seba-dvd" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="iconita" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></li><li><a href="https://www.linkedin.com/in/david-sebastian-pilat-a620aa376" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="iconita" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li><li><a href="mailto:pilatdvd@gmail.com" aria-label="Email"><svg class="iconita" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li></ul>        </div>
+
+        <div class="subsol-jos">
+            <p>&copy; 2026 David Sebastian Pilat</p>
+            <p>Brașov, România</p>
+        </div>
+    </footer>
+    <script src="/js/proiecte.js"></script>
+</body>
+</html>

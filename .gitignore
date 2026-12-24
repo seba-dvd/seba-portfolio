@@ -16,3 +16,6 @@ Thumbs.db
 desktop.ini
 # Users' profile photos (www/includes/poze.php): personal data, never in git
 incarcari/
+
+# Vercel CLI, local project link
+.vercel

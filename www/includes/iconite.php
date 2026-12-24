@@ -6,7 +6,7 @@
  */
 
 /**
- * The SVG for an icon: github, linkedin, email, locatie, studii, limbi, focus, telefon, site.
+ * The SVG for an icon: github, linkedin, email, locatie, studii, limbi, focus, radio, minge.
  */
 function iconita(string $nume): string
 {
@@ -21,8 +21,8 @@ function iconita(string $nume): string
         'studii'  => '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
         'limbi'   => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
         'focus'   => '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
-        'telefon' => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
-        'site'    => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+        'radio'   => '<circle cx="12" cy="9" r="2"/><path d="M12 11v10M8 21h8M7.8 13.2a6 6 0 0 1 0-8.4M16.2 4.8a6 6 0 0 1 0 8.4M4.9 16a10 10 0 0 1 0-14M19.1 2a10 10 0 0 1 0 14"/>',
+        'minge'   => '<circle cx="12" cy="12" r="9"/><path d="m12 8 3.8 2.8-1.5 4.4H9.7l-1.5-4.4zM12 8V3M15.8 10.8l4.8-1.6M14.3 15.2l3 4.1M9.7 15.2l-3 4.1M8.2 10.8 3.4 9.2"/>',
     ];
 
     if (isset($pline[$nume])) {

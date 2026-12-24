@@ -1,18 +1,8 @@
 <?php
 $pagina = 'proiecte';
-$paginaUtilizator = true;                         // an ordinary account sees its own version
-require_once __DIR__ . '/includes/poarta.php';    // login first on a private site; sets $siteUtilizator
-if ($siteUtilizator) {
-    require __DIR__ . '/includes/antet.php';
-    require __DIR__ . '/includes/site-utilizator/proiecte.php';
-    require __DIR__ . '/includes/subsol.php';
-    exit;
-}
 $temaCyber = true;
-$scripturi = ['js/proiecte.js'];
+$scripturi = ['/js/proiecte.js'];
 require __DIR__ . '/includes/antet.php';
-
-$proiecte = require __DIR__ . '/includes/proiecte-date.php';
 
 // The two sections of the page: type of project => section title
 $sectiuni = [
@@ -31,14 +21,14 @@ $din = fn(string $tip) => array_filter($proiecte, fn($p) => $p['tip'] === $tip);
                 <span class="buton rosu"></span>
                 <span class="buton galben"></span>
                 <span class="buton verde"></span>
-                <span class="terminal-titlu">seba@pai: ~/proiecte</span>
+                <span class="terminal-titlu">seba@portfolio: ~/<?= e($t['folder_proiecte']) ?></span>
             </div>
             <div class="terminal-corp">
                 <p><span class="prompt">$</span> whoami</p>
                 <h1><?= e($t['whoami']) ?></h1>
-                <p><span class="prompt">$</span> ls ./individuale</p>
+                <p><span class="prompt">$</span> ls ./<?= e($t['folder_solo']) ?></p>
                 <p><?php foreach ($din('solo') as $p): ?><?= e($p['slug']) ?>/  <?php endforeach; ?></p>
-                <p><span class="prompt">$</span> ls ./echipa</p>
+                <p><span class="prompt">$</span> ls ./<?= e($t['folder_echipa']) ?></p>
                 <p class="echipa-text"><?php foreach ($din('echipa') as $p): ?><?= e($p['slug']) ?>/  <?php endforeach; ?></p>
                 <p><span class="prompt">$</span> <span class="cursor">_</span></p>
             </div>
@@ -65,7 +55,7 @@ $din = fn(string $tip) => array_filter($proiecte, fn($p) => $p['tip'] === $tip);
                                 <li><?= e($tehnologie) ?></li>
                             <?php endforeach; ?>
                         </ul>
-                        <a class="link detalii" href="proiect.php?id=<?= (int) $p['id'] ?>"><?= e($t['detalii']) ?></a>
+                        <a class="link detalii" href="<?= e(adresaProiect($p)) ?>"><?= e($t['detalii']) ?></a>
                     </article>
                 <?php endforeach; ?>
             </section>

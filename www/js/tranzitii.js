@@ -70,6 +70,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { threshold: 0.15 });                     // 15% of the card must be visible
 
         carduri.forEach((card, i) => {
+            // Already on the screen when the page opens: show it at once
+            if (card.getBoundingClientRect().top < window.innerHeight) return;
             card.classList.add('apare');             // hidden only when JS runs: without JS, cards stay visible
             card.style.transitionDelay = (i % 4) * 80 + 'ms';   // small cascade
             observator.observe(card);

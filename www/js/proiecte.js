@@ -40,7 +40,7 @@ function deschide(card) {
         incarcaGithub(repo);
     }
 
-    // Link to the project's own page (proiect.php?id=...)
+    // Link to the project's own page (/proiecte/...)
     const detalii = card.querySelector('a.detalii');
     if (detalii) {
         const link = element('a', T.pagina, 'link');

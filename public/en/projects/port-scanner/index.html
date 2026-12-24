@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimpleScanner – David Sebastian Pilat</title>
+    <meta name="description" content="A TCP port scanner: it resolves DNS, scans ports 1–1024 in parallel threads and identifies services. Only on systems I am authorised to test.">
+    <link rel="canonical" href="https://seba-pilat.vercel.app/en/projects/port-scanner">
+    <link rel="alternate" hreflang="ro" href="https://seba-pilat.vercel.app/proiecte/port-scanner">
+    <link rel="alternate" hreflang="en" href="https://seba-pilat.vercel.app/en/projects/port-scanner">
+    <!-- The preview card shown when the link is shared (LinkedIn, WhatsApp...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="David Sebastian Pilat">
+    <meta property="og:title" content="SimpleScanner – David Sebastian Pilat">
+    <meta property="og:description" content="A TCP port scanner: it resolves DNS, scans ports 1–1024 in parallel threads and identifies services. Only on systems I am authorised to test.">
+    <meta property="og:url" content="https://seba-pilat.vercel.app/en/projects/port-scanner">
+    <meta property="og:image" content="https://seba-pilat.vercel.app/img/profil-rotund.jpg">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+    <script id="texte-js" type="application/json">{"locale":"en-GB","acces":"\u003E access granted_","nepublicat":"\u003E The code is not published on GitHub.","privat":"🔒 Private repository: the code is available on request.","incarca":"\u003E loading data from GitHub...","deschide":"Open on GitHub ↗","limbaje":"languages","actualizare":"last update","stele":"stars","forkuri":"forks","eroare":"\u003E could not read the data from GitHub","pagina":"Project page →"}</script>
+    <script src="/js/tranzitii.js"></script>
+</head>
+
+<body class="tema-cyber">
+    <header>
+        <nav aria-label="Main menu">
+            <a class="logo" href="/en"><img class="avatar" src="/img/avatar.jpg" alt="" width="40" height="40">Seba<span>.</span></a>
+            <div class="meniu">
+                                    <a href="/en">Home</a>
+                                    <a href="/en/about">About</a>
+                                    <a href="/en/projects" class="activ" aria-current="page">Projects</a>
+                                    <a href="/en/cv">CV</a>
+                                    <a href="/en/contact">Contact</a>
+                
+                <span class="limbi" role="group" aria-label="Site language">
+                                            <a href="/proiecte/port-scanner" hreflang="ro" lang="ro">RO</a>
+                                            <a href="/en/projects/port-scanner" hreflang="en" lang="en" class="activ" aria-current="true">EN</a>
+                                    </span>
+
+                <button class="comuta-tema" type="button" aria-label="Switch theme"><span class="tema-ic-cyber">&gt;_</span><span class="tema-ic-mint">🌿</span></button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <p><a class="link" href="/en/projects">cd ../projects</a></p>
+
+        <article class="card proiect-detaliu solo">
+            <div class="proiect-cap">
+                <span class="icon">🔍</span>
+                <span class="eticheta">solo · cyber</span>
+            </div>
+
+            <h1>SimpleScanner</h1>
+            <p class="proiect-scurt">A TCP port scanner: it resolves DNS, scans ports 1–1024 in parallel threads and identifies services. Only on systems I am authorised to test.</p>
+
+            
+            <h2>// What it does</h2>
+            <ul class="functii">
+                                    <li>Automatic DNS resolution</li>
+                                    <li>Parallel scan of ports 1–1024</li>
+                                    <li>TCP service identification</li>
+                                    <li>Results exported to .txt files</li>
+                            </ul>
+
+            <h2>// Technologies</h2>
+            <ul class="taguri">
+                                    <li>Python</li>
+                                    <li>Socket</li>
+                                    <li>Threading</li>
+                            </ul>
+
+            <h2>// Source code</h2>
+                            <a class="btn-github" href="https://github.com/seba-dvd/PortScanner" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>
+                    </article>
+    </main>
+
+    <footer class="subsol">
+        <div class="subsol-sus">
+            <div class="subsol-nume">
+                <a class="logo" href="/en">Seba<span>.</span></a>
+                <p>Signals, networks and security.</p>
+            </div>
+
+            <nav class="subsol-meniu" aria-label="Footer menu">
+                                    <a href="/en">Home</a>
+                                    <a href="/en/about">About</a>
+                                    <a href="/en/projects">Projects</a>
+                                    <a href="/en/cv">CV</a>
+                                    <a href="/en/contact">Contact</a>
+                            </nav>
+
+            <ul class="social social-mic" aria-label="Find me on"><li><a href="https://github.com/seba-dvd" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="iconita" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></li><li><a href="https://www.linkedin.com/in/david-sebastian-pilat-a620aa376" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="iconita" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li><li><a href="mailto:pilatdvd@gmail.com" aria-label="Email"><svg class="iconita" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li></ul>        </div>
+
+        <div class="subsol-jos">
+            <p>&copy; 2026 David Sebastian Pilat</p>
+            <p>Brașov, Romania</p>
+        </div>
+    </footer>
+</body>
+</html>

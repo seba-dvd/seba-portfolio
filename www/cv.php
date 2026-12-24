@@ -1,15 +1,6 @@
 <?php
 $pagina = 'cv';
-$paginaUtilizator = true;                         // an ordinary account sees its own version
-require_once __DIR__ . '/includes/poarta.php';    // login first on a private site; sets $siteUtilizator
-if ($siteUtilizator) {
-    $scripturi = ['js/cv.js'];
-    require __DIR__ . '/includes/antet.php';
-    require __DIR__ . '/includes/site-utilizator/cv.php';
-    require __DIR__ . '/includes/subsol.php';
-    exit;
-}
-$scripturi = ['js/cv.js'];
+$scripturi = ['/js/cv.js'];
 require __DIR__ . '/includes/antet.php';
 
 $s = $t['cv_sectiuni'];
@@ -24,7 +15,7 @@ $s = $t['cv_sectiuni'];
         <!-- The formal CV: one sheet, printed as-is by css/style.css @media print -->
         <article class="cv">
             <header class="cv-antet">
-                <h1>David Sebastian Pilat</h1>
+                <h1><?= e(NUME) ?></h1>
                 <p class="cv-rol"><?= e($t['cv_rol']) ?></p>
                 <p class="cv-contact">
                     <?= e($t['locatie']) ?><?php foreach (linkuriContact() as $link): ?> ·
@@ -74,7 +65,7 @@ $s = $t['cv_sectiuni'];
                 <h2><?= e($s['proiecte']) ?></h2>
                 <ul>
                     <?php foreach ($t['cv_proiecte'] as $proiect): ?>
-                        <li><strong><?= e($proiect['nume']) ?></strong> <?= e($proiect['text']) ?></li>
+                        <li><strong><?= e($proiect['nume']) ?></strong><?= $proiect['text'][0] === ':' ? '' : ' ' ?><?= e($proiect['text']) ?></li>
                     <?php endforeach; ?>
                 </ul>
             </section>

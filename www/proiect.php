@@ -1,49 +1,17 @@
 <?php
 /**
- * The page of one project: proiect.php?id=4
- *
- * The id comes from the address, so it is untrusted input:
- * filter_input() accepts only a whole number >= 1, anything else
- * (?id=abc, ?id=-1, ?id=<script>) becomes false and the visitor gets a 404.
+ * The page of one project. construieste.php runs it once for each project
+ * and language, with the project's data (includes/proiecte-date.php) in $proiect.
  */
-require_once __DIR__ . '/includes/functii.php';
-require_once __DIR__ . '/includes/limba.php';      // tr() below needs the language
-$paginaUtilizator = true;                          // an ordinary account sees its own projects
-require_once __DIR__ . '/includes/poarta.php';     // a private site needs the login first
-
-if ($siteUtilizator) {
-    // Only the user's own project: someone else's ID is "not found", like a missing one
-    $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-    $proiectUtilizator = is_int($id) ? gasesteProiectUtilizator($id, $idUtilizator) : null;
-    if ($proiectUtilizator === null) {
-        require __DIR__ . '/404.php';
-        exit;
-    }
-    $pagina = 'proiecte';
-    $titlu = $proiectUtilizator['titlu'];
-    require __DIR__ . '/includes/antet.php';
-    require __DIR__ . '/includes/site-utilizator/proiect.php';
-    require __DIR__ . '/includes/subsol.php';
-    exit;
-}
-$proiecte = require __DIR__ . '/includes/proiecte-date.php';
-
-$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-$proiect = is_int($id) ? gasesteProiect($proiecte, $id) : null;
-
-if ($proiect === null) {
-    require __DIR__ . '/404.php';
-    exit;
-}
-
 $pagina = 'proiecte';
 $titlu = tr($proiect['titlu']);
+$descriere = tr($proiect['scurt']);
 $temaCyber = true;
 require __DIR__ . '/includes/antet.php';
 ?>
 
     <main>
-        <p><a class="link" href="proiecte.php"><?= e($t['inapoi_proiecte']) ?></a></p>
+        <p><a class="link" href="<?= e(adresa('proiecte')) ?>"><?= e($t['inapoi_proiecte']) ?></a></p>
 
         <article class="card proiect-detaliu <?= e($proiect['tip']) ?>">
             <div class="proiect-cap">

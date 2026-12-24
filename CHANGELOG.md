@@ -6,6 +6,32 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+The course project is finished (v0.15.0). The site is now a public portfolio.
+
+### Added
+- `construieste.php` builds the site as plain HTML in `public/`, which Vercel publishes as it is (`vercel.json`)
+- A separate address for each language (`/cv` and `/en/cv`) and for each project (`/en/projects/straja`)
+- Titles, descriptions, link previews (Open Graph), `hreflang`, `sitemap.xml` and `robots.txt`
+- The home page says what I am looking for, with buttons to the CV and the contact page
+- `previzualizare.php`: a local preview with the same headers as Vercel
+- `teste/verificare.php`: checks the pages, links, translations and headers, without Apache or a database
+
+### Changed
+- A stricter Content Security Policy: only the site's own scripts and styles, `unsafe-inline` is gone
+- The entry of this site in the project list describes what it is now
+- Home page: my photo next to the greeting and a card with the bachelor's thesis
+- Projects: the thesis comes first, two wide columns, folder names in the page's language
+- Contact: email comes first
+- Phones: a two-row menu instead of three; larger language and theme buttons
+- Icons instead of emoji for the interests, a darker amber for small text, no fade-in for cards already on the screen
+
+### Fixed
+- The printed CV fits on one A4 page again
+
+### Removed
+- The map, the accounts, the admin panel, the users' own sites and the database (all still in `v0.15.0`)
+- The language cookie: the address decides the language
+
 ## [0.15.0] - 2026-12-11
 
 ### Added

@@ -1,7 +1,7 @@
 # Seba. – site personal (PAI)
 
 ## Scop
-Site personal și aplicație web pentru disciplina Programarea Aplicațiilor Internet (PAI), UNITBV 2026–2027: pagini publice RO/EN (Acasă, Despre, Proiecte, CV, Contact), conturi cu autentificare, pagina protejată cu harta locurilor vizitate și panoul de administrare. „Gata” = cerințele din enunț (`docs/Proiect - PAI 2025.pdf`) îndeplinite și prezentarea M10 susținută. După curs: același site publicat gratuit, ca portofoliu pentru angajatori.
+Portofoliul public al lui David, în RO și EN, pentru angajatori: Acasă, Despre, Proiecte, CV, Contact. Pagini statice pe Vercel. A început ca proiect la PAI (UNITBV 2026–2027), prezentat în decembrie 2026; versiunea de curs (conturi, hartă, admin, MariaDB) este la tag-ul `v0.15.0`.
 
 ## Decizii (cu data și cine a decis)
 - 2026-10-21 — PHP 8.2 + MariaDB pe XAMPP, `www/` legat la `htdocs\pai` printr-un junction (David)
@@ -21,45 +21,31 @@ Site personal și aplicație web pentru disciplina Programarea Aplicațiilor Int
 - 2026-12-08 — Limita de autentificare: nume și IP ca HMAC-SHA-256 cu `cheie_limitare` din `config.php` (SHA-256 simplu se putea inversa pentru IPv4); sesiunea legată de ID în `auth.php`; la login se caută doar numele care respectă regula de format (Claude, cerut de David)
 - 2026-12-09 — Limita de conturi noi: cel mult 3 pe lângă administratori (`conturi_noi_max` în `config.php`); când e atinsă, formularul de cont nou dispare (David)
 - 2026-12-10 — Site privat + site propriu pentru fiecare cont: `site_privat` în `config.php` (implicit `false`), profil (descriere, informații, culoare, temă, font, colțuri) și locuri proprii pe hartă; ideea de platformă din 13.11 revine. Pe site-ul de curs, harta unui cont arată și locurile lui Seba (David)
+- 2026-12-24 — După prezentare: harta, conturile și baza de date scoase; site public pe Vercel, ca David să se prezinte angajatorilor (David). Pagini statice generate din PHP în loc de runtime-ul comunitar `vercel-php`, pe care autorii lui nu-l mai recomandă la proiecte noi (Claude)
+- 2026-12-24 — Designul rămâne cel de la prezentare (mint + cyber), doar cu îmbunătățiri mici; direcția „Frequency chart” a fost respinsă (David)
 - Permanent — commit și push doar la „git them”, cu trailer `Co-Authored-By: Claude`; parolele site-ului le alege David (David)
 
 ## Mediu de lucru
-- XAMPP 8.2.12: Apache 2.4.58, PHP 8.2 (`/c/xampp/php/php.exe`), MariaDB 10.4 (`/c/xampp/mysql/bin/mysql.exe -u root`); site-ul la `http://localhost/pai/`.
-- `www/includes/config.php` se face din `config.example.php` și nu intră în git. Conține parolele bazei de date și cheia Google: nu se afișează, se editează doar linia necesară.
-- Teste: cu Apache și MySQL pornite, `bash teste/verificare.sh` (376 de verificări, cu `site_privat` oprit; cu `ADMIN_USER=seba ADMIN_PASS='…'`, câteva în plus pentru administrare) și `php teste/verificare-bd.php`.
-- Raport Word: `cd docs/raport-generator && py -3.12 genereaza.py` (indicatorii `*_GATA` din `continut.py`); validare cu `validate.py` din skill-ul docx și un shim `defusedxml`.
+- Construire: `/c/xampp/php/php.exe construieste.php` (`www/` → `public/`). `public/` intră în git și nu se modifică de mână.
+- Teste: `/c/xampp/php/php.exe teste/verificare.php` (fără Apache sau bază de date).
+- Previzualizare: `/c/xampp/php/php.exe -S localhost:8000 previzualizare.php` (sau `site` din `.claude/launch.json`).
 - GitHub: `gh` CLI, tag-uri `vX.Y.Z`, Conventional Commits; CHANGELOG în engleză, documentația în română; `main` primește schimbări prin PR.
+- Vercel: echipa `seba-dvd` (plan Hobby), conectorul Vercel.
 
 ## Structura repo-ului
-- `www/` — rădăcina web: paginile, `includes/` (cod comun, blocat din browser; `lang/ro.php` și `en.php` au aceleași chei), `api/`, `css/`, `js/`, `img/`
-- `sql/` — `schema.sql`, `date-initiale.sql`, `utilizator.sql`, `admin.sql`, `profiluri.sql`
-- `teste/` — scripturile de verificare
-- `docs/` — enunțul, carta, documentația, `jurnal.md` (jurnalul de dezvoltare pentru curs), `jurnal-sesiuni.md` (sesiunile de lucru cu Claude), `raport-generator/` (sursa raportului Word și capturile)
-- `.claude/` — kitul de agenți: `settings.json`, hook-urile `guard-bash` și `guard-secrets`, agenții `architect`, `security-reviewer`, `test-runner`, skill-ul `livrare`
-
-## Cifre de referință
-- 11.12.2026 (limita de conturi + site-urile utilizatorilor cu toate paginile portofoliului): 376 / 376 în `teste/verificare.sh` și 48 / 48 în `verificare-bd.php` (măsurat). Cu `ADMIN_USER`/`ADMIN_PASS`: 394 / 394 (măsurat 11.12.2026).
-- Lighthouse, simulare de telefon: 100 la accesibilitate, bune practici și SEO pe paginile publice (măsurat la v0.13.0, fără raport salvat în repo).
-- Raportul Word (08.12.2026, cifrele testelor v0.14.0): 12 figuri, 6 tabele, 49 de titluri; validare structurală trecută (792 de paragrafe).
+- `www/` — șabloanele: paginile, `includes/` (`functii.php` cu adresele paginilor, `lang/ro.php` și `en.php` cu aceleași chei, `proiecte-date.php`, `contacte.php`), `css/`, `js/`, `img/`
+- `public/` — site-ul generat, publicat de Vercel; `vercel.json` — anteturile de securitate
+- `teste/verificare.php`, `construieste.php`, `previzualizare.php`
+- `docs/` — documentele versiunii de curs și `jurnal-sesiuni.md`
+- `.claude/` — kitul de agenți
 
 ## Capcane cunoscute
-- `teste/verificare.sh` rulează ca `root` pe baza reală `pai_proiect`: golește `incercari_login` și inserează date de test care rămân dacă scriptul se oprește la jumătate. Locul de test cu ID 999999 a făcut AUTO_INCREMENT să sară (locurile noi au ID 1000001+).
-- `verificare.sh` se oprește dacă `config.php` are setările de site public (`harta_publica` / `inregistrare_deschisa`).
-- Rolul de admin e doar un nume din `config.php` (`'admini' => ['seba']`): pe o instalare nouă cu înregistrarea deschisă, primul care își face contul „seba” devine admin. Sesiunea e legată de ID (`auth.php`, din 08.12), deci un cont recreat cu același nume nu primește sesiunea veche.
-- Modul Google al hărții folosește `mapId: 'DEMO_MAP_ID'` (`www/js/harta.js`).
-- `sql/date-initiale.sql` are doar 2 locuri; locurile reale (Milano, Istanbul, Bologna, Veneția…) sunt doar în baza locală.
-- Bara Google Places cere „Places API (New)” pe cheie (confirmat funcțional 13.11.2026); dacă Google refuză, bara rămâne ascunsă.
-- README-ul spune „depozit privat”, dar repo-ul e public.
-- Unelte: `python` 3.15 n-are lxml / Pillow → `py -3.12` (nici el n-are Pillow: imaginile se compun cu `System.Drawing`). Edge headless nu citește consola → Chrome DevTools MCP. Capturile DevTools pe `despre.php` dau timeout → `msedge --headless=new --screenshot`. Cardurile apar la derulare: adaugă `vizibil` înainte de o captură full-page.
-- În `verificare.sh`, Git Bash îi dă lui `curl.exe` literele non-ASCII în cp1252, nu în UTF-8: trimite-le deja codate (`-d "user=%C5%BE…"`), nu cu `--data-urlencode`.
-- `verificare.sh` creează conturi prin formular, deci are nevoie de un loc liber sub `conturi_noi_max`; altfel se oprește la început. Contul `Profa` (ID 848, apărut 09.12) ocupă un loc.
-- `verificare.sh` se oprește dacă `config.php` are `'site_privat' => true`. Înainte de prezentare, alege valoarea lui `site_privat`: cu `true`, paginile publice cerute de enunț nu se mai văd fără cont.
-- Pe o bază existentă, site-urile utilizatorilor au nevoie de `sql/schema.sql` și `sql/profiluri.sql` rulate ca root.
-- `config.php` trebuie să aibă `cheie_limitare` (64 hex): fără ea, `login.php` se oprește cu 503. Schimbarea cheii uită doar greșelile din ultimele 15 minute.
+- După orice modificare în `www/`: construire, apoi commit și la `public/`; altfel testele pică și Vercel publică versiunea veche.
+- Anul din subsol este cel al construirii: în ianuarie, reconstruiește.
+- `SITE_URL` din `construieste.php` trebuie să fie adresa reală de pe Vercel (canonical, sitemap, previzualizări). `seba-portfolio.vercel.app` este al altcuiva.
+- `www/includes/config.php` (parole vechi, cheia Google) a rămas doar local, ignorat de git; nu se afișează. `http://localhost/pai/` răspunde acum 403.
 - Clasificatorul automat de permisiuni refuză `git reset --hard`.
-- Încărcarea fotografiilor de profil cere extensia GD (pornită pe 10.12.2026 în `C:\xampp\php\php.ini`, linia 931; o instalare XAMPP nouă o are oprită): fără ea, `profil.php` arată „indisponibilă”. Pozele stau în `incarcari/` (în afara `www/`, ignorat de git).
-- În `verificare.sh`, `curl` din Git Bash nu citește `/tmp/…` în `-F "camp=@fisier"`: calea trece prin `cygpath -m`.
-- Înainte de prezentare: `config.php` fără `'harta_publica' => true`, altfel harta nu mai e protejată.
+- Cardurile apar la derulare: adaugă `vizibil` înainte de o captură full-page.
 
 ## Unde am rămas
-M0–M9 sunt încheiate. 11.12.2026: site-ul fiecărui cont (toate paginile portofoliului, fotografie, culori), limita de conturi, locurile reale exportate în `date-initiale.sql`, raportul Word regenerat (12 figuri, 7 tabele, 13 coduri, validare trecută), arhiva de predare `C:\Facultate\Anul IV\PAI\PAI_Pilat_David_Sebastian.zip` (fără `config.php`). `config.php` local: `site_privat` oprit, ca la curs. Ramura `feat/site-personalizat` e în PR #17. **Următorul pas:** merge la PR #17 și tag-ul v0.15.0 pe `main`, o trecere prin browser a paginilor noi, apoi prezentarea #10 (10–17 decembrie). Sesiunile sunt în `docs/jurnal-sesiuni.md`.
+24.12.2026: ramura `feat/portofoliu-public` are site-ul static, testat local. **Următorul pas:** commit, PR, proiectul pe Vercel și verificarea adresei publice.
