@@ -10,7 +10,7 @@ $temaCyber = true;
 require __DIR__ . '/includes/antet.php';
 ?>
 
-    <main>
+    <main id="continut" tabindex="-1">
         <p><a class="link" href="<?= e(adresa('proiecte')) ?>"><?= e($t['inapoi_proiecte']) ?></a></p>
 
         <article class="card proiect-detaliu <?= e($proiect['tip']) ?>">

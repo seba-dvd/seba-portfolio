@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Live Auction App – David Sebastian Pilat</title>
-    <meta name="description" content="A live auction platform with virtual coins, built from microservices. Bids, price and countdown update instantly for everyone watching the auction. A team project run with Agile/Scrum.">
+    <meta name="description" content="A live auction platform with virtual coins, built from microservices. Accounts, wallets and the API gateway are done; live bidding is in progress. A team project run with Agile/Scrum.">
     <link rel="canonical" href="https://seba-pilat.vercel.app/en/projects/live-auction">
     <link rel="alternate" hreflang="ro" href="https://seba-pilat.vercel.app/proiecte/live-auction">
     <link rel="alternate" hreflang="en" href="https://seba-pilat.vercel.app/en/projects/live-auction">
@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="David Sebastian Pilat">
     <meta property="og:title" content="Live Auction App – David Sebastian Pilat">
-    <meta property="og:description" content="A live auction platform with virtual coins, built from microservices. Bids, price and countdown update instantly for everyone watching the auction. A team project run with Agile/Scrum.">
+    <meta property="og:description" content="A live auction platform with virtual coins, built from microservices. Accounts, wallets and the API gateway are done; live bidding is in progress. A team project run with Agile/Scrum.">
     <meta property="og:url" content="https://seba-pilat.vercel.app/en/projects/live-auction">
     <meta property="og:image" content="https://seba-pilat.vercel.app/img/profil-rotund.jpg">
     <meta property="og:locale" content="en_GB">
@@ -24,6 +24,7 @@
 </head>
 
 <body class="tema-cyber">
+    <a class="sari" href="#continut">Skip to content</a>
     <header>
         <nav aria-label="Main menu">
             <a class="logo" href="/en"><img class="avatar" src="/img/avatar.jpg" alt="" width="40" height="40">Seba<span>.</span></a>
@@ -44,7 +45,7 @@
         </nav>
     </header>
 
-    <main>
+    <main id="continut" tabindex="-1">
         <p><a class="link" href="/en/projects">cd ../projects</a></p>
 
         <article class="card proiect-detaliu echipa">
@@ -54,17 +55,16 @@
             </div>
 
             <h1>Live Auction App</h1>
-            <p class="proiect-scurt">A live auction platform with virtual coins, built from microservices. Bids, price and countdown update instantly for everyone watching the auction. A team project run with Agile/Scrum.</p>
+            <p class="proiect-scurt">A live auction platform with virtual coins, built from microservices. Accounts, wallets and the API gateway are done; live bidding is in progress. A team project run with Agile/Scrum.</p>
 
                             <p class="rol"><span>my role:</span> Project Manager; user-service and api-gateway (JWT authentication)</p>
             
             <h2>// What it does</h2>
             <ul class="functii">
                                     <li>JWT accounts and a virtual-coin wallet</li>
-                                    <li>Real-time bidding over WebSocket (STOMP)</li>
-                                    <li>Funds held when you bid, released when you are outbid</li>
-                                    <li>Anti-sniping: a bid in the last 30 seconds extends the auction</li>
+                                    <li>Fund reservations and idempotent settlements, tested under concurrent requests on MySQL</li>
                                     <li>An API gateway and a separate database for each service</li>
+                                    <li>In progress: live bidding over WebSocket (STOMP) and anti-sniping (bids in the last 30 seconds extend the auction)</li>
                             </ul>
 
             <h2>// Technologies</h2>
@@ -78,7 +78,7 @@
                             </ul>
 
             <h2>// Source code</h2>
-                            <p class="nota">🔒 Private repository: the code is available on request.</p>
+                            <a class="btn-github" href="https://github.com/seba-dvd/live-auction-app" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>
                     </article>
     </main>
 

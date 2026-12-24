@@ -7,7 +7,7 @@ $linkuri = linkuriContact();
 usort($linkuri, fn($a, $b) => ($b['cheie'] === 'email') <=> ($a['cheie'] === 'email'));
 ?>
 
-    <main>
+    <main id="continut" tabindex="-1">
         <section class="card contact-intro">
             <h1><?= e($t['titluri']['contact']) ?></h1>
             <p><?= e($t['contact_text']) ?></p>

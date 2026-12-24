@@ -24,16 +24,18 @@ return [
         ],
         'functii' => [
             'ro' => [
-                'Module Sub-GHz (CC1101, 433 MHz), NFC (PN532) și infraroșu, cu ecran TFT și alimentare portabilă',
+                'Module Sub-GHz (CC1101, 433 MHz), NFC (PN532) și infraroșu',
                 'Un strat de abstractizare hardware, ca restul codului să poată fi testat pe PC',
                 'Integrează unelte open-source consacrate (libnfc, rtl_433) în loc să le rescrie',
                 'Audit Wi-Fi prin scanare pasivă (criptare, WPS, PMF) și inspecție Bluetooth LE, doar citire',
+                'În lucru: testele pe hardware (la primul test pe 433 MHz, 4 din 4 transmisii recepționate), ecranul TFT și alimentarea portabilă',
             ],
             'en' => [
-                'Sub-GHz (CC1101, 433 MHz), NFC (PN532) and infrared modules, with a TFT screen and portable power',
+                'Sub-GHz (CC1101, 433 MHz), NFC (PN532) and infrared modules',
                 'A hardware abstraction layer, so the rest of the code can be tested on a PC',
                 'Integrates established open-source tools (libnfc, rtl_433) instead of rewriting them',
                 'Wi-Fi auditing from a passive scan (encryption, WPS, PMF) and read-only Bluetooth LE inspection',
+                'In progress: hardware tests (4 of 4 transmissions received in the first 433 MHz test), the TFT screen and portable power',
             ],
         ],
         'rol' => null,
@@ -195,23 +197,21 @@ return [
         'eticheta' => ['ro' => 'echipă · 5 membri · în lucru', 'en' => 'team · 5 members · in progress'],
         'titlu' => ['ro' => 'Live Auction App', 'en' => 'Live Auction App'],
         'scurt' => [
-            'ro' => 'Platformă de licitații live cu monede virtuale, construită din microservicii. Ofertele, prețul și cronometrul se actualizează instantaneu pentru toți cei care urmăresc licitația. Proiect în echipă, după Agile/Scrum.',
-            'en' => 'A live auction platform with virtual coins, built from microservices. Bids, price and countdown update instantly for everyone watching the auction. A team project run with Agile/Scrum.',
+            'ro' => 'Platformă de licitații live cu monede virtuale, construită din microservicii. Conturile, portofelul și API gateway-ul sunt gata; licitarea live este în lucru. Proiect în echipă, după Agile/Scrum.',
+            'en' => 'A live auction platform with virtual coins, built from microservices. Accounts, wallets and the API gateway are done; live bidding is in progress. A team project run with Agile/Scrum.',
         ],
         'functii' => [
             'ro' => [
                 'Conturi cu JWT și portofel de monede virtuale',
-                'Licitare în timp real prin WebSocket (STOMP)',
-                'Fonduri rezervate la licitare, eliberate când ești depășit',
-                'Anti-sniping: o ofertă în ultimele 30 de secunde prelungește licitația',
+                'Rezervarea fondurilor și decontări idempotente, testate la cereri concurente pe MySQL',
                 'API gateway și o bază de date separată pentru fiecare serviciu',
+                'În lucru: licitarea live prin WebSocket (STOMP) și anti-sniping (prelungire la ofertele din ultimele 30 de secunde)',
             ],
             'en' => [
                 'JWT accounts and a virtual-coin wallet',
-                'Real-time bidding over WebSocket (STOMP)',
-                'Funds held when you bid, released when you are outbid',
-                'Anti-sniping: a bid in the last 30 seconds extends the auction',
+                'Fund reservations and idempotent settlements, tested under concurrent requests on MySQL',
                 'An API gateway and a separate database for each service',
+                'In progress: live bidding over WebSocket (STOMP) and anti-sniping (bids in the last 30 seconds extend the auction)',
             ],
         ],
         'rol' => [
@@ -220,7 +220,7 @@ return [
         ],
         'tehnologii' => ['Java 21', 'Spring Boot', 'React', 'MySQL', 'WebSocket', 'Docker'],
         'repo' => 'seba-dvd/live-auction-app',
-        'privat' => true,
+        'privat' => false,
     ],
     [
         'slug' => 'ip-tracker',
@@ -252,7 +252,7 @@ return [
         ],
         'tehnologii' => ['JavaScript', 'React', 'React Native', 'Expo', 'Leaflet', 'Vitest'],
         'repo' => 'seba-dvd/IP_Tracker',
-        'privat' => true,
+        'privat' => false,
     ],
     [
         'slug' => 'kubidoit',
@@ -282,7 +282,7 @@ return [
         ],
         'tehnologii' => ['React', 'React Native', 'TypeScript', 'Supabase', 'PostgreSQL'],
         'repo' => 'seba-dvd/KubiDoIt',
-        'privat' => true,
+        'privat' => false,
     ],
     [
         'slug' => 'edudocsync',

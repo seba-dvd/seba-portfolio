@@ -4,7 +4,7 @@ $scripturi = ['/js/acasa.js'];       // the typewriter effect on the greeting
 require __DIR__ . '/includes/antet.php';
 ?>
 
-    <main class="acasa">
+    <main id="continut" tabindex="-1" class="acasa">
         <!-- A short greeting next to my photo, then the ways forward: the CV, the contact page, the story -->
         <section class="salut">
         <div>

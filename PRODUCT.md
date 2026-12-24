@@ -40,8 +40,7 @@ Security for radio and IoT, understood down to the signal: a telecommunications 
 - Host: Vercel, free plan. Published on 2026-12-24 at `https://seba-pilat.vercel.app`.
 - The two themes stay: mint for personal pages, cyber for projects. David decided on 2026-12-24: keep the design from the course presentation, small improvements only.
 
-**Undecided**
-- Whether the Live Auction, IP Tracker and KubiDoIt projects may link to their code: the repositories are public, but the site calls them private.
+- Every project with a public repository links to it; only the thesis tool and NutriTrack are private.
 
 ## Brand Commitments
 
@@ -53,7 +52,7 @@ Confirmed as fixed:
 ## Evidence on Hand
 
 - Texts in both languages: `www/includes/lang/ro.php`, `www/includes/lang/en.php`.
-- 10 projects with features, technologies, role and status: `www/includes/proiecte-date.php`. The thesis tool is **in progress** (phase 1: CC1101, PN532 and infrared modules); never present it as finished.
+- 10 projects with features, technologies, role and status: `www/includes/proiecte-date.php`. The thesis tool is **in progress** (modules written, hardware tests under way); never present it as finished.
 - Work: internship at Dräxlmaier, summer 2026. Transilvania CodeStorm @ MI hackathon, 2nd edition.
 - Photos: `www/img/profil.jpeg` (full size), `www/img/profil-rotund.jpg`, `www/img/avatar.jpg`.
 - Contact links: `www/includes/contacte.php`.

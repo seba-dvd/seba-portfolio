@@ -23,6 +23,7 @@ return [
     'meniu_eticheta' => 'Main menu',
     'limba_eticheta' => 'Site language',
     'schimba_tema'   => 'Switch theme',
+    'sari' => 'Skip to content',
     'titlu_site'     => 'cybersecurity, networks and IoT',
     'descriere_site' => 'David Sebastian Pilat, a final-year Telecommunications student in Brașov, Romania, looking for an internship or a junior role in cybersecurity.',
     // For search engines and link previews (pages not listed here use descriere_site)

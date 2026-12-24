@@ -6,7 +6,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-The course project is finished (v0.15.0). The site is now a public portfolio.
+## [1.0.0] - 2026-12-24
+
+The course project is finished (v0.15.0). The site is now a public portfolio: https://seba-pilat.vercel.app
 
 ### Added
 - `construieste.php` builds the site as plain HTML in `public/`, which Vercel publishes as it is (`vercel.json`)
@@ -15,9 +17,13 @@ The course project is finished (v0.15.0). The site is now a public portfolio.
 - The home page says what I am looking for, with buttons to the CV and the contact page
 - `previzualizare.php`: a local preview with the same headers as Vercel
 - `teste/verificare.php`: checks the pages, links, translations and headers, without Apache or a database
+- GitHub Actions runs these checks on every pull request
+- A "Skip to content" link for keyboard users on every page
 
 ### Changed
-- The bachelor's thesis page says what the device can do, Wi-Fi and Bluetooth LE auditing included
+- The bachelor's thesis page says what the device can do, Wi-Fi and Bluetooth LE auditing included, and what is still in progress
+- Live Auction App, IP Tracker and KubiDoIt link to their public code
+- The Live Auction App page separates what works from what is in progress
 - A new CV in both languages: projects first, each with my role and results
 - The Straja texts describe only what is finished, and link to its public code
 - A stricter Content Security Policy: only the site's own scripts and styles, `unsafe-inline` is gone
