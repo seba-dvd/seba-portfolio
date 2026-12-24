@@ -17,6 +17,8 @@ The course project is finished (v0.15.0). The site is now a public portfolio.
 - `teste/verificare.php`: checks the pages, links, translations and headers, without Apache or a database
 
 ### Changed
+- A new CV in both languages: projects first, each with my role and results
+- The Straja texts describe only what is finished, and link to its public code
 - A stricter Content Security Policy: only the site's own scripts and styles, `unsafe-inline` is gone
 - The entry of this site in the project list describes what it is now
 - Home page: my photo next to the greeting and a card with the bachelor's thesis

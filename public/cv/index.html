@@ -54,7 +54,7 @@
         <article class="cv">
             <header class="cv-antet">
                 <h1>David Sebastian Pilat</h1>
-                <p class="cv-rol">Student în anul IV, Telecomunicații · Securitate cibernetică</p>
+                <p class="cv-rol">Junior în securitate cibernetică: SOC · pentesting · securitate radio și IoT</p>
                 <p class="cv-contact">
                     Brașov, România ·
                     <a href="https://github.com/seba-dvd">github.com/seba-dvd</a> ·
@@ -64,29 +64,79 @@
 
             <section class="cv-sectiune">
                 <h2>Profil</h2>
-                <p>Student în ultimul an la Telecomunicații, cu interes pentru securitatea rețelelor, a protocoalelor radio și a dispozitivelor IoT. Lucrez la o platformă portabilă de pentesting pe Raspberry Pi și caut un stagiu sau un post de junior ca pentester sau security engineer într-un SOC, ideal într-o echipă internațională.</p>
+                <p>Student în ultimul an la Telecomunicații; lucrez la securitate de la semnalul radio până la aplicație. Construiesc, ca lucrare de licență, o platformă pe Raspberry Pi pentru auditul protocoalelor radio și IoT și, separat, un mini-SOC propriu în Java. Project manager și dezvoltator backend în două echipe universitare. Caut un stagiu sau un post de junior într-un SOC sau în pentesting.</p>
+            </section>
+
+            <section class="cv-sectiune">
+                <h2>Proiecte</h2>
+                                    <div class="cv-intrare">
+                        <div class="cv-rand">
+                            <h3><a href="/proiecte/rpi-pentest">Multi-Tool Pentesting Platform</a></h3>
+                            <span class="cv-perioada">Lucrare de licență, în lucru</span>
+                        </div>
+                        <p class="cv-sub">Python, Raspberry Pi 4, Kali Linux</p>
+                        <ul>
+                                                            <li>Am scris module de audit pentru Sub-GHz (CC1101), NFC (PN532), infraroșu, Wi-Fi și Bluetooth LE, peste un strat comun de abstractizare hardware, deci codul se poate testa pe PC, fără hardware.</li>
+                                                            <li>La primul test hardware pe 433 MHz, 4 din 4 transmisii au fost recepționate corect; urmează testele hardware ale celorlalte module.</li>
+                                                            <li>Gândită pentru testare autorizată: implicit doar recepție, iar identificatorii dispozitivelor sunt pseudonimizați în rapoarte.</li>
+                                                    </ul>
+                    </div>
+                                    <div class="cv-intrare">
+                        <div class="cv-rand">
+                            <h3><a href="/proiecte/straja">Straja, un mini-SOC propriu</a></h3>
+                            <span class="cv-perioada">Individual, în lucru</span>
+                        </div>
+                        <p class="cv-sub">Java 21, Spring Boot, Keycloak, Redis, Docker</p>
+                        <ul>
+                                                            <li>Am construit serviciile de monitorizare și de incidente: verificări TCP, HTTP și TLS, deduplicarea incidentelor și jurnal de audit.</li>
+                                                            <li>Am securizat API gateway-ul cu validare JWT, verificarea rolurilor și limitarea cererilor.</li>
+                                                            <li>Într-un test local complet, o întrerupere a deschis un incident în 38 de secunde.</li>
+                                                    </ul>
+                    </div>
+                                    <div class="cv-intrare">
+                        <div class="cv-rand">
+                            <h3><a href="/proiecte/live-auction">Live Auction App</a></h3>
+                            <span class="cv-perioada">Project manager și dezvoltator backend, echipă de 5, în lucru</span>
+                        </div>
+                        <p class="cv-sub">Spring Boot, MySQL, Docker</p>
+                        <ul>
+                                                            <li>Am construit user-service și API gateway: înregistrare, autentificare JWT, portofele și rezervarea fondurilor.</li>
+                                                            <li>Am făcut decontările idempotente și am testat soldul portofelului la cereri concurente pe MySQL.</li>
+                                                    </ul>
+                    </div>
+                                    <div class="cv-intrare">
+                        <div class="cv-rand">
+                            <h3><a href="/proiecte/kubidoit">KubiDoIt</a></h3>
+                            <span class="cv-perioada">Project manager și dezvoltator backend, echipă de 4</span>
+                        </div>
+                        <p class="cv-sub">Supabase, PostgreSQL, TypeScript</p>
+                        <ul>
+                                                            <li>Am proiectat baza de date cu Row Level Security și am scris teste SQL pentru regulile de acces.</li>
+                                                            <li>În testele echipei, modificările s-au sincronizat între web și mobil în 3–5 secunde.</li>
+                                                    </ul>
+                    </div>
+                                <p><strong>În plus:</strong> rețeaua unei bănci în Cisco Packet Tracer, cu 19 VLAN-uri și adresare VLSM (proiect de curs, în lucru); EduDocSync, aplicație de procesare a documentelor, realizată la hackathonul Transilvania CodeStorm, 2026; un scanner de porturi TCP în Python, cu thread-uri.</p>
             </section>
 
             <section class="cv-sectiune">
                 <h2>Experiență</h2>
                                     <div class="cv-intrare">
                         <div class="cv-rand">
-                            <h3>Stagiu de practică – Dräxlmaier, Codlea</h3>
+                            <h3>Stagiu de practică, Electrics &amp; Applied Engineering</h3>
                             <span class="cv-perioada">Vara 2026</span>
                         </div>
-                        <p class="cv-sub">Departamentul Electrics &amp; Applied Engineering</p>
+                        <p class="cv-sub">Dräxlmaier, Codlea</p>
                                                     <ul>
-                                                                    <li>Programare PLC și automatizări (CODESYS, Ladder, Structured Text)</li>
-                                                                    <li>Citirea și realizarea schemelor electrice</li>
-                                                                    <li>Testarea echipamentelor</li>
+                                                                    <li>Am programat PLC-uri în CODESYS, în Ladder și Structured Text.</li>
+                                                                    <li>Am citit și realizat scheme electrice și am testat echipamente.</li>
                                                             </ul>
                                             </div>
                                     <div class="cv-intrare">
                         <div class="cv-rand">
-                            <h3>Barista; vânzător la un magazin de cartier</h3>
+                            <h3>Barista și vânzător la un magazin de cartier</h3>
                             <span class="cv-perioada">2023 – prezent</span>
                         </div>
-                        <p class="cv-sub">Lucru cu clienții, comunicare, lucru în echipă</p>
+                        <p class="cv-sub">Lucru cu clienții, în paralel cu facultatea</p>
                                             </div>
                             </section>
 
@@ -109,37 +159,21 @@
                             </section>
 
             <section class="cv-sectiune">
-                <h2>Proiecte</h2>
-                <ul>
-                                            <li><strong>Multi-Tool Pentesting Platform</strong> (lucrare de licență, 2026–2027): dispozitiv portabil pe Raspberry Pi pentru securitatea protocoalelor radio și IoT.</li>
-                                            <li><strong>Straja</strong>: platformă proprie de monitorizare și securitate a rețelei (Java, Spring Boot, Docker).</li>
-                                            <li><strong>Live Auction App</strong> (echipă de 5, Agile/Scrum, în lucru): platformă de licitații live din microservicii (Spring Boot, React, MySQL, WebSocket, Docker); rol: Project Manager, user-service și api-gateway (JWT).</li>
-                                            <li><strong>KubiDoIt</strong> (echipă de 4): aplicație to-do web și mobil; rol: dezvoltator backend (Supabase, securitate).</li>
-                                            <li><strong>IP Tracker</strong> (echipă de 3): informații despre un IP sau un domeniu, pe web (React) și mobil (React Native); rol: istoricul, cardurile, design responsive, documentația.</li>
-                                            <li><strong>EduDocSync</strong> (hackathonul Transilvania CodeStorm @ MI, ediția a 2-a, echipă de 4): procesarea documentelor academice; rol: agentul AI cu Ollama, backend și Docker.</li>
-                                            <li><strong>SimpleScanner</strong>: scanner de porturi TCP în Python, cu thread-uri.</li>
-                                    </ul>
-            </section>
-
-            <section class="cv-sectiune">
                 <h2>Competențe</h2>
                 <dl class="cv-competente">
-                                            <dt>Programare</dt>
-                        <dd>C, C++, Java, PHP, JavaScript, React, React Native, HTML/CSS, Python (bază)</dd>
-                                            <dt>Rețelistică</dt>
-                        <dd>TCP/IP, subnetare, rutare, Wireshark, Cisco Packet Tracer, Wi-Fi (802.11), DNS, FTP, Profinet</dd>
                                             <dt>Securitate</dt>
-                        <dd>Kali Linux, Nmap, TryHackMe, HackTheBox, protocoale radio și IoT (Sub-1 GHz, NFC, RFID)</dd>
+                        <dd>Kali Linux, Nmap, Wireshark; practică pe TryHackMe și HackTheBox</dd>
+                                            <dt>Radio și IoT</dt>
+                        <dd>Sub-GHz, NFC/RFID, infraroșu, Bluetooth LE, Raspberry Pi, SPI, I²C</dd>
+                                            <dt>Rețelistică</dt>
+                        <dd>TCP/IP, subnetare, VLAN-uri, rutare, DNS, Wi-Fi (802.11), Profinet, Cisco Packet Tracer</dd>
+                                            <dt>Programare</dt>
+                        <dd>Java, Python, C, C++, PHP, JavaScript, TypeScript, SQL</dd>
                                             <dt>Instrumente</dt>
-                        <dd>Linux, Git/GitHub, VS Code, Docker/WSL, MATLAB, Raspberry Pi, CODESYS / PLC</dd>
+                        <dd>Linux, Docker, Git, GitHub Actions, Spring Boot, React, MySQL, PostgreSQL, MATLAB, CODESYS</dd>
                                             <dt>Limbi</dt>
                         <dd>Română (nativ), Engleză (B2)</dd>
                                     </dl>
-            </section>
-
-            <section class="cv-sectiune">
-                <h2>Interese</h2>
-                <p>Călătorii și culturi noi, securitate în practică (TryHackMe, HackTheBox), radio și IoT, minifotbal.</p>
             </section>
         </article>
     </main>
