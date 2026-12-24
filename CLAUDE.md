@@ -30,7 +30,7 @@ Portofoliul public al lui David, în RO și EN, pentru angajatori: Acasă, Despr
 - Teste: `/c/xampp/php/php.exe teste/verificare.php` (fără Apache sau bază de date).
 - Previzualizare: `/c/xampp/php/php.exe -S localhost:8000 previzualizare.php` (sau `site` din `.claude/launch.json`).
 - GitHub: `gh` CLI, tag-uri `vX.Y.Z`, Conventional Commits; CHANGELOG în engleză, documentația în română; `main` primește schimbări prin PR.
-- Vercel: echipa `seba-dvd` (plan Hobby), conectorul Vercel.
+- Vercel: proiectul `seba-pilat`, echipa `seba-dvd` (plan Hobby), legat de `main`. Conectorul Vercel nu poate crea proiecte (403).
 
 ## Structura repo-ului
 - `www/` — șabloanele: paginile, `includes/` (`functii.php` cu adresele paginilor, `lang/ro.php` și `en.php` cu aceleași chei, `proiecte-date.php`, `contacte.php`), `css/`, `js/`, `img/`
@@ -48,4 +48,4 @@ Portofoliul public al lui David, în RO și EN, pentru angajatori: Acasă, Despr
 - Cardurile apar la derulare: adaugă `vizibil` înainte de o captură full-page.
 
 ## Unde am rămas
-24.12.2026: ramura `feat/portofoliu-public` are site-ul static, testat local. **Următorul pas:** commit, PR, proiectul pe Vercel și verificarea adresei publice.
+24.12.2026: site-ul este public la https://seba-pilat.vercel.app (PR #18; toate fișierele verificate online). **De decis (David):** dacă Live Auction, IP Tracker și KubiDoIt primesc linkuri către repo-urile lor.
