@@ -1,0 +1,1418 @@
+/* ===== Theme 1: personal (default): calm mint, a faint grid, white cards ===== */
+:root {
+    --fundal: #f4f8f6;          /* page background: almost white, a hint of mint */
+    --card: #ffffff;
+    --text: #1f2a27;
+    --text-slab: #5f6f6a;       /* secondary text: grey-green */
+    --accent: #0f766e;          /* main colour: teal, used only for small accents */
+    --accent-2: #f59e0b;        /* fun colour: amber */
+    --accent-2-text: #a84a06;   /* the same amber, dark enough to read as text on white */
+    --linie: rgba(31, 42, 39, 0.06);         /* the grid lines on the background */
+    --bordura: rgba(31, 42, 39, 0.09);       /* thin card borders */
+    --stralucire: rgba(15, 118, 110, 0.09);  /* soft glow behind the grid */
+    --titlu: var(--text);       /* headings inside cards */
+    --chip: #edf3f1;            /* background of tags and icon circles */
+    --font: Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    --raza: 16px;               /* corner rounding */
+    --umbra: 0 1px 2px rgba(16, 24, 22, 0.04), 0 8px 24px rgba(16, 24, 22, 0.06);
+}
+
+/* ===== Theme 2: cyber (on <body class="tema-cyber"> or on a single card) ===== */
+.tema-cyber {
+    --fundal: #0d1117;
+    --card: #161b22;
+    --text: #c9d1d9;
+    --text-slab: #8b949e;
+    --accent: #39ff14;          /* neon green */
+    --accent-2: #00e5ff;        /* cyan */
+    --accent-2-text: var(--accent-2);
+    --linie: rgba(57, 255, 20, 0.05);        /* a faint green grid, like a terminal screen */
+    --bordura: transparent;     /* the outline comes from --umbra */
+    --stralucire: rgba(0, 229, 255, 0.06);
+    --titlu: var(--accent);
+    --chip: #21262d;
+    --font: Consolas, "Courier New", monospace;
+    --raza: 4px;                /* sharper corners */
+    --umbra: 0 0 0 1px #30363d; /* thin outline instead of a shadow */
+}
+
+/* ===== Base ===== */
+body {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font);
+    background-color: var(--fundal);
+    /* Graph paper: a soft glow, then thin horizontal and vertical lines every 32px */
+    background-image:
+        radial-gradient(ellipse 80% 60% at 75% 0%, var(--stralucire), transparent 70%),
+        linear-gradient(var(--linie) 1px, transparent 1px),
+        linear-gradient(90deg, var(--linie) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px;
+    background-attachment: fixed;
+    /* A column: menu, content, footer. On short pages the footer still sits at the bottom */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Keyboard focus: a clear outline in the site's colour on every link, button and field.
+   :focus-visible shows it for the keyboard only, not after a mouse click */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Text only for screen readers (e.g. the full greeting while it is being typed) */
+.vizual-ascuns {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Inline SVG icons (includes/iconite.php) */
+.iconita {
+    width: 1.25em;
+    height: 1.25em;
+    display: block;
+}
+
+/* ===== Menu: logo on the left, links on the right, straight on the grid ===== */
+/* body > header: only the site's top bar, not other <header> elements (like the CV's) */
+body > header nav {
+    display: flex;
+    justify-content: space-between;   /* logo left, links right */
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 22px 24px;
+}
+
+.logo {
+    font-size: 1.4em;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--accent-2);           /* the coloured dot */
+}
+
+/* Small round photo next to the name */
+.avatar {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    vertical-align: middle;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--card);
+    box-shadow: var(--umbra);
+    transition: transform 0.3s;
+}
+
+.logo:hover .avatar {
+    transform: rotate(-8deg) scale(1.06);
+}
+
+.meniu {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.meniu a {
+    color: var(--text-slab);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.meniu a:hover {
+    color: var(--text);
+}
+
+.meniu a.activ {
+    color: var(--text);
+    border-bottom-color: var(--accent);   /* underline the current page */
+}
+
+/* Language switch: RO | EN */
+.limbi {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--bordura);
+    border-radius: 999px;
+    background: var(--card);
+}
+
+.meniu .limbi a {
+    display: grid;
+    place-items: center;
+    min-width: 40px;                      /* easy to hit with a finger */
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    font-size: 0.9em;
+}
+
+.meniu .limbi a.activ {
+    background: var(--accent);
+    color: var(--card);
+}
+
+/* ===== Main content ===== */
+main {
+    flex: 1 0 auto;                       /* takes the free height, pushing the footer down */
+    width: min(1000px, 100% - 40px);      /* 40px = the side padding */
+    margin: 0 auto;
+    padding: 24px 20px 56px;
+}
+
+/* ===== Buttons (home page, CV) ===== */
+.butoane {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;                      /* buttons wrap on small screens */
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 999px;                 /* pill shape */
+    background: var(--accent);
+    color: var(--card);
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* The second choice next to a filled button: only an outline */
+.btn-contur {
+    background: transparent;
+    color: var(--accent);
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.acasa .butoane {
+    margin-top: 12px;
+}
+
+/* ===== Home page: the greeting next to the photo, then the current work ===== */
+main.acasa {
+    width: min(1040px, 100%);             /* border-box: 1000px + the side padding */
+    min-height: calc(100vh - 240px);      /* the greeting fills the first screen; the footer is below */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 32px;
+    padding-bottom: 64px;
+    box-sizing: border-box;
+}
+
+.salut {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 64px;
+    align-items: center;
+}
+
+.salut-poza {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    border: 6px solid var(--card);
+    box-shadow: var(--umbra);
+    box-sizing: border-box;
+}
+
+/* The thesis card under the greeting: text on the left, tags on the right */
+a.acum-acasa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 32px;
+    align-items: center;
+    margin-top: 48px;
+}
+
+.acum-acasa h2 { margin: 6px 0; }
+.acasa .acum-acasa p { margin: 0; font-size: 1em; }
+.acasa .acum-acasa .acum-eticheta { font-size: 0.85em; color: var(--accent-2-text); }
+
+.scris {
+    font-size: clamp(2.2rem, 7vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0 0 28px;
+}
+
+/* The typing cursor: a thin blinking bar (animation "clipeste", see the projects page) */
+.scris .cursor {
+    display: inline-block;
+    width: 4px;
+    height: 0.85em;
+    margin-left: 8px;
+    vertical-align: -0.06em;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+.acasa p {
+    font-size: 1.15em;
+    line-height: 1.75;
+    color: var(--text-slab);
+    margin: 0 0 16px;
+}
+
+.acasa p strong {
+    color: var(--text);
+}
+
+.link-parcurs {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 1.15em;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.link-parcurs span {
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.link-parcurs:hover {
+    color: var(--accent);
+}
+
+.link-parcurs:hover span {
+    transform: translateX(6px);           /* the arrow nudges forward */
+}
+
+/* Social icons (home page and footer) */
+.social {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: flex;
+    gap: 18px;
+}
+
+.social a {
+    display: block;
+    color: var(--text-slab);
+    transition: color 0.2s, transform 0.2s;
+}
+
+.social a:hover,
+.social a:focus-visible {
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.social .iconita {
+    width: 28px;
+    height: 28px;
+}
+
+.social-mic {
+    gap: 14px;
+}
+
+.social-mic .iconita {
+    width: 20px;
+    height: 20px;
+}
+
+/* ===== Cards ===== */
+.card {
+    background: var(--card);
+    color: var(--text);
+    font-family: var(--font);
+    border: 1px solid var(--bordura);
+    border-radius: var(--raza);
+    padding: 24px 26px;
+    box-shadow: var(--umbra);
+    transition: transform 0.25s ease, background-color 0.4s ease, color 0.4s ease;
+}
+
+/* A gentle lift on hover, only for the cards that open something */
+a.card:hover,
+.proiect:hover {
+    transform: translateY(-3px);
+}
+
+.card h2 {
+    margin-top: 0;
+    color: var(--titlu);
+    font-size: 1.25em;
+}
+
+.card p {
+    line-height: 1.65;
+}
+
+.link {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Skills as small grey tags */
+.taguri {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.taguri li {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--chip);
+    color: var(--text-slab);
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* The cyber theme keeps its outlined neon pills */
+.tema-cyber .taguri li {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-size: 0.9em;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* ===== Footer: name, menu, icons; then the copyright line ===== */
+.subsol {
+    background: var(--card);
+    border-top: 1px solid var(--bordura);
+    color: var(--text-slab);
+    font-size: 0.95em;
+}
+
+.subsol-sus {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 36px 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.subsol .logo {
+    font-size: 1.6em;
+}
+
+.subsol-nume p {
+    margin: 8px 0 0;
+}
+
+.subsol-meniu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+    padding-top: 8px;
+}
+
+.subsol-meniu a {
+    color: var(--text-slab);
+    text-decoration: none;
+}
+
+.subsol-meniu a:hover {
+    color: var(--text);
+}
+
+.subsol .social {
+    justify-self: end;
+    margin: 0;
+    padding-top: 8px;
+}
+
+.subsol-jos {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 16px 0 28px;
+    border-top: 1px solid var(--bordura);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    font-size: 0.9em;
+}
+
+.subsol-jos p {
+    margin: 0;
+}
+
+/* ===== Projects page: fake terminal ===== */
+.terminal {
+    background: #010409;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    margin: 24px 0 40px;
+    overflow: hidden;
+}
+
+.terminal-bara {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #161b22;
+}
+
+.buton {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.buton.rosu   { background: #ff5f56; }
+.buton.galben { background: #ffbd2e; }
+.buton.verde  { background: #27c93f; }
+
+.terminal-titlu {
+    margin-left: 12px;
+    color: var(--text-slab);
+    font-size: 0.9em;
+}
+
+.terminal-corp {
+    padding: 16px 20px;
+}
+
+.terminal-corp p,
+.terminal-corp h1 {
+    margin: 6px 0;
+}
+
+/* The page title is the output of "whoami" */
+.terminal-corp h1 {
+    font-size: 1.4em;
+    color: var(--accent);
+}
+
+.prompt {
+    color: var(--accent);
+}
+
+/* The blinking cursor */
+.cursor {
+    animation: clipeste 1s steps(1) infinite;
+}
+
+@keyframes clipeste {
+    50% { opacity: 0; }
+}
+
+/* ===== Projects page: card grid ===== */
+.titlu-sectiune {
+    color: var(--accent-2);
+}
+
+.grid-proiecte {
+    display: grid;
+    /* Two wide columns: an even number of projects leaves no gap */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.proiect img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: var(--raza);
+}
+
+.proiect h3 {
+    margin: 14px 0 0;
+    color: var(--accent);
+}
+
+.proiect:hover {
+    box-shadow: 0 0 12px var(--accent);   /* neon glow */
+}
+
+.realizari li {
+    margin: 8px 0;
+}
+
+/* ===== Individual vs. team projects ===== */
+.proiect {
+    display: flex;
+    flex-direction: column;            /* lets the github link sit at the bottom */
+}
+
+.proiect .link {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.proiect-cap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.icon {
+    font-size: 1.8em;
+}
+
+.eticheta {
+    font-size: 0.8em;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* Individual: green, a solid bar on the left */
+.solo {
+    border-left: 4px solid var(--accent);
+}
+
+.solo .eticheta {
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+/* Team: cyan, a dashed outline, and cyan headings, tags and links */
+.echipa {
+    border: 1px dashed var(--accent-2);
+}
+
+.echipa .eticheta {
+    background: var(--accent-2);
+    color: var(--fundal);
+    font-weight: 700;
+}
+
+.echipa h3,
+.echipa .link,
+.echipa-text {
+    color: var(--accent-2);
+}
+
+.echipa .taguri li {
+    border-color: var(--accent-2);
+    color: var(--accent-2);
+}
+
+.echipa:hover {
+    box-shadow: 0 0 12px var(--accent-2);
+}
+
+.rol {
+    font-size: 0.9em;
+    border-top: 1px solid #30363d;
+    padding-top: 10px;
+}
+
+.rol span {
+    color: var(--accent-2);
+}
+
+/* ===== Project detail page (proiect.php, one per project) ===== */
+.proiect-detaliu {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.proiect-detaliu h1 {
+    color: var(--accent);
+    margin: 12px 0;
+}
+
+.proiect-detaliu h2 {
+    color: var(--accent-2);
+    font-size: 1.1em;
+    margin: 24px 0 10px;
+}
+
+.proiect-scurt {
+    font-size: 1.05em;
+    line-height: 1.7;
+}
+
+.functii li {
+    margin: 6px 0;
+}
+
+.echipa.proiect-detaliu h1 {
+    color: var(--accent-2);
+}
+
+.fereastra-detalii {
+    margin-top: 14px;
+}
+
+/* Cards are clickable */
+.proiect {
+    cursor: pointer;
+}
+
+/* The title button looks like a normal heading */
+.proiect-deschide {
+    all: unset;
+    cursor: pointer;
+}
+
+/* Keyboard focus on the title outlines the whole card */
+.proiect:has(.proiect-deschide:focus-visible) {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 3px;
+}
+
+.proiect-deschide:focus-visible {
+    outline: none;                        /* the card's outline above is enough */
+}
+
+/* ===== Preview window (<dialog>) ===== */
+#fereastra {
+    width: min(560px, 92vw);
+    padding: 0;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font-family: var(--font);
+    box-shadow: 0 0 24px rgba(57, 255, 20, 0.25);
+}
+
+/* The dimmed layer behind the window */
+#fereastra::backdrop {
+    background: rgba(1, 4, 9, 0.75);
+    backdrop-filter: blur(3px);
+}
+
+.inchide {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--text-slab);
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+.inchide:hover {
+    color: var(--accent);
+}
+
+.fereastra-corp {
+    padding: 8px 24px 24px;
+}
+
+.fereastra-corp h2 {
+    color: var(--accent);
+}
+
+.fereastra-corp p {
+    line-height: 1.6;
+}
+
+.nota {
+    color: var(--text-slab);
+}
+
+.github-info {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+    color: var(--accent-2);
+}
+
+.github-info li {
+    margin: 6px 0;
+}
+
+.github-info li::before {
+    content: "> ";
+    color: var(--accent);
+}
+
+.btn-github {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    border-radius: var(--raza);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.btn-github:hover {
+    background: var(--accent);
+    color: var(--fundal);
+}
+
+/* ===== About page: profile, facts, story, timeline ===== */
+.titlu-pagina {
+    text-align: center;
+    font-size: 2.4em;
+    letter-spacing: -0.02em;
+    margin: 16px 0 32px;
+}
+
+.profil {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    max-width: 840px;
+    margin: 0 auto 16px;
+    box-sizing: border-box;
+}
+
+.profil-poza {
+    flex: none;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--card);
+    box-shadow: var(--umbra);
+}
+
+.profil h2 {
+    font-size: 1.6em;
+    margin: 0 0 8px;
+}
+
+.profil p {
+    margin: 0;
+    color: var(--text-slab);
+}
+
+/* Four small tiles: icon, label, value */
+.info-tiles {
+    list-style: none;
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.info-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 18px 12px;
+    text-align: center;
+}
+
+.info-tile .iconita {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+}
+
+.info-eticheta {
+    font-size: 0.72em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-slab);
+}
+
+.info-tile strong {
+    font-size: 0.95em;
+}
+
+.despre-pagina .titlu-sectiune {
+    text-align: center;
+    color: var(--text);
+    font-size: 1.6em;
+    margin: 56px 0 22px;
+}
+
+.despre-intro {
+    display: grid;
+    grid-template-columns: 2fr 1fr;       /* story wide, "now" card narrow */
+    gap: 18px;
+    align-items: start;
+}
+
+/* The "Acum lucrez la" card: amber outline so it stands out */
+.acum {
+    border: 2px solid var(--accent-2);
+}
+
+.despre-intro .acum {
+    position: sticky;                     /* stays in view while the story scrolls */
+    top: 16px;
+}
+
+.acum-eticheta {
+    margin: 0;
+    color: var(--accent-2-text);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85em;
+}
+
+.grid-hobby {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.grid-hobby h3 {
+    margin: 12px 0 8px;
+    color: var(--titlu);
+}
+
+/* An emoji or an icon in a soft round background */
+.icon-cerc {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--chip);
+    font-size: 1.4em;
+}
+
+.icon-cerc .iconita {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+}
+
+/* Timeline: a line with dots, one card per step */
+.timeline-carduri {
+    position: relative;
+    list-style: none;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 0 0 36px;
+}
+
+.timeline-carduri::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: linear-gradient(var(--accent), var(--bordura));
+}
+
+.timeline-carduri li {
+    position: relative;
+    margin-bottom: 16px;
+    padding: 18px 22px;
+}
+
+.timeline-carduri li::before {
+    content: "";
+    position: absolute;
+    left: -34px;                          /* centred on the line */
+    top: 22px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 3px solid var(--accent);
+}
+
+/* The newest step: a full amber dot */
+.timeline-carduri li:first-child::before {
+    background: var(--accent-2);
+    border-color: var(--accent-2);
+}
+
+.timeline-carduri .an {
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.timeline-carduri p {
+    margin: 6px 0 0;
+}
+
+/* "Where to go next": two cards that are links */
+.mai-departe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.card-link {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.card-link h3 {
+    margin-top: 0;
+    color: var(--titlu);
+}
+
+.card-link:hover .link {
+    text-decoration: underline;
+}
+
+.card-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* ===== Contact page ===== */
+.contact-intro h1 {
+    margin-top: 0;
+    color: var(--titlu);
+}
+
+.contact-intro {
+    margin-bottom: 32px;
+}
+
+/* The whole card is the link */
+.contact-card {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.contact-card h2 {
+    margin: 14px 0 6px;
+    color: var(--titlu);
+    font-size: 1.17em;                    /* the size it had as an h3 */
+}
+
+.contact-card p {
+    margin: 0;
+    color: var(--text-slab);
+    overflow-wrap: anywhere;              /* long addresses wrap on phones */
+}
+
+a.contact-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* ===== CV page: a formal sheet ===== */
+.cv-actiuni {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-bottom: 20px;
+}
+
+.cv-actiuni p {
+    margin: 0;
+    color: var(--text-slab);
+    font-size: 0.9em;
+}
+
+.cv-actiuni .btn {
+    border: none;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cv {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 48px 56px;
+    background: #ffffff;                  /* paper stays white in both themes */
+    color: #1f2933;
+    font-family: "Segoe UI", Arial, sans-serif;
+    border-radius: 4px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    line-height: 1.5;
+}
+
+.cv a {
+    color: #0f766e;
+}
+
+.cv-antet {
+    border-bottom: 3px solid #0f766e;
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+}
+
+.cv-antet h1 {
+    margin: 0;
+    font-size: 2.1em;
+    letter-spacing: -0.5px;
+}
+
+.cv-rol {
+    margin: 4px 0 8px;
+    font-size: 1.1em;
+    color: #0f766e;
+    font-weight: 600;
+}
+
+.cv-contact {
+    margin: 0;
+    color: #52606d;
+    font-size: 0.92em;
+}
+
+.cv-sectiune h2 {
+    margin: 22px 0 10px;
+    font-size: 1em;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #0f766e;
+    border-bottom: 1px solid #d9e2ec;
+    padding-bottom: 4px;
+}
+
+.cv-sectiune p,
+.cv-sectiune ul {
+    margin: 0 0 10px;
+}
+
+.cv-intrare {
+    margin-bottom: 12px;
+}
+
+.cv-rand {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+}
+
+.cv-rand h3 {
+    margin: 0;
+    font-size: 1.02em;
+}
+
+.cv-perioada {
+    color: #52606d;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cv-sub {
+    color: #52606d;
+    margin: 2px 0 6px;
+}
+
+.cv-competente {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 18px;
+    margin: 0;
+}
+
+.cv-competente dt {
+    font-weight: 700;
+}
+
+.cv-competente dd {
+    margin: 0;
+}
+
+/* ===== Printing (and "Save as PDF") ===== */
+@page {
+    size: A4;
+    margin: 14mm 16mm;
+}
+
+@media print {
+    /* Only the CV sheet is printed (body > ... keeps the CV's own <header>) */
+    body > header,
+    body > footer,
+    .cv-actiuni,
+    .acces {
+        display: none !important;
+    }
+
+    body {
+        display: block;                   /* no column layout on paper */
+        min-height: 0;
+        background: #ffffff !important;
+    }
+
+    main {
+        width: auto;
+        padding: 0;
+    }
+
+    .cv {
+        max-width: none;
+        padding: 0;
+        box-shadow: none;
+        font-size: 9.7pt;
+        line-height: 1.42;
+    }
+
+    .cv a {
+        color: #1f2933;
+        text-decoration: none;
+    }
+
+    /* Tighter spacing so the CV fits on one A4 page;
+       keep a heading with its content, and an entry in one piece */
+    .cv-sectiune ul,
+    .cv-sectiune p {
+        margin: 0 0 6px;
+    }
+
+    .cv-sectiune h2 {
+        margin: 12px 0 6px;
+        break-after: avoid;
+    }
+
+    .cv-intrare {
+        margin-bottom: 8px;
+    }
+
+    .cv-intrare {
+        break-inside: avoid;
+    }
+}
+
+/* ===== Transitions ===== */
+
+/* 1. Every navigation between pages of this site cross-fades */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.35s;
+}
+
+/* 2a. Entering cyber mode: the dark page wipes in from the left */
+html:active-view-transition-type(intra-cyber)::view-transition-old(root) {
+    animation: none;
+}
+
+html:active-view-transition-type(intra-cyber)::view-transition-new(root) {
+    animation: sterge-intra 0.7s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+@keyframes sterge-intra {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+}
+
+/* 2b. Leaving cyber mode: the dark page wipes out to the right */
+html:active-view-transition-type(iese-cyber)::view-transition-new(root) {
+    animation: none;
+}
+
+html:active-view-transition-type(iese-cyber)::view-transition-old(root) {
+    z-index: 1;                                 /* keep the old (dark) page on top while it leaves */
+    animation: sterge-iese 0.7s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+@keyframes sterge-iese {
+    from { clip-path: inset(0 0 0 0); }
+    to   { clip-path: inset(0 0 0 100%); }
+}
+
+/* 2c. The "> acces permis" flash */
+.acces {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    pointer-events: none;                       /* clicks go through it */
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 2em;
+    font-weight: 700;
+    color: #39ff14;
+    text-shadow: 0 0 14px #39ff14;
+    background: rgba(1, 4, 9, 0.6);
+    animation: acces 1.3s ease forwards;
+}
+
+@keyframes acces {
+    0%   { opacity: 0; }
+    15%  { opacity: 1; }
+    70%  { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
+/* 3. Cards appear when they scroll into view (classes added by js/tranzitii.js) */
+.card.apare {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.card.apare.vizibil {
+    opacity: 1;
+    transform: none;
+}
+
+/* 4. Theme switch button in the menu */
+.comuta-tema {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--card);
+    color: var(--accent);
+    font-family: Consolas, "Courier New", monospace;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.comuta-tema:hover {
+    transform: rotate(20deg) scale(1.1);
+}
+
+/* Show the icon of the OTHER theme: ">_" on mint pages, a leaf on cyber pages */
+.tema-ic-mint                   { display: none; }
+.tema-cyber .tema-ic-mint       { display: inline; }
+.tema-cyber .tema-ic-cyber      { display: none; }
+
+/* During the circle animation, no other animation should play */
+.comutare::view-transition-old(root),
+.comutare::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* Fallback for browsers without View Transitions: colours fade instead */
+body,
+body > header {
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ===== Phones and narrow screens ===== */
+@media (max-width: 760px) {
+    /* Two rows: the logo with the languages and the theme button, then the pages.
+       "contents" lets the items of .meniu join the rows of <nav> */
+    body > header nav {
+        flex-wrap: wrap;
+        gap: 10px 12px;
+        padding: 14px 20px 8px;
+    }
+
+    .meniu {
+        display: contents;
+    }
+
+    .limbi {
+        margin-left: auto;
+    }
+
+    /* An empty full-width item: the pages always start on the second row */
+    body > header nav::after {
+        content: "";
+        flex-basis: 100%;
+        margin-top: -10px;
+    }
+
+    .meniu > a {
+        order: 1;
+        flex: 1 0 auto;
+        text-align: center;
+    }
+
+    main.acasa {
+        min-height: 0;
+        padding-top: 16px;
+    }
+
+    .salut,
+    a.acum-acasa,
+    .grid-proiecte {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* The photo comes first, small */
+    .salut { gap: 20px; }
+    .salut-poza { order: -1; width: 112px; border-width: 4px; }
+    a.acum-acasa { margin-top: 36px; }
+
+    .profil {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+
+    .info-tiles {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .despre-intro,
+    .mai-departe {
+        grid-template-columns: 1fr;
+    }
+
+    .despre-intro .acum {
+        position: static;
+    }
+
+    .subsol-sus {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .subsol .social {
+        justify-self: center;
+    }
+
+    .subsol-jos {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* Phone screens only (not paper): the CV sheet gets narrower padding and one column */
+@media screen and (max-width: 760px) {
+    .cv {
+        padding: 28px 20px;
+    }
+
+    .cv-competente {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Respect users who turned off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+    .card, .btn, .avatar, .social a, .link-parcurs span { transition: none; }
+}

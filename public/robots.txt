@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://seba-pilat.vercel.app/sitemap.xml

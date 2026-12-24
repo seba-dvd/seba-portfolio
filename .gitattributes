@@ -1,0 +1,2 @@
+# The generated site keeps LF everywhere, so teste/verificare.php can compare it byte by byte
+public/** text=auto eol=lf

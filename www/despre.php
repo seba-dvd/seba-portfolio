@@ -1,16 +1,6 @@
 <?php
 $pagina = 'despre';
-$paginaUtilizator = true;                         // an ordinary account sees its own version
-require_once __DIR__ . '/includes/poarta.php';    // login first on a private site; sets $siteUtilizator
-if ($siteUtilizator) {
-    require __DIR__ . '/includes/antet.php';
-    require __DIR__ . '/includes/site-utilizator/despre.php';
-    require __DIR__ . '/includes/subsol.php';
-    exit;
-}
 require __DIR__ . '/includes/antet.php';
-
-$proiecte = require __DIR__ . '/includes/proiecte-date.php';
 ?>
 
     <main class="despre-pagina">
@@ -18,7 +8,7 @@ $proiecte = require __DIR__ . '/includes/proiecte-date.php';
 
         <!-- ===== Who I am: photo, short intro and four quick facts ===== -->
         <section class="card profil">
-            <img class="profil-poza" src="img/profil-rotund.jpg" alt="<?= e($t['poza_alt']) ?>" width="160" height="160">
+            <img class="profil-poza" src="/img/profil-rotund.jpg" alt="<?= e($t['poza_alt']) ?>" width="160" height="160">
             <div>
                 <h2><?= e($t['profil_salut']) ?></h2>
                 <p><?= e($t['acasa_despre']) ?></p>
@@ -57,12 +47,12 @@ $proiecte = require __DIR__ . '/includes/proiecte-date.php';
             </aside>
         </section>
 
-        <!-- ===== Hobbies ===== -->
+        <!-- ===== Interests ===== -->
         <h2 class="titlu-sectiune"><?= e($t['titlu_hobby']) ?></h2>
         <section class="grid-hobby">
             <?php foreach ($t['hobby'] as $hobby): ?>
                 <article class="card">
-                    <span class="icon-cerc" aria-hidden="true"><?= e($hobby['icon']) ?></span>
+                    <span class="icon-cerc" aria-hidden="true"><?= iconita($hobby['icon']) ?></span>
                     <h3><?= e($hobby['titlu']) ?></h3>
                     <p><?= e($hobby['text']) ?></p>
                 </article>
@@ -95,23 +85,19 @@ $proiecte = require __DIR__ . '/includes/proiecte-date.php';
             <?php endforeach; ?>
         </ol>
 
-        <!-- ===== Where to go next: the projects (in the cyber theme) and the travel map ===== -->
+        <!-- ===== Where to go next: the projects (in the cyber theme) and the CV ===== -->
         <h2 class="titlu-sectiune"><?= e($t['titlu_mai_departe']) ?></h2>
         <section class="mai-departe">
-            <a class="card card-link tema-cyber" href="proiecte.php">
-                <h3>&gt; ls ./proiecte</h3>
+            <a class="card card-link tema-cyber" href="<?= e(adresa('proiecte')) ?>">
+                <h3>&gt; ls ./<?= e($t['folder_proiecte']) ?></h3>
                 <p><?php foreach ($proiecte as $p): ?><?= e($p['slug']) ?>/  <?php endforeach; ?></p>
                 <span class="link"><?= e($t['proiecte_link']) ?></span>
             </a>
 
-            <a class="card card-link" href="harta.php">
-                <h3><?= e($t['harta_titlu']) ?></h3>
-                <p><?= e($t['harta_text']) ?></p>
-                <p class="legenda">
-                    <span class="punct vizitat"></span> <?= e($t['harta_vizitate']) ?>
-                    <span class="punct dorit"></span> <?= e($t['harta_dorite']) ?>
-                </p>
-                <span class="link"><?= e($t['harta_link']) ?></span>
+            <a class="card card-link" href="<?= e(adresa('cv')) ?>">
+                <h3><?= e($t['titluri']['cv']) ?></h3>
+                <p><?= e($t['cv_card']) ?></p>
+                <span class="link"><?= e($t['cv_link']) ?></span>
             </a>
         </section>
     </main>
