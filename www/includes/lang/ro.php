@@ -23,6 +23,7 @@ return [
     'meniu_eticheta' => 'Meniu principal',
     'limba_eticheta' => 'Limba site-ului',
     'schimba_tema'   => 'Schimbă tema',
+    'sari' => 'Sari la conținut',
     'titlu_site'     => 'securitate cibernetică, rețele și IoT',
     'descriere_site' => 'David Sebastian Pilat, student în ultimul an la Telecomunicații în Brașov. Caut un stagiu sau un post de junior în securitate cibernetică.',
     // For search engines and link previews (pages not listed here use descriere_site)

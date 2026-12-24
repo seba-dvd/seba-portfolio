@@ -63,6 +63,33 @@ body {
 }
 
 /* Text only for screen readers (e.g. the full greeting while it is being typed) */
+/* "Skip to content": off the screen until the keyboard reaches it */
+.sari {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 1000;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #fff;
+    transform: translateY(-200%);
+}
+
+.sari:focus {
+    transform: none;
+}
+
+#continut:focus {
+    outline: none;
+}
+
+@media print {
+    .sari {
+        display: none;
+    }
+}
+
 .vizual-ascuns {
     position: absolute;
     width: 1px;

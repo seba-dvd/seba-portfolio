@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Live Auction App – David Sebastian Pilat</title>
-    <meta name="description" content="Platformă de licitații live cu monede virtuale, construită din microservicii. Ofertele, prețul și cronometrul se actualizează instantaneu pentru toți cei care urmăresc licitația. Proiect în echipă, după Agile/Scrum.">
+    <meta name="description" content="Platformă de licitații live cu monede virtuale, construită din microservicii. Conturile, portofelul și API gateway-ul sunt gata; licitarea live este în lucru. Proiect în echipă, după Agile/Scrum.">
     <link rel="canonical" href="https://seba-pilat.vercel.app/proiecte/live-auction">
     <link rel="alternate" hreflang="ro" href="https://seba-pilat.vercel.app/proiecte/live-auction">
     <link rel="alternate" hreflang="en" href="https://seba-pilat.vercel.app/en/projects/live-auction">
@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="David Sebastian Pilat">
     <meta property="og:title" content="Live Auction App – David Sebastian Pilat">
-    <meta property="og:description" content="Platformă de licitații live cu monede virtuale, construită din microservicii. Ofertele, prețul și cronometrul se actualizează instantaneu pentru toți cei care urmăresc licitația. Proiect în echipă, după Agile/Scrum.">
+    <meta property="og:description" content="Platformă de licitații live cu monede virtuale, construită din microservicii. Conturile, portofelul și API gateway-ul sunt gata; licitarea live este în lucru. Proiect în echipă, după Agile/Scrum.">
     <meta property="og:url" content="https://seba-pilat.vercel.app/proiecte/live-auction">
     <meta property="og:image" content="https://seba-pilat.vercel.app/img/profil-rotund.jpg">
     <meta property="og:locale" content="ro_RO">
@@ -24,6 +24,7 @@
 </head>
 
 <body class="tema-cyber">
+    <a class="sari" href="#continut">Sari la conținut</a>
     <header>
         <nav aria-label="Meniu principal">
             <a class="logo" href="/"><img class="avatar" src="/img/avatar.jpg" alt="" width="40" height="40">Seba<span>.</span></a>
@@ -44,7 +45,7 @@
         </nav>
     </header>
 
-    <main>
+    <main id="continut" tabindex="-1">
         <p><a class="link" href="/proiecte">cd ../proiecte</a></p>
 
         <article class="card proiect-detaliu echipa">
@@ -54,17 +55,16 @@
             </div>
 
             <h1>Live Auction App</h1>
-            <p class="proiect-scurt">Platformă de licitații live cu monede virtuale, construită din microservicii. Ofertele, prețul și cronometrul se actualizează instantaneu pentru toți cei care urmăresc licitația. Proiect în echipă, după Agile/Scrum.</p>
+            <p class="proiect-scurt">Platformă de licitații live cu monede virtuale, construită din microservicii. Conturile, portofelul și API gateway-ul sunt gata; licitarea live este în lucru. Proiect în echipă, după Agile/Scrum.</p>
 
                             <p class="rol"><span>rolul meu:</span> Project Manager; user-service și api-gateway (autentificare JWT)</p>
             
             <h2>// Ce face</h2>
             <ul class="functii">
                                     <li>Conturi cu JWT și portofel de monede virtuale</li>
-                                    <li>Licitare în timp real prin WebSocket (STOMP)</li>
-                                    <li>Fonduri rezervate la licitare, eliberate când ești depășit</li>
-                                    <li>Anti-sniping: o ofertă în ultimele 30 de secunde prelungește licitația</li>
+                                    <li>Rezervarea fondurilor și decontări idempotente, testate la cereri concurente pe MySQL</li>
                                     <li>API gateway și o bază de date separată pentru fiecare serviciu</li>
+                                    <li>În lucru: licitarea live prin WebSocket (STOMP) și anti-sniping (prelungire la ofertele din ultimele 30 de secunde)</li>
                             </ul>
 
             <h2>// Tehnologii</h2>
@@ -78,7 +78,7 @@
                             </ul>
 
             <h2>// Cod sursă</h2>
-                            <p class="nota">🔒 Depozit privat: codul este disponibil la cerere.</p>
+                            <a class="btn-github" href="https://github.com/seba-dvd/live-auction-app" target="_blank" rel="noopener noreferrer">Deschide pe GitHub ↗</a>
                     </article>
     </main>
 

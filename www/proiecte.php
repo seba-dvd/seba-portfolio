@@ -14,7 +14,7 @@ $sectiuni = [
 $din = fn(string $tip) => array_filter($proiecte, fn($p) => $p['tip'] === $tip);
 ?>
 
-    <main>
+    <main id="continut" tabindex="-1">
         <!-- ===== Fake terminal window: the folder lists come from the data ===== -->
         <section class="terminal">
             <div class="terminal-bara">

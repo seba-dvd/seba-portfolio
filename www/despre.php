@@ -3,7 +3,7 @@ $pagina = 'despre';
 require __DIR__ . '/includes/antet.php';
 ?>
 
-    <main class="despre-pagina">
+    <main id="continut" tabindex="-1" class="despre-pagina">
         <h1 class="titlu-pagina"><?= e($t['titlu_despre']) ?></h1>
 
         <!-- ===== Who I am: photo, short intro and four quick facts ===== -->

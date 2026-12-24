@@ -53,6 +53,7 @@ $texteJs = json_encode($t['js'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | J
 </head>
 
 <body<?= $temaCyber ? ' class="tema-cyber"' : '' ?>>
+    <a class="sari" href="#continut"><?= e($t['sari']) ?></a>
     <header>
         <nav aria-label="<?= e($t['meniu_eticheta']) ?>">
             <a class="logo" href="<?= e(adresa('acasa')) ?>"><img class="avatar" src="/img/avatar.jpg" alt="" width="40" height="40">Seba<span>.</span></a>

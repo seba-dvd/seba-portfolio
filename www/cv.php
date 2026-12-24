@@ -6,7 +6,7 @@ require __DIR__ . '/includes/antet.php';
 $s = $t['cv_sectiuni'];
 ?>
 
-    <main>
+    <main id="continut" tabindex="-1">
         <div class="cv-actiuni">
             <button class="btn" type="button" id="descarca-pdf"><?= e($t['cv_pdf']) ?></button>
             <p><?= e($t['cv_pdf_nota']) ?></p>

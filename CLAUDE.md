@@ -48,4 +48,4 @@ Portofoliul public al lui David, în RO și EN, pentru angajatori: Acasă, Despr
 - Cardurile apar la derulare: adaugă `vizibil` înainte de o captură full-page.
 
 ## Unde am rămas
-24.12.2026: site-ul este public la https://seba-pilat.vercel.app (PR #18; toate fișierele verificate online). **De decis (David):** dacă Live Auction, IP Tracker și KubiDoIt primesc linkuri către repo-urile lor.
+24.12.2026: v1.0.0, proiect încheiat. Site-ul este public la https://seba-pilat.vercel.app, cu CV-ul nou. De acum doar întreținere: proiecte noi, texte, reconstruire în ianuarie.

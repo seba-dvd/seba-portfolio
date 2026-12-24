@@ -7,7 +7,7 @@ $temaCyber = true;
 require __DIR__ . '/includes/antet.php';
 ?>
 
-    <main>
+    <main id="continut" tabindex="-1">
         <section class="terminal">
             <div class="terminal-bara">
                 <span class="buton rosu"></span>
